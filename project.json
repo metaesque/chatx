@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "name": "chatx",
+  "version": "1.13.82",
+  "tag_prefix": "chatx-v",
+  "changelog": "chatx/docs/CHANGELOG.md",
+  "lockstep_group": "metaclaw_core",
+  "version_targets": [
+    {
+      "path": "tasks/lib/python/mxy/tasks/HodoBridgeHandler.py",
+      "kind": "bridge_version"
+    },
+    {
+      "path": "chatx/lib/javascript/mxy/chatx/GemxConfig.js",
+      "kind": "gemx_fallback"
+    },
+    {
+      "path": "chatx/manifest.json",
+      "kind": "json_version"
+    },
+    {
+      "path": "chatx/package.json",
+      "kind": "json_version"
+    },
+    {
+      "path": "chatx/data/gemx_defaults.json",
+      "kind": "json_version"
+    }
+  ],
+  "style": {
+    "module_imports": false,
+    "option_1b": false
+  }
+}

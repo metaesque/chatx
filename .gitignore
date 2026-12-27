@@ -1,0 +1,36 @@
+# gemx Project .gitignore
+# Regenerable Project Bundles, Build Packages, & OS/Editor Noise
+chatx_bundle.txt
+chatx_bundle_all.txt
+chatx_data.txt
+data/server/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+*.zip
+*.crx
+*.pem
+*.bak
+*.tmp
+*.done
+*.quarantined
+.env
+.env.*
+.DS_Store
+
+# Option-B Local Shadow & Stage-4 OPSEC Rules
+data/local
+data/local/
+data/handoffs/
+
+# Stage-7B Standalone Monorepo-Parity Rules
+*_bundle.txt
+*_bundle_all.txt
+*_data.txt
+*_pack.txt
+*.prev
+*.prev.json
+*~
+.#*
+\#*#

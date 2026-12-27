@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "MetaClaw GemX HUD",
+  "version": "1.13.82",
+  "description": "Always-on HUD for gemini.google.com: SprintStateLedger safe-branch automation, live & retroactive Gemini conversation/thinking archiver, persistent MV3 sprint keepalive, draggable top rail, and sandboxed [READ]+[PROBE] workbench.",
+  "permissions": [
+    "activeTab",
+    "alarms",
+    "contextMenus",
+    "debugger",
+    "notifications",
+    "storage",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://gemini.google.com/*",
+    "http://127.0.0.1:8766/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "action": {
+    "default_title": "ChelaX Form Capture"
+  },
+  "background": {
+    "service_worker": "ext/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://gemini.google.com/*"
+      ],
+      "js": [
+        "ext/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "ext/*.js",
+        "lib/javascript/mxy/**/*.js",
+        "data/prompts_catalog.json",
+        "data/*.json"
+      ],
+      "matches": [
+        "https://gemini.google.com/*"
+      ]
+    }
+  ]
+}

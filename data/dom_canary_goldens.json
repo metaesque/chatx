@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-22",
+  "surfaces": {
+    "turn_action_bar": {
+      "primarySelector": "model-response message-actions",
+      "fallbackSelectors": [
+        "message-actions",
+        "[data-test-id=\"more-menu-button\"]"
+      ],
+      "anchorSelector": "model-response",
+      "ancestorDepth": 3,
+      "sampleHtml": "<model-response _nghost-ng-c101=\"\"><message-actions _ngcontent-ng-c101=\"\" jslog=\"99; BardVeMetadataKey:[1,2]\"><button _ngcontent-ng-c101=\"\" aria-label=\"Copy\" class=\"mdc-icon-button mat-ripple\" style=\"--mat-ripple-color: rgba(0,0,0,0.1);\"><span class=\"mat-ripple-element\" style=\"transform: scale(1);\"></span></button><gem-icon-button data-test-id=\"more-menu-button\"><button aria-controls=\"ng-menu-a9f3c1\" aria-expanded=\"false\" aria-label=\"Show more options\"></button></gem-icon-button></message-actions></model-response>",
+      "goldenSkeleton": "<message-actions><button aria-label=\"Copy\" class=\"mdc-icon-button\"></button><gem-icon-button data-test-id=\"more-menu-button\"><button aria-controls=\"ng-menu-*\" aria-expanded=\"false\" aria-label=\"Show more options\"></button></gem-icon-button></message-actions>"
+    },
+    "cdk_more_menu": {
+      "primarySelector": ".cdk-overlay-container [id^=\"ng-menu-\"]",
+      "fallbackSelectors": [
+        ".cdk-overlay-container [role=\"menu\"]",
+        ".cdk-overlay-container .mat-mdc-menu-panel",
+        ".cdk-overlay-container .cdk-menu"
+      ],
+      "anchorSelector": ".cdk-overlay-container",
+      "ancestorDepth": 3,
+      "sampleHtml": "<div class=\"cdk-overlay-container\"><div id=\"cdk-overlay-12\" class=\"cdk-overlay-pane\"><div id=\"ng-menu-7f3a9e\" role=\"menu\" class=\"cdk-menu ng-star-inserted\" _ngcontent-ng-c202=\"\" data-bardvemetadatakey=\"abc\"><button role=\"menuitem\" class=\"mat-mdc-menu-item mat-mdc-button-ripple\" style=\"transition: opacity 150ms;\">Show thinking steps</button></div></div></div>",
+      "goldenSkeleton": "<div class=\"cdk-menu\" id=\"ng-menu-*\" role=\"menu\"><button class=\"mat-mdc-menu-item\" role=\"menuitem\"></button></div>"
+    },
+    "thinking_drawer": {
+      "primarySelector": "model-thoughts",
+      "fallbackSelectors": [
+        ".thoughts-container",
+        "[data-test-id*=\"thought\"]",
+        "thinking-panel"
+      ],
+      "anchorSelector": "model-response",
+      "ancestorDepth": 3,
+      "sampleHtml": "<model-response><model-thoughts _nghost-ng-c303=\"\" class=\"thoughts-container ng-tns-c303-1\"><button aria-expanded=\"false\" class=\"thoughts-header-button mat-ripple\" jslog=\"10; BardVeMetadataKey:true\">Show thinking</button><div class=\"thoughts-content\" _ngcontent-ng-c303=\"\">Reasoning text</div></model-thoughts></model-response>",
+      "goldenSkeleton": "<model-thoughts class=\"thoughts-container\"><button aria-expanded=\"false\" class=\"thoughts-header-button\"></button><div class=\"thoughts-content\"></div></model-thoughts>"
+    },
+    "model_picker": {
+      "primarySelector": "bard-mode-switcher",
+      "fallbackSelectors": [
+        "[data-test-id=\"bard-mode-menu-button\"]",
+        ".picker-primary-text",
+        ".picker-secondary-text.conversation-title",
+        "[data-test-id*=\"thinking-level\"]",
+        ".thinking-level-pill"
+      ],
+      "anchorSelector": "header",
+      "ancestorDepth": 3,
+      "sampleHtml": "<header><bard-mode-switcher _nghost-ng-c404=\"\" data-model-id=\"gemini-4-neon\"><gem-button data-test-id=\"bard-mode-menu-button\"><button aria-haspopup=\"menu\" aria-label=\"Open mode picker, currently 4 Neon High\" class=\"mode-trigger mdc-ripple-upgraded\" style=\"--mdc-ripple-fg-scale: 1.5;\"><span class=\"picker-primary-text\">4 Neon</span><span class=\"picker-secondary-text conversation-title\">High</span></button></gem-button></bard-mode-switcher></header>",
+      "goldenSkeleton": "<bard-mode-switcher data-model-id=\"gemini-4-neon\"><gem-button data-test-id=\"bard-mode-menu-button\"><button aria-haspopup=\"menu\" aria-label=\"Open mode picker, currently 4 Neon High\" class=\"mode-trigger\"><span class=\"picker-primary-text\"></span><span class=\"conversation-title picker-secondary-text\"></span></button></gem-button></bard-mode-switcher>"
+    },
+    "composer": {
+      "primarySelector": "rich-textarea div.ql-editor[contenteditable=\"true\"]",
+      "fallbackSelectors": [
+        "div.ql-editor[contenteditable=\"true\"]",
+        "[role=\"textbox\"][contenteditable=\"true\"]",
+        ".ql-editor"
+      ],
+      "anchorSelector": "rich-textarea",
+      "ancestorDepth": 3,
+      "sampleHtml": "<div class=\"input-area\"><rich-textarea _nghost-ng-c505=\"\"><div class=\"ql-editor ql-blank ng-star-inserted\" contenteditable=\"true\" role=\"textbox\" _ngcontent-ng-c505=\"\" jslog=\"55; BardVeMetadataKey:{}\"><p><br></p></div></rich-textarea></div>",
+      "goldenSkeleton": "<div class=\"ql-blank ql-editor\" contenteditable=\"true\" role=\"textbox\"><p><br></p></div>"
+    },
+    "thinking_level_accordion": {
+      "primarySelector": "gem-menu gem-menu-item[value=\"thinking_level\"][role=\"menuitem\"][aria-haspopup=\"false\"][aria-expanded=\"false\"].expandable",
+      "fallbackSelectors": [
+        "gem-menu-item[value=\"thinking_level\"]",
+        "gem-menu-item.expandable[aria-expanded]",
+        "gem-menu [role=\"menuitem\"][aria-expanded]"
+      ],
+      "anchorSelector": "gem-menu",
+      "ancestorDepth": 3,
+      "sampleHtml": "<div class=\"cdk-overlay-container\"><gem-menu role=\"menu\"><gem-menu-item _ngcontent-ng-c606=\"\" value=\"thinking_level\" role=\"menuitem\" aria-haspopup=\"false\" aria-expanded=\"false\" class=\"expandable ng-star-inserted\"><div class=\"label-container\"><span class=\"label\">Thinking level</span><mat-icon fonticon=\"expand_more\"></mat-icon></div></gem-menu-item></gem-menu></div>",
+      "goldenSkeleton": "<gem-menu-item aria-expanded=\"false\" aria-haspopup=\"false\" class=\"expandable\" role=\"menuitem\"><div class=\"label-container\"><span class=\"label\"></span><mat-icon></mat-icon></div></gem-menu-item>"
+    }
+  }
+}

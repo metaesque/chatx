@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "version": "1.13.82",
+  "bridgeBaseUrl": "http://127.0.0.1:8766",
+  "pollIntervalMs": 4000,
+  "sprintHeartbeatIntervalMs": 2500,
+  "enableStreamSemaphore": false,
+  "maxConcurrentStreams": 1,
+  "autoApplySafeCaptures": false,
+  "autoOpenQuarantineInEmacs": false,
+  "autoAttachMode": "off",
+  "maxAutoAttachChain": 5,
+  "yoloAutoStartSprint": false,
+  "sprintContextGateTokens": 750000,
+  "maxSprintRepairAttempts": 3,
+  "warnOnGearMismatch": true,
+  "hudCollapsed": false,
+  "hotkeys": {
+    "topOfCurrentPrompt": "Alt+ArrowUp",
+    "nextTurn": "Alt+ArrowDown",
+    "prevTurn": "Alt+PageUp",
+    "toggleTocDrawer": "Alt+KeyT",
+    "toggleKvDrawer": "Alt+KeyK",
+    "sendAnyway": "Alt+Shift+Enter",
+    "reportIssue": "Alt+Shift+KeyB",
+    "snapUi": "Alt+Shift+KeyD"
+  }
+}
