@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "version": "1.13.82",
+  "version": "1.13.83",
   "bridgeBaseUrl": "http://127.0.0.1:8766",
   "pollIntervalMs": 4000,
   "sprintHeartbeatIntervalMs": 2500,

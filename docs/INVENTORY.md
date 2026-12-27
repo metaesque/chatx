@@ -5,9 +5,9 @@ Scope: chatx | Listed Files: 326 (6.65M) | Collapsed Cache Dirs: 1 (32 files)
 - .gitignore | 482B 36L 12-27
 - LICENSE | 10.5K 190L 12-27
 - Makefile | 1.2K 27L 12-26
-- manifest.json | 1.2K 55L 12-26 | json:dict(manifest_version,name,version,+8)
-- package.json | 307B 7L 12-26 | json:dict(name,version,private,+2)
-- project.json | 732B 34L 12-26 | json:dict(schema_version,name,version,+5)
+- manifest.json | 1.2K 55L 12-27 | json:dict(manifest_version,name,version,+8)
+- package.json | 307B 7L 12-27 | json:dict(name,version,private,+2)
+- project.json | 732B 34L 12-27 | json:dict(schema_version,name,version,+5)
 - README.md | 547B 21L 12-27
 - Start-ChelaX.bat | 591B bin 12-26
 - Start-ChelaX.command | 775B bin 12-19
@@ -20,7 +20,7 @@ Scope: chatx | Listed Files: 326 (6.65M) | Collapsed Cache Dirs: 1 (32 files)
 
 ## chatx/data (3 files, 136.5K)
 - dom_canary_goldens.json | 5.9K 79L 12-22 | json:dict(schema_version,updated_at,surfaces)
-- gemx_defaults.json | 799B 28L 12-24 | json:dict(schemaVersion,version,bridgeBaseUrl,+14)
+- gemx_defaults.json | 799B 28L 12-27 | json:dict(schemaVersion,version,bridgeBaseUrl,+14)
 - prompts_catalog.json | 129.8K 448L 12-27 | json:dict(schema_version,catalog_sha12,prompts,+2)
 - [cache/archive] handoffs/ | 32 files, 463.5K (collapsed)
 
@@ -68,7 +68,7 @@ Scope: chatx | Listed Files: 326 (6.65M) | Collapsed Cache Dirs: 1 (32 files)
 - FormCaptureController.js | 17.4K 379L 12-26 | ✓test; cls:FormCaptureController(8m:parseFormDirectiveJson,extractFormPayloads,loadCapturePromptText,listPortalTabs,capturePortalTab,pushFormToPortal,openCaptureModal,renderFormCard)
 - GeminiChatHarvester.js | 40.9K 623L 12-26 | ✓test; cls:GeminiChatHarvester(12m:setArchiveEnabled,cancelHarvest,extractChatId,extractCustomChatTitle,resolveAccountIdentity,findConversationScroller,serializePromptMarkdown,serializeResponseMarkdown,+4)
 - GeminiHarvestTurnCache.js | 36.6K 723L 12-26 | ✓test; cls:GeminiHarvestTurnCache(16m:normalizeChatId,buildContentTurnKey,disambiguateContentKeys,resolveViewportTurnKeys,cloneTurnRecord,hasTopLevelPrependSpinner,measureTopTurnState,dispatchScrollEvent,+8)
-- GemxConfig.js | 44.1K 718L 12-24 | ✓test; cls:GemxConfig(20m:VERSION,isCodeLikeFilename,isTestableWorkspacePath,utf8ByteLength,estimateTokensForBytes,estimateTokensForText,syncVersion1132,classifyContextBand,+12)
+- GemxConfig.js | 44.1K 718L 12-27 | ✓test; cls:GemxConfig(20m:VERSION,isCodeLikeFilename,isTestableWorkspacePath,utf8ByteLength,estimateTokensForBytes,estimateTokensForText,syncVersion1132,classifyContextBand,+12)
 - GemxHudView.js | 163.1K 2937L 12-26 | ✓test; cls:GemxHudView(32m:computeScrollTargetTurnIndex,computeReplyTargetTurnIndex,loadPersistentSettings,setAutoAttachMode,setAutoOpenQuarantineInEmacs,mount,showQuotaOverrideToast,showStreamQueueToast,+24)
 - GemxRouteGate.js | 5.5K 127L 12-26 | ✓test; cls:GemxRouteGate(6m:extractPathname,isChatRoute,isUsageRoute,parseUsageDocument,runPassiveUsageSnapshot,handleNonChatRoute)
 - HarvestSettlementThinkingHelper.js | 21.4K 432L 12-19 | ✓test; cls:HarvestSettlementThinkingHelper(10m:filterTopLevel,parseThoughtDurationSec,findInlineThoughtToggle,extractThoughtTextAndHeadings,findThinkingSidePanel,extractSidePanelThoughts,closeThinkingSidePanel,shouldCaptureOnSettlement,+2)
@@ -200,11 +200,11 @@ Scope: chatx | Listed Files: 326 (6.65M) | Collapsed Cache Dirs: 1 (32 files)
 ## chatx/lib/javascript/mxy/core/prompts (1 files, 12.9K)
 - PromptCatalog.js | 12.9K 373L 12-26 | ✓vendored-test; cls:PromptCatalog
 
-## chatx/lib/javascript/mxy/core/sprint (4 files, 92.4K)
+## chatx/lib/javascript/mxy/core/sprint (4 files, 92.7K)
 - SprintManifestValidator.js | 43.7K 725L 12-26 | ✓vendored-test; cls:SprintManifestValidator
 - SprintPlanReducer.js | 22.9K 477L 12-26 | ✓vendored-test; cls:SprintPlanReducer
 - SprintUpdateNormalizer.js | 23.1K 544L 12-26 | ✓vendored-test; cls:SprintUpdateNormalizer
-- WorkspaceRootPolicy.js | 2.8K 107L 12-26 | ✓vendored-test; cls:WorkspaceRootPolicy
+- WorkspaceRootPolicy.js | 3.1K 121L 12-27 | ✓vendored-test; cls:WorkspaceRootPolicy
 
 ## chatx/lib/python/mxy/chatx/server (7 files, 86.8K)
 - __init__.py | 1.3K 46L 12-19

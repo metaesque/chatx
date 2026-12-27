@@ -1,6 +1,6 @@
 # chatx Project Interface Index
 
-Auto-generated on 2026-12-27 12:16:46. Attach alongside CLI scripts or WORKSPACE_INTERFACE.md
+Auto-generated on 2026-12-27 16:38:24. Attach alongside CLI scripts or WORKSPACE_INTERFACE.md
 so AI collaborators can pinpoint exact class files before requesting source.
 
 ## 1. CLI Entrypoints (bin/)
@@ -2638,7 +2638,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - static dedupeUpdateBatches(rawBatches, validateBatchFn) - Validates and deduplicates batches[] in insert_next, append, or replace_remaining updates.
   - static applyValidatedUpdate(planState, update, rawCurIdx, cloneBatchFn, normalizePathFn) - Computes idempotent queue transition for a validated [SPRINT_UPDATE] directive.
 
-### chatx/lib/javascript/mxy/core/sprint/WorkspaceRootPolicy.js (107 lines, 2,837 bytes | Synced (core) | Test: OK (core/tests/javascript/mxy/core/sprint/TestWorkspaceRootPolicy.js))
+### chatx/lib/javascript/mxy/core/sprint/WorkspaceRootPolicy.js (121 lines, 3,130 bytes | Synced (core) | Test: OK (core/tests/javascript/mxy/core/sprint/TestWorkspaceRootPolicy.js))
 
 - Class WorkspaceRootPolicy - Query helpers over the generated workspace root file policy.
   - static rootModeBFiles() - Returns ordered root filenames permitted in Mode B operations.
