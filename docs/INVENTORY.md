@@ -2,364 +2,364 @@
 Scope: chatx | Listed Files: 332 (6.74M) | Collapsed Cache Dirs: 1 (32 files)
 
 ## chatx (9 files, 16.3K)
-- .gitignore | 482B 36L 12-27
-- LICENSE | 10.5K 190L 12-27
-- Makefile | 1.2K 27L 12-26
-- manifest.json | 1.2K 55L 12-29 | json:dict(manifest_version,name,version,+8)
-- package.json | 307B 7L 12-29 | json:dict(name,version,private,+2)
-- project.json | 732B 34L 12-29 | json:dict(schema_version,name,version,+5)
-- README.md | 547B 21L 12-27
-- Start-ChelaX.bat | 591B bin 12-26
-- Start-ChelaX.command | 775B bin 12-19
+- .gitignore | 482B 36L
+- LICENSE | 10.5K 190L
+- Makefile | 1.2K 27L
+- manifest.json | 1.2K 55L | json:dict(manifest_version,name,version,+8)
+- package.json | 307B 7L | json:dict(name,version,private,+2)
+- project.json | 732B 34L | json:dict(schema_version,name,version,+5)
+- README.md | 547B 21L
+- Start-ChelaX.bat | 591B bin
+- Start-ChelaX.command | 775B bin
 
 ## chatx/bin (4 files, 48.6K)
-- chatx_ctl.py | 5.2K 135L 12-26 | cli; fn:build_parser,main
-- chatx_server.py | 11.5K 299L 12-26 | cli; fn:build_parser,main
-- check_chatx.js | 28.6K 912L 12-26 | fn:collectJsFiles,validateManifest,checkServiceWorkerImports,+4
-- dom_audit.js | 3.3K 89L 12-26 | fn:parseArgs,runDomAudit,formatReport,+1
+- chatx_ctl.py | 5.2K 135L | cli; fn:build_parser,main
+- chatx_server.py | 11.5K 299L | cli; fn:build_parser,main
+- check_chatx.js | 28.6K 912L | fn:collectJsFiles,validateManifest,checkServiceWorkerImports,+4
+- dom_audit.js | 3.3K 89L | fn:parseArgs,runDomAudit,formatReport,+1
 
 ## chatx/data (3 files, 136.5K)
-- dom_canary_goldens.json | 5.9K 79L 12-22 | json:dict(schema_version,updated_at,surfaces)
-- gemx_defaults.json | 799B 28L 12-29 | json:dict(schemaVersion,version,bridgeBaseUrl,+14)
-- prompts_catalog.json | 129.8K 448L 12-27 | json:dict(schema_version,catalog_sha12,prompts,+2)
+- dom_canary_goldens.json | 5.9K 79L | json:dict(schema_version,updated_at,surfaces)
+- gemx_defaults.json | 799B 28L | json:dict(schemaVersion,version,bridgeBaseUrl,+14)
+- prompts_catalog.json | 129.8K 448L | json:dict(schema_version,catalog_sha12,prompts,+2)
 - [cache/archive] handoffs/ | 32 files, 463.5K (collapsed)
 
 ## chatx/docs (9 files, 433.1K)
-- AGENTS.md | 4.3K 67L 12-26
-- CHANGELOG.md | 92.9K 1542L 12-24
-- CLI.md | 3.6K 79L 12-26
-- DECISIONS.md | 6.7K 112L 12-03
-- DESIGN.md | 3.4K 54L 12-26
-- IMPLEMENTATION.md | 2.2K 34L 12-26
-- INSTALL_FRIENDS.md | 3.2K 87L 12-26
-- INTERFACE.md | 315.4K 2693L 12-29
-- ROADMAP.md | 1.4K 26L 12-26
+- AGENTS.md | 4.3K 67L
+- CHANGELOG.md | 92.9K 1542L
+- CLI.md | 3.6K 79L
+- DECISIONS.md | 6.7K 112L
+- DESIGN.md | 3.4K 54L
+- IMPLEMENTATION.md | 2.2K 34L
+- INSTALL_FRIENDS.md | 3.2K 87L
+- INTERFACE.md | 315.4K 2693L
+- ROADMAP.md | 1.4K 26L
 
 ## chatx/ext (5 files, 119.1K)
-- background.js | 90.8K 1294L 12-26 | cls:SprintHeartbeatRegistry(7m:bindChromeApi,register,unregister,has,list,tickAll,dispose),CrossTabStreamSemaphore(8m:enabled,setMaxConcurrentStreams,setEnabled,pruneExpired,acquire,overrideNow,release,getStatus); fn:normalizeThinkingSyncResult,resolveVerifiedNewChatUrl,verifyExtensionContextPreflight,+5
-- content.js | 575B 14L 11-17
-- gemx_bootstrap.js | 23.1K 506L 12-26 | fn:sendRuntimeMessage,computeSha12Hex,inspectBrowserFileForKv,+6
-- portal_grant.html | 1.4K 18L 12-22
-- portal_grant.js | 3.2K 79L 12-22 | fn:initPortalGrantPage
+- background.js | 90.8K 1294L | cls:SprintHeartbeatRegistry(7m:bindChromeApi,register,unregister,has,list,tickAll,dispose),CrossTabStreamSemaphore(8m:enabled,setMaxConcurrentStreams,setEnabled,pruneExpired,acquire,overrideNow,release,getStatus); fn:normalizeThinkingSyncResult,resolveVerifiedNewChatUrl,verifyExtensionContextPreflight,+5
+- content.js | 575B 14L
+- gemx_bootstrap.js | 23.1K 506L | fn:sendRuntimeMessage,computeSha12Hex,inspectBrowserFileForKv,+6
+- portal_grant.html | 1.4K 18L
+- portal_grant.js | 3.2K 79L | fn:initPortalGrantPage
 
 ## chatx/lib/javascript/mxy/chatx (113 files, 2.66M)
-- ArchiveHudController.js | 17.9K 419L 12-26 | ✓test; cls:ArchiveHudController(15m:getStyles,formatToggleLabel,formatHarvestLabel,mountRailControls,syncRailState,loadPersistentSetting,setArchiveEnabled,toggleArchiveEnabled,+7)
-- AttachCardController.js | 43.8K 735L 12-26 | ✓test; cls:AttachCardController(19m:syncPathScope,hasAutoEvaluated,markEvaluated,setChainCount,resetChainCount,formatCompanionSummary,parseBlockAttachInfo,formatPrimaryButtonLabel,+11)
-- AttachmentMimeNormalizer.js | 5.7K 160L 12-19 | ✓test; cls:AttachmentMimeNormalizer(7m:binaryMimeForPath,isBinaryPath,isTextPath,isBinarySpec,normalizeMimeType,normalizeSpec,normalizeFileSpecs)
-- AttachSubCardHelper.js | 25.0K 606L 12-24 | ✓test; cls:AttachSubCardHelper(16m:normalizeAttachIndex,splitSubCardKey,formatSubCardKey,resolveCardKey,resolveRootBlockId,lookupCardState,formatCompanionSummary,parseBlockAttachInfo,+8)
-- BackgroundComposerRelay.js | 25.1K 651L 12-24 | ✓test; cls:BackgroundComposerRelay(14m:isGeminiUrl,extractChatScope,bindChromeApi,recordTabActivity,recordTabTelemetry,handleRuntimeMessage,focusTab,collectOpenGeminiTabs,+6)
-- BackgroundMediaHydrator.js | 19.0K 434L 12-24 | ✓test; cls:BackgroundMediaHydrator(12m:clearProjectsRootCache,hasRawSource,isStrippedTextSpec,isSafeRelPath,extractRelPath,resolveWorkspaceLocalPath,stripNonSerializableFields,resolveBridge,+4)
-- BinaryMediaSpecHydrator.js | 16.6K 431L 12-26 | ✓test; cls:BinaryMediaSpecHydrator(15m:bindHostCallable,inferMediaMimeType,isBinaryMediaPath,isStreamingBinarySpec,normalizeRawFileRoute,toLightweightDescriptor,sanitizeSpecsForIpc,bytesToBase64,+7)
-- BlockDispositionTracker.js | 24.2K 511L 12-14 | ✓test; cls:BlockDispositionTracker(11m:isReceiptLine,stripBlockReceipts,syncPathScope,recordDisposition,getDisposition,toggleSkip,evaluatePreSend,showPreSendWarningModal,+3)
-- BridgeSocketPool.js | 16.0K 418L 12-24 | ✓test; cls:BridgeSocketPool(11m:normalizeRoute,isRetryableRoute,isTransientError,isHeavyRoute,getStatus,execute,relayBridgeMessage,createPooledBridgeClient,+3)
-- BusyStreamWaiter.js | 19.9K 517L 12-26 | ✓test; cls:BusyStreamWaiter(12m:isBusyPageState,extractBusyPageState,isBusyStageResult,evaluatePollReadiness,isActiveBusyPoll,hasPreStageBusySignal,resolveWaitConfig,pollAmbientStream,+4)
-- CdkThinkingProbe.js | 14.5K 330L 12-19 | ✓test; cls:CdkThinkingProbe(9m:findMoreMenuButton,resolveMenuOverlay,findThinkingMenuItem,dismissMoreMenu,hasNoThinkingMenu,markNoThinkingMenu,clearNoThinkingMenu,openMoreMenuAndFindThinking,+1)
-- CompactionDomRescuer.js | 7.4K 178L 12-23 | ✓test; cls:CompactionDomRescuer(4m:formatRescuePackName,buildRescuePrompt,harvestIntactDomPrefix,rescueAndHandoff)
-- CompactionGuardController.js | 37.1K 690L 12-26 | ✓test; cls:CompactionGuardController(16m:getStyles,extractExpectedChallengeFromPrompt,isKvGuardEnabled,toggleKvGuardEnabled,syncPathScope,nextFilePadId,ingestFileSpecs,stampOutboundText,+8)
-- ComposerDomStamper.js | 17.6K 466L 12-16 | ✓test; cls:ComposerDomStamper(8m:findComposerEditor,stripZeroWidthText,cleanZeroWidthInDom,serializeEditorMarkdown,removeTrailingKvNodes,stripLeadingGearFromDom,replaceStagedComposerDom,stampComposerDomSync)
-- ComposerEnterKeyGuard.js | 15.2K 419L 12-07 | ✓test; cls:ComposerEnterKeyGuard(9m:resolveEditorTarget,classifyEditorEnterKey,insertNewlineInEditor,clickSendButtonFallback,isAttachmentModalOpen,handleKeydown,bindAttachmentGuard,install,+1)
-- EmailCardMountAdapter.js | 7.1K 179L 12-23 | ✓test; cls:EmailCardMountAdapter(8m:getStyles,enrichCaptureMeta,isEmailOnlyBlock,formatChannelSummary,syncPathScope,mountStyles,decorateBlock,evaluateAutoEmailRead)
-- EmailDraftCardController.js | 19.5K 468L 12-26 | ✓test; cls:EmailDraftCardController(9m:shouldAutoEvaluateBlock,parseBlockEmailDraftInfo,getStyles,ensureCardState,updateDraftField,loadAccounts,stageDraft,copyDraftBody,+1)
-- EmailReadCardController.js | 14.0K 366L 12-23 | ✓test; cls:EmailReadCardController(11m:syncPathScope,hasAutoEvaluated,markEvaluated,getStagedTurnSpecs,markStagedTurnSpecsCommitted,parseBlockEmailReadInfo,ensureCardState,shouldAutoEvaluateBlock,+3)
-- ExecCardController.js | 12.1K 293L 12-06 | ✓test; cls:ExecCardController(8m:shouldAutoEvaluateBlock,parseBlockExecInfo,ensureCardState,setDraftCommand,setAutoSend,enqueueInteractiveExec,runInteractiveExec,renderWorkbenchPanel)
-- ExtensionReloader.js | 14.9K 381L 12-26 | ✓test; cls:ExtensionReloader(11m:isBusyPageState,inspectSemaphoreBusyTabs,inspectQuotaMonitorBusyTabs,probeGeminiTabInMainWorld,inspectLiveGeminiTabs,evaluateIdleReloadReadiness,formatReloadNotice,reloadIfIdle,+3)
-- FailedTurnRecoveryTracker.js | 39.2K 748L 12-26 | ✓test; cls:FailedTurnRecoveryTracker(17m:DEFAULT_RETRY_TEMPLATE,syncPathScope,recordStagedFileSpecs,markStagedSpecsCommitted,getUncommittedSpecsForTurn,filterUncommittedSpecs,extractPreCodeProse,extractOutsidePreProse,+9)
-- FailureLogDeduplicator.js | 15.3K 330L 12-26 | ✓test; cls:FailureLogDeduplicator(11m:normalizeLogText,computeLogSha12,isFailureLogRecord,recordComposerStagedSpecs,clearComposerStagedSpecs,inspectComposerDomChips,findMatchInComposer,findMatchInUploadRegistry,+3)
-- FormCaptureController.js | 17.4K 379L 12-26 | ✓test; cls:FormCaptureController(8m:parseFormDirectiveJson,extractFormPayloads,loadCapturePromptText,listPortalTabs,capturePortalTab,pushFormToPortal,openCaptureModal,renderFormCard)
-- GeminiChatHarvester.js | 40.9K 623L 12-26 | ✓test; cls:GeminiChatHarvester(12m:setArchiveEnabled,cancelHarvest,extractChatId,extractCustomChatTitle,resolveAccountIdentity,findConversationScroller,serializePromptMarkdown,serializeResponseMarkdown,+4)
-- GeminiHarvestTurnCache.js | 36.6K 723L 12-26 | ✓test; cls:GeminiHarvestTurnCache(16m:normalizeChatId,buildContentTurnKey,disambiguateContentKeys,resolveViewportTurnKeys,cloneTurnRecord,hasTopLevelPrependSpinner,measureTopTurnState,dispatchScrollEvent,+8)
-- GemxConfig.js | 44.1K 718L 12-29 | ✓test; cls:GemxConfig(20m:VERSION,isCodeLikeFilename,isTestableWorkspacePath,utf8ByteLength,estimateTokensForBytes,estimateTokensForText,syncVersion1132,classifyContextBand,+12)
-- GemxHudView.js | 164.7K 2924L 12-29 | ✓test; cls:GemxHudView(32m:computeScrollTargetTurnIndex,computeReplyTargetTurnIndex,loadPersistentSettings,setAutoAttachMode,setAutoOpenQuarantineInEmacs,mount,showQuotaOverrideToast,showStreamQueueToast,+24)
-- GemxRouteGate.js | 5.5K 127L 12-26 | ✓test; cls:GemxRouteGate(6m:extractPathname,isChatRoute,isUsageRoute,parseUsageDocument,runPassiveUsageSnapshot,handleNonChatRoute)
-- HarvestSettlementThinkingHelper.js | 21.4K 432L 12-19 | ✓test; cls:HarvestSettlementThinkingHelper(10m:filterTopLevel,parseThoughtDurationSec,findInlineThoughtToggle,extractThoughtTextAndHeadings,findThinkingSidePanel,extractSidePanelThoughts,closeThinkingSidePanel,shouldCaptureOnSettlement,+2)
-- HarvestSinglePass.js | 18.0K 358L 12-26 | ✓test; cls:HarvestSinglePass(7m:resolveTurnPaceMs,isThinkingAlreadyCapturedOrExpanded,resolveTitleSync,recordSyncedTitle,syncSidebarRename,collectVisibleTurns,run)
-- HodoBridgeClient.js | 40.5K 745L 12-29 | ✓test; cls:HodoBridgeClient(39m:setSessionContext,parseBundleManifestEntries,parseBundleManifestHashes,formatRuntimeError,performHttpRequest,ping,getCapabilities,getStatus,+31)
-- HudActionsMenuController.js | 24.3K 560L 12-22 | ✓test; cls:HudActionsMenuController(10m:getStyles,isOpen,open,close,toggle,mount,adoptItem,installOnHud,+2)
-- HudDragController.js | 9.3K 172L 12-17 | ✓test; cls:HudDragController(8m:getStyles,clampPosition,computeDrawerShiftX,attach,applyPosition,resetToDefault,loadSavedPosition,destroy)
-- HudShortcutModal.js | 16.8K 364L 12-05 | ✓test; cls:HudShortcutModal(12m:getStyles,isEditableTarget,setHandlers,isOpen,filterShortcuts,mount,open,close,+4)
-- HudToastSurfaceHelper.js | 10.7K 238L 12-23 | ✓test; cls:HudToastSurfaceHelper(11m:setToastVisible,shouldKeepTestFailureToast,syncQuotaDumpDomButton,normalizeChatScope,resolveTestLogProvenance,buildAbortDismissKey,loadDismissedAborts,saveDismissedAborts,+3)
-- HudTopRailCompactHelper.js | 3.2K 74L 12-17 | ✓test; cls:HudTopRailCompactHelper(3m:getCompactRailStyles,formatCompactSprintLabel,applyCompactSprintButton)
-- IdleTabDomPollGuard.js | 14.6K 368L 12-23 | ✓test; cls:IdleTabDomPollGuard(11m:isActiveSprintState,isStreamingRuntime,shouldSkipHarvesterPoll,markActivity,isTabUnfocusedOrHidden,isIdle,shouldPausePoll,notifySprintActive,+3)
-- IngestReceiptDrawer.js | 18.2K 437L 12-29 | ✓test; cls:IngestReceiptDrawer(12m:getOrCreate,normalizePendingQuarantine,extractPendingFromTurns,syncFromStatus,recordQuarantineFailure,recordIngestOutcome,getPendingQuarantine,clearPendingQuarantine,+4)
-- InteractivePickerFailOpenPolicy.js | 9.9K 186L 12-22 | ✓test; cls:InteractivePickerFailOpenPolicy(10m:hasExplicitModelSwitch,isInteractiveNonYolo,hasMountedModelPill,shouldFailOpen,formatDiagnosticsSuffix,formatUnverifiedWarning,evaluateStageResult,evaluateBootstrapGuardFailure,+2)
-- KvCacheLedger.js | 32.2K 623L 12-26 | ✓test; cls:KvCacheLedger(5m:estimateAttachmentTokens,parseSliceSpec,indexWorkspaceFiles,matchChipToFileMeta,computeLedger)
-- KvGuardAutoArm.js | 7.1K 163L 12-22 | ✓test; cls:KvGuardAutoArm(6m:normalizeScope,shouldAutoArm,pruneExpired,consumeFromMap,armPendingTab,consumePendingTab)
-- KvGuardStorageAndUiHelper.js | 25.5K 495L 12-23 | ✓test; cls:KvGuardStorageAndUiHelper(15m:getStyles,formatToggleLabel,isRootScopeKey,computeNextFilePadId,rewriteAndRegisterFileSpec,rehydrateTurnsToleratingDupF1,isEnabled,loadPersistedState,+7)
-- LiveTurnIndexTracker.js | 12.1K 292L 12-19 | ✓test; cls:LiveTurnIndexTracker(11m:extractPromptKvTurn,extractTelemetryTurn,extractTurnNodeKey,seedHighWater,getHighWater,resolveTurnIndices,bufferLiveTurn,getBufferedTurn,+3)
-- LiveUiSelfTestRunner.js | 14.5K 305L 12-22 | ✓test; cls:LiveUiSelfTestRunner(6m:runFromHud,runAll,checkModelLevelRoundTrip,checkShowThinkingReveal,checkDraftAndChipStageRestore,checkTurnSidebarIdentity)
-- ManifestPermissionValidator.js | 4.1K 102L 12-22 | ✓test; cls:ManifestPermissionValidator(4m:findDisallowedOptionalPermissions,findDisallowedHostPermissions,findInvalidOptionalHostPermissions,validateManifest)
-- MarkdownTurnSanitizer.js | 8.2K 205L 12-19 | ✓test; cls:MarkdownTurnSanitizer(6m:isAttachmentChipElement,stripAttachmentChipNodes,formatInlineBold,stripAttachmentChipLines,restoreDunderIdentifiers,sanitizeResponseMarkdown)
-- ModelTierExecutionHelper.js | 37.3K 739L 12-26 | ✓test; cls:ModelTierExecutionHelper(16m:slugifyModel,extractModelFamily,normalizeTier,normalizeGear,parseHomeRowHeader,formatGearTag,applyGearTagToPrompt,formatSlashHeader,+8)
-- PortalFormAssistOverlay.js | 20.7K 369L 12-22 | ✓test; cls:PortalFormAssistOverlay(7m:countWords,evaluateBudget,getStyles,copyValue,mountOverlay,unmountOverlay,getInjectedOverlayFn)
-- PortalFormBridgeRouter.js | 23.1K 525L 12-22 | ✓test; cls:PortalFormBridgeRouter(14m:isExternalPortalUrl,toOriginPattern,ensureOriginPermission,install,linkPortalToGemini,getLink,pruneTabLink,listOpenPortalTabs,+6)
-- PortalFormFiller.js | 19.4K 390L 12-22 | ✓test; cls:PortalFormFiller(8m:isBlockedTarget,isCopyOnlyWidget,findControl,applyNativeValue,fillField,fillFields,undoFill,getInjectedFillerFn)
-- PortalFormScraper.js | 18.8K 353L 12-22 | ✓test; cls:PortalFormScraper(8m:isSensitiveKey,isInsideAssistOverlay,isControlVisible,extractBudgets,resolveLabel,buildSelector,scrapeDocument,getInjectedScraperFn)
-- PreMountRollbackRecoveryHelper.js | 21.1K 454L 12-23 | ✓test; cls:PreMountRollbackRecoveryHelper(8m:classifyPollFailure,resolveRollbackFileSpecs,formatUploadSessionGuidance,formatPillOverride,reStageWipedSpecsIfNeeded,runBurstCountdown,runNeonBackoffCountdown,handleWaitStreamFailure)
-- PreSendThinkingGuard.js | 32.2K 748L 12-23 | ✓test; cls:PreSendThinkingGuard(5m:readComposerPromptText,isStopResponseButton,resolveManualPickerRequest,buildEnsureThinkingMessage,install)
-- ProbeCardController.js | 62.4K 1101L 12-26 | ✓test; cls:ProbeCardController(26m:syncPathScope,hasAutoEvaluated,markEvaluated,hasUnescapedTrailingBackslash,collapseCommandContinuations,joinProbeBlockLines,extractSiblingReadPaths,stripProbeTags,+18)
-- PromptAttachmentInjector.js | 52.0K 1023L 12-26 | ✓test; cls:PromptAttachmentInjector(25m:FALLBACK_PROMPT_TEMPLATES,isNewChatRootScope,expandTemplateVars,renderPromptTemplate,renderPrompt,formatSprintFailureLogName,syncSessionScopeIfChanged,setWorkspaceFiles,+17)
-- PromptPicklistController.js | 13.6K 344L 12-18 | ✓test; cls:PromptPicklistController(7m:getStyles,filterTemplates,mountStyles,fetchCatalog,fetchTemplateBody,insertPromptBySlug,renderDrawer)
-- QuarantineRepairController.js | 37.1K 741L 12-29 | ✓test; cls:QuarantineRepairController(15m:extractTargetPaths,computeErrorSignature,resolveRepairGear,shouldSuppressEmacsPause,extractDiagnosticMetrics,hasStrictMonotonicReduction,evaluateYoloRepairDecision,formatHeadroomContractLines,+7)
-- QuarantineView.js | 28.9K 616L 12-29 | ✓test; cls:QuarantineView(10m:formatErrorCopyText,appendCopyErrorButton,sendErrorToFix,openInEmacs,promoteQuarantine,resolvePendingQuarantine,renderPendingQuarantineBanner,renderQuarantinePanel,+2)
-- QuotaHudPillController.js | 14.6K 370L 12-26 | ✓test; cls:QuotaHudPillController(11m:getStyles,classifyTone,formatCountdown,formatBadgeText,formatTooltip,resolveSnapshotForScope,mount,updateSnapshot,+3)
-- QuotaMonitorService.js | 29.8K 735L 12-26 | ✓test; cls:QuotaMonitorService(16m:formatRolloverAlarmName,parseRolloverAlarmName,bindChromeApi,initialize,recordTabSlot,getSnapshot,getStatusPayload,loadCachedSnapshots,+8)
-- ReadCardController.js | 32.3K 707L 12-26 | ✓test; cls:ReadCardController(16m:buildStagedPackKey,setActiveSprintScope,getStagedTurnSpecs,markStagedTurnSpecsCommitted,syncPathScope,hasAutoEvaluated,markEvaluated,parseBlockReadInfo,+8)
-- RefusalStrikeLedger.js | 14.1K 307L 12-23 | ✓test; cls:RefusalStrikeLedger(16m:getRetryDelayMs,getStrike1Routing,computeJitteredBackoffMs,isRefusalText,isWipedH1Stub,isStage0Discovery,isCorpusContext,isRefusalTurn,+8)
-- ResponseActionBarController.js | 6.6K 168L 12-26 | ✓test; cls:ResponseActionBarController(5m:shouldDecorateTurn,resolveBarHost,copyTurnAction,decorateTurn,decorateTurns)
-- RetryDraftFormatter.js | 7.1K 168L 12-23 | ✓test; cls:RetryDraftFormatter(7m:isCannedErrorText,stripCannedErrorLines,hasUnclosedModeBTag,isShortWipedStub,formatFailureReason,formatPhaseTarget,buildRetryDraft)
-- RetryFileSpecRelay.js | 9.2K 245L 12-24 | ✓test; cls:RetryFileSpecRelay(5m:normalizeFileSpecs,collectCandidateSpecs,buildAbortedRetryForwardOpts,resolveForController,forwardToStep)
-- SeedHudRenderer.js | 26.3K 635L 12-26 | ✓test; cls:SeedHudRenderer(13m:getStyles,mountRailButton,syncRailState,loadPersistentState,savePersistentState,refreshPresets,formatTierLabel,getAvailableTiersForProject,+5)
-- SelectionGuard.js | 11.0K 255L 12-16 | ✓test; cls:SelectionGuard(9m:containsNode,isGemxNode,syncAriaHiddenWithInert,collectSelections,hasSelectionIn,hasActiveGemxSelection,copyText,createCopyErrorButton,+1)
-- ServiceWorkerImportVerifier.js | 13.4K 430L 12-06 | ✓test; cls:ServiceWorkerImportVerifier(3m:tokenizeModuleSource,inspectSourceImports,verifyServiceWorkerGraph)
-- SprintArchetypeHelper.js | 18.5K 445L 12-26 | ✓test; cls:SprintArchetypeHelper(15m:resolveKind,describeKindBadge,createKindBadgeEl,selectSeedTemplateKey,selectReconTemplateKey,buildFallbackDesignPrompt,isDesignBlockedForYolo,isPreSeededCorpusManifest,+7)
-- SprintAudioNotifier.js | 18.3K 487L 12-14 | ✓test; cls:SprintAudioNotifier(13m:getStyles,formatPillLabel,isActiveStatus,classifyTransition,loadPersistentSetting,setSoundEnabled,toggleSoundEnabled,syncPill,+5)
-- SprintBatchHydrator.js | 52.1K 740L 12-26 | ✓test; cls:SprintBatchHydrator(16m:deriveLibCounterpartPath,prioritizeAndCapBatchFiles,normalizeRelPath,collectMissingBatchFiles,collectHandoffTargetFiles,formatHydratePackName,registerHydratedSpecs,extractReadPackSpecs,+8)
-- SprintBatchTableView.js | 12.5K 266L 12-23 | ✓test; cls:SprintBatchTableView(6m:getStyles,recordBatchRouting,formatModelLabel,resolveBatchRowVisualState,resolveBatchRowRouting,buildPlanBatchesTable)
-- SprintCompletionAutomator.js | 24.5K 473L 12-26 | ✓test; cls:SprintCompletionAutomator(14m:formatCanonicalTitle,extractChatId,isCompletionStatus,isCleanCompletedWorker,loadSettings,setAutoCloseCleanWorkers,renameChatInSidebar,syncTitleForSprint,+6)
-- SprintContextGate.js | 32.6K 718L 12-26 | ✓test; cls:SprintContextGate(16m:computeByteCeilingHint,hasExplicitDataOnlyContextBypass,isDataOnlyContext,buildSeedPackFiles,collectPriorBatchFiles,buildHandoffPackFiles,resolveMonotonicTurnCount,isOverContextGate,+8)
-- SprintController.js | 207.4K 3444L 12-26 | ✓test; cls:SprintController(52m:createDefaultState,isBusyStatus,isPausedStatus,isHaltedStatus,isActiveOrPausedStatus,resolveStage4Scope,buildStagedPromptToken,recordStagedComposerPrompt,+44)
-- SprintCorpusWaveHydrator.js | 19.8K 439L 12-26 | ✓test; cls:SprintCorpusWaveHydrator(10m:extractStandaloneSprintJson,detectPreSeededManifest,toBinaryFileSpec,partitionBatchInputEntries,prunePriorBatchInputSpecs,filterPendingBatchInputs,hydrateSpecsForTransport,hydrateBatchInputSpecs,+2)
-- SprintDiscoveryCoalescer.js | 27.3K 653L 12-26 | ✓test; cls:SprintDiscoveryCoalescer(12m:clampTurnNumber,resolveTurnNumber,stripLeadingGearHeader,resolveNextFilePadId,ownsYoloTab,countConsecutiveReadTurns,appendReadConvergenceNudge,collectTurnDiscovery,+4)
-- SprintDuplicateLaunchGuard.js | 20.6K 413L 12-14 | ✓test; cls:SprintDuplicateLaunchGuard(12m:classifySprintStatus,parseTabId,extractAttachSprintId,collectStatusRecords,evaluateLaunchSync,evaluateLaunch,focusRunningTab,clearAttachGuardState,+4)
-- SprintEntropyBatchAdvisor.js | 14.3K 271L 12-26 | ✓test; cls:SprintEntropyBatchAdvisor(11m:supportsHeadroomHeader,formatHeadroomTag,resolveValidatorFileCap,estimateEntryOutputBytes,calibrateBatch,partitionKLeafBatches,validateSingleShotSplit,injectStreamDropAdvisory,+3)
-- SprintExecutionGatekeeper.js | 47.9K 661L 12-26 | ✓test; cls:SprintExecutionGatekeeper(16m:resolveBridgeProvenance,resetBatchGateProgress,evaluateIncompleteBatchFiles,verifyProjectTestReceipts,stampDiscoveryBlocks,recordBatchAppliedBlocks,updateBatchTestBlockBadges,handleFailedTestGate,+8)
-- SprintHandoffRecoveryHelper.js | 32.0K 716L 12-26 | ✓test; cls:SprintHandoffRecoveryHelper(14m:isActiveIntraBatchWork,isGreenAndKvIntact,evaluateTurnAndContextGate,clearPostBatchLeaseState,drainSettledBlocksBeforeContextGate,formatPrePromotionSessionKey,savePrePromotionTabState,loadPrePromotionTabState,+6)
-- SprintHudRenderer.js | 33.4K 557L 12-23 | ✓test; cls:SprintHudRenderer(16m:hasActiveDrawerSelection,formatDrawerTitle,getStyles,describeStatus,parseBlockSprintSpec,formatCaptureChannelSummary,buildCardLaunchPackFiles,mountRailControls,+8)
-- SprintHydrationSlicePlanner.js | 31.2K 609L 12-26 | ✓test; cls:SprintHydrationSlicePlanner(10m:isUnconditionalConfigPath,isTestFilePath,extractAstSymbolsFromSource,selectMonolithSliceSpecs,shouldPreferSliceHydration,collectActiveKvPaths,planMonolithSliceSpecs,collectReadOnlyPromptFiles,+2)
-- SprintIdLock.js | 7.5K 184L 12-22 | ✓test; cls:SprintIdLock(10m:isAutoGeneratedId,normalizeId,extractAuthoritativeId,formatHeadingLine,formatHeaderLine,stampDiscoveryPrompt,applyToSeedState,resolveLockedId,+2)
-- SprintManualActionsView.js | 25.3K 479L 12-26 | ✓test; cls:SprintManualActionsView(6m:spawnImplSprintFromDesign,triggerForceOverwriteConflict,buildManualActionsBox,buildCompactedRescueBox,mountDrawerPlannerAndIdleCtrls,renderActivePlanDrawerBox)
-- SprintOoTrimHelper.js | 22.2K 581L 12-26 | ✓test; cls:SprintOoTrimHelper(13m:resetOoTrimState,normalizeOoDebtItems,deriveSiblingScope,verifyPromotionAndRecordDebt,selectNextOoTrimTarget,buildOoTrimPrompt,hydrateSingleOverweightFile,hydrateOoTrimStepIfNeeded,+5)
-- SprintPackPruner.js | 27.7K 632L 12-26 | ✓test; cls:SprintPackPruner(11m:isSyncedCommonMirror,isGovernanceOrRouterPath,deriveCounterpartPath,formatBatchTombstone,buildDoneBatchTombstones,formatCompletedSummary,indexWorkspaceFileBytes,estimateFallbackBytes,+3)
-- SprintPlanCardView.js | 37.6K 681L 12-26 | ✓test; cls:SprintPlanCardView(9m:parseBlockSprintSpec,formatCaptureChannelSummary,buildCardLaunchPackFiles,isSprintBlockSuperseded,packCardLaunchSpecs,buildCardLaunchHandoff,launchSprintCardInNewTab,renderSprintPlanCard,+1)
-- SprintPlanLedgerSync.js | 32.6K 638L 12-26 | ✓test; cls:SprintPlanLedgerSync(15m:dedupeManualActions,collectCreditedBatchFiles,ensureUpdateBlockSets,persistUpdateBlockSets,applySingleUpdateIdempotent,syncBatchesFromServerLedger,reconcileMonotonicDoneBatches,prepareHandoffRemainingManifest,+7)
-- SprintQueueDrainHelper.js | 4.1K 108L 12-15 | ✓test; cls:SprintQueueDrainHelper(2m:resolveFiveHourPct,maybeDrainSprintQueue)
-- SprintQuotaPacer.js | 31.2K 702L 12-15 | ✓test; cls:SprintQuotaPacer(14m:extractQuotaSnapshot,rewritePromptGearTag,isBatchMedEligible,evaluateQuotaDecision,refreshLiveQuotaSnapshot,formatPauseDetail,formatPillOverride,resolveNeonFallbackStep,+6)
-- SprintRecoveryCleaner.js | 34.4K 687L 12-26 | ✓test; cls:SprintRecoveryCleaner(16m:bindHostGlobal,bindRuntimeMessenger,wrapHostTimer,bindStreamRetryCallbacks,collectCommittedUploadNames,isIllegalInvocationError,normalizeBridgeError,isMachineStagedDraft,+8)
-- SprintRepairDiskGuard.js | 11.8K 302L 12-26 | ✓test; cls:SprintRepairDiskGuard(9m:collectCurrentFileDigests,recordDiskWriteDigestUpdates,snapshotPreTestDiskState,hasNewDiskWritesSinceLastTest,recordProcessedTurnWatermark,isLatestSettledTurnEligible,hasUnprocessedSettledTurn,hasClosedModeBCapture,+1)
-- SprintRepairPromotionGuard.js | 18.0K 418L 12-26 | ✓test; cls:SprintRepairPromotionGuard(13m:computePromptHeaderHashes,deduplicatePromptBeforeStage,recordPromptHeaderStage,extractFailingTestFiles,recordFailingCallerTests,resolveAllowedTargetProjects,validateRepairWriteTargets,verifyRepairPromotion,+5)
-- SprintRuntimeCoordinator.js | 36.4K 738L 12-24 | ✓test; cls:SprintRuntimeCoordinator(16m:install,mountStreamLockControl,setStreamLockEnabled,syncBridgeStatusDrift,backupSprintState,tryRehydrateReloadedSprint,clearStagedInfoToast,handleTurnAdvanceToastCleanup,+8)
-- SprintSessionBackupStore.js | 12.0K 308L 12-16 | ✓test; cls:SprintSessionBackupStore(6m:resolveBackupScopeKey,resolveTabId,resolveTabIdAsync,applyRehydratedSprintState,backupSprintState,tryRehydrateReloadedSprint)
-- SprintSettlementRechecker.js | 21.8K 533L 12-14 | ✓test; cls:SprintSettlementRechecker(15m:bindCallable,resolveSleepFn,isHiddenTab,hasPendingFenceSignals,readTurnSnapshot,forceDomLayoutRead,measureResponseChars,confirmPostIdleFenceStability,+7)
-- SprintTabKeepAwake.js | 7.1K 155L 12-26 | ✓test; cls:SprintTabKeepAwake(9m:hasDebuggerPermission,requestDebuggerPermission,acquire,uploadFilesViaDebugger,isEditorUnmountedError,reloadTabAndWaitForEditor,ensureEditorReadyWithReload,stageWithColdEscalation,+1)
-- SprintTitlePin.js | 8.6K 214L 12-23 | ✓test; cls:SprintTitlePin(8m:formatTitle,extractChatId,pin,ensurePinned,unpin,dispose,syncSidebarTitleOnce,syncForSprint)
-- SprintTurnSublistRenderer.js | 11.0K 295L 11-26 | ✓test; cls:SprintTurnSublistRenderer(5m:getStyles,recordTurnEvent,buildActiveBatchEvents,installOnHud,enhanceDrawerDom)
-- SprintTurnWatermarkGuard.js | 13.6K 338L 12-17 | ✓test; cls:SprintTurnWatermarkGuard(10m:isNewestSettledTurn,computeBlockSignature,computeTurnSignature,hasProcessedTurnSignature,shouldBypassWatermark,isTurnBlockedByWatermark,recordProcessedTurn,applyStartHereTurnWatermark,+2)
-- SprintUploadScope.js | 14.6K 340L 12-17 | ✓test; cls:SprintUploadScope(7m:recordCommittedUploads,purgeBatchDiscoverySpecs,installCommitAndRetryHooks,bindReadControllerScope,syncReadScope,resetBatchGateProgress,maybeAutoRetryEffortHardStop)
-- SprintVcsReceiptView.js | 6.2K 148L 12-18 | ✓test; cls:SprintVcsReceiptView(5m:resolveSeal,formatProviderBadge,formatReceiptText,triggerManualSeal,mountReceipt)
-- StagedDraftRevoker.js | 22.1K 521L 12-26 | ✓test; cls:StagedDraftRevoker(12m:normalizePromptForHash,computePromptHash,extractChipNames,recordAutoStagedDraft,getAutoStagedDraft,clearProvenance,doesComposerMatchProvenance,clearAutoStagedComposerAndChips,+4)
-- StagePayloadNormalizer.js | 7.9K 197L 12-21 | ✓test; cls:StagePayloadNormalizer(6m:isNewTabTarget,isAutomatedSprintTurn,extractBurstClaimOpts,normalize,buildInlineStageFlags,buildStagePayload)
-- StreamLockAutoPolicy.js | 13.0K 347L 12-26 | ✓test; cls:StreamLockAutoPolicy(9m:bindCollaborators,isActiveYoloEntry,countYoloSprintsBySlot,evaluateTriggers,setManualEnabled,setManualOverride,evaluate,sync,+1)
-- TabPaceIpcGuard.js | 15.6K 288L 12-26 | ✓test; cls:TabPaceIpcGuard(12m:createBreaker,getShared,resetShared,bindContext,shouldSkipTick,resetTab,clearTab,getTabState,+4)
-- TabPickerSeeder.js | 34.4K 652L 12-26 | ✓test; cls:TabPickerSeeder(12m:getMainWorldPickerRunner,getMainWorldWakeBridgeRunner,preWakeDiscoveryTab,normalizeModelPrefix,normalizePickerResult,resolvePickerRequest,buildPickerPayload,resetPickerMutex,+4)
-- TabTelemetryReporter.js | 9.4K 224L 12-24 | ✓test; cls:TabTelemetryReporter(8m:sampleJsHeap,cleanText,collectSnapshot,buildStatusQueryExtras,emitHeartbeat,formatWindowLine,formatDotTooltip,applyDotTooltip)
-- TurnAndThoughtInspector.js | 42.1K 765L 12-26 | ✓test; cls:TurnAndThoughtInspector(14m:filterTopLevelElements,parseCompactSizeBytes,extractCleanText,expandUserPromptIfCollapsed,hasBottomActionBar,detectExplicitTurnError,extractUserAttachmentMeta,extractUserAttachmentNames,+6)
-- TurnArchiveBadgeController.js | 9.7K 223L 12-19 | ✓test; cls:TurnArchiveBadgeController(11m:getStyles,extractChatId,syncScope,hydrateFromPayload,markSaving,markArchived,setDriftState,getTurnStatus,+3)
-- TurnTelemetryTracker.js | 18.2K 417L 12-26 | ✓test; cls:TurnTelemetryTracker(10m:forContext,extractChatId,normalizeModelSlug,normalizeGear,scrapeLivePicker,markStaged,markSent,markFirstChunk,+2)
-- WindowBoundsController.js | 15.6K 381L 12-18 | ✓test; cls:WindowBoundsController(13m:normalizeSpawnMode,sanitizeBounds,formatBoundsSummary,buildWindowUpdateOptions,applyWindowBoundsUpdate,loadPreferences,savePreferences,setSpawnMode,+5)
+- ArchiveHudController.js | 17.9K 419L | ✓test; cls:ArchiveHudController(15m:getStyles,formatToggleLabel,formatHarvestLabel,mountRailControls,syncRailState,loadPersistentSetting,setArchiveEnabled,toggleArchiveEnabled,+7)
+- AttachCardController.js | 43.8K 735L | ✓test; cls:AttachCardController(19m:syncPathScope,hasAutoEvaluated,markEvaluated,setChainCount,resetChainCount,formatCompanionSummary,parseBlockAttachInfo,formatPrimaryButtonLabel,+11)
+- AttachmentMimeNormalizer.js | 5.7K 160L | ✓test; cls:AttachmentMimeNormalizer(7m:binaryMimeForPath,isBinaryPath,isTextPath,isBinarySpec,normalizeMimeType,normalizeSpec,normalizeFileSpecs)
+- AttachSubCardHelper.js | 25.0K 606L | ✓test; cls:AttachSubCardHelper(16m:normalizeAttachIndex,splitSubCardKey,formatSubCardKey,resolveCardKey,resolveRootBlockId,lookupCardState,formatCompanionSummary,parseBlockAttachInfo,+8)
+- BackgroundComposerRelay.js | 25.1K 651L | ✓test; cls:BackgroundComposerRelay(14m:isGeminiUrl,extractChatScope,bindChromeApi,recordTabActivity,recordTabTelemetry,handleRuntimeMessage,focusTab,collectOpenGeminiTabs,+6)
+- BackgroundMediaHydrator.js | 19.0K 434L | ✓test; cls:BackgroundMediaHydrator(12m:clearProjectsRootCache,hasRawSource,isStrippedTextSpec,isSafeRelPath,extractRelPath,resolveWorkspaceLocalPath,stripNonSerializableFields,resolveBridge,+4)
+- BinaryMediaSpecHydrator.js | 16.6K 431L | ✓test; cls:BinaryMediaSpecHydrator(15m:bindHostCallable,inferMediaMimeType,isBinaryMediaPath,isStreamingBinarySpec,normalizeRawFileRoute,toLightweightDescriptor,sanitizeSpecsForIpc,bytesToBase64,+7)
+- BlockDispositionTracker.js | 24.2K 511L | ✓test; cls:BlockDispositionTracker(11m:isReceiptLine,stripBlockReceipts,syncPathScope,recordDisposition,getDisposition,toggleSkip,evaluatePreSend,showPreSendWarningModal,+3)
+- BridgeSocketPool.js | 16.0K 418L | ✓test; cls:BridgeSocketPool(11m:normalizeRoute,isRetryableRoute,isTransientError,isHeavyRoute,getStatus,execute,relayBridgeMessage,createPooledBridgeClient,+3)
+- BusyStreamWaiter.js | 19.9K 517L | ✓test; cls:BusyStreamWaiter(12m:isBusyPageState,extractBusyPageState,isBusyStageResult,evaluatePollReadiness,isActiveBusyPoll,hasPreStageBusySignal,resolveWaitConfig,pollAmbientStream,+4)
+- CdkThinkingProbe.js | 14.5K 330L | ✓test; cls:CdkThinkingProbe(9m:findMoreMenuButton,resolveMenuOverlay,findThinkingMenuItem,dismissMoreMenu,hasNoThinkingMenu,markNoThinkingMenu,clearNoThinkingMenu,openMoreMenuAndFindThinking,+1)
+- CompactionDomRescuer.js | 7.4K 178L | ✓test; cls:CompactionDomRescuer(4m:formatRescuePackName,buildRescuePrompt,harvestIntactDomPrefix,rescueAndHandoff)
+- CompactionGuardController.js | 37.1K 690L | ✓test; cls:CompactionGuardController(16m:getStyles,extractExpectedChallengeFromPrompt,isKvGuardEnabled,toggleKvGuardEnabled,syncPathScope,nextFilePadId,ingestFileSpecs,stampOutboundText,+8)
+- ComposerDomStamper.js | 17.6K 466L | ✓test; cls:ComposerDomStamper(8m:findComposerEditor,stripZeroWidthText,cleanZeroWidthInDom,serializeEditorMarkdown,removeTrailingKvNodes,stripLeadingGearFromDom,replaceStagedComposerDom,stampComposerDomSync)
+- ComposerEnterKeyGuard.js | 15.2K 419L | ✓test; cls:ComposerEnterKeyGuard(9m:resolveEditorTarget,classifyEditorEnterKey,insertNewlineInEditor,clickSendButtonFallback,isAttachmentModalOpen,handleKeydown,bindAttachmentGuard,install,+1)
+- EmailCardMountAdapter.js | 7.1K 179L | ✓test; cls:EmailCardMountAdapter(8m:getStyles,enrichCaptureMeta,isEmailOnlyBlock,formatChannelSummary,syncPathScope,mountStyles,decorateBlock,evaluateAutoEmailRead)
+- EmailDraftCardController.js | 19.5K 468L | ✓test; cls:EmailDraftCardController(9m:shouldAutoEvaluateBlock,parseBlockEmailDraftInfo,getStyles,ensureCardState,updateDraftField,loadAccounts,stageDraft,copyDraftBody,+1)
+- EmailReadCardController.js | 14.0K 366L | ✓test; cls:EmailReadCardController(11m:syncPathScope,hasAutoEvaluated,markEvaluated,getStagedTurnSpecs,markStagedTurnSpecsCommitted,parseBlockEmailReadInfo,ensureCardState,shouldAutoEvaluateBlock,+3)
+- ExecCardController.js | 12.1K 293L | ✓test; cls:ExecCardController(8m:shouldAutoEvaluateBlock,parseBlockExecInfo,ensureCardState,setDraftCommand,setAutoSend,enqueueInteractiveExec,runInteractiveExec,renderWorkbenchPanel)
+- ExtensionReloader.js | 14.9K 381L | ✓test; cls:ExtensionReloader(11m:isBusyPageState,inspectSemaphoreBusyTabs,inspectQuotaMonitorBusyTabs,probeGeminiTabInMainWorld,inspectLiveGeminiTabs,evaluateIdleReloadReadiness,formatReloadNotice,reloadIfIdle,+3)
+- FailedTurnRecoveryTracker.js | 39.2K 748L | ✓test; cls:FailedTurnRecoveryTracker(17m:DEFAULT_RETRY_TEMPLATE,syncPathScope,recordStagedFileSpecs,markStagedSpecsCommitted,getUncommittedSpecsForTurn,filterUncommittedSpecs,extractPreCodeProse,extractOutsidePreProse,+9)
+- FailureLogDeduplicator.js | 15.3K 330L | ✓test; cls:FailureLogDeduplicator(11m:normalizeLogText,computeLogSha12,isFailureLogRecord,recordComposerStagedSpecs,clearComposerStagedSpecs,inspectComposerDomChips,findMatchInComposer,findMatchInUploadRegistry,+3)
+- FormCaptureController.js | 17.4K 379L | ✓test; cls:FormCaptureController(8m:parseFormDirectiveJson,extractFormPayloads,loadCapturePromptText,listPortalTabs,capturePortalTab,pushFormToPortal,openCaptureModal,renderFormCard)
+- GeminiChatHarvester.js | 40.9K 623L | ✓test; cls:GeminiChatHarvester(12m:setArchiveEnabled,cancelHarvest,extractChatId,extractCustomChatTitle,resolveAccountIdentity,findConversationScroller,serializePromptMarkdown,serializeResponseMarkdown,+4)
+- GeminiHarvestTurnCache.js | 36.6K 723L | ✓test; cls:GeminiHarvestTurnCache(16m:normalizeChatId,buildContentTurnKey,disambiguateContentKeys,resolveViewportTurnKeys,cloneTurnRecord,hasTopLevelPrependSpinner,measureTopTurnState,dispatchScrollEvent,+8)
+- GemxConfig.js | 44.1K 718L | ✓test; cls:GemxConfig(20m:VERSION,isCodeLikeFilename,isTestableWorkspacePath,utf8ByteLength,estimateTokensForBytes,estimateTokensForText,syncVersion1132,classifyContextBand,+12)
+- GemxHudView.js | 164.7K 2924L | ✓test; cls:GemxHudView(32m:computeScrollTargetTurnIndex,computeReplyTargetTurnIndex,loadPersistentSettings,setAutoAttachMode,setAutoOpenQuarantineInEmacs,mount,showQuotaOverrideToast,showStreamQueueToast,+24)
+- GemxRouteGate.js | 5.5K 127L | ✓test; cls:GemxRouteGate(6m:extractPathname,isChatRoute,isUsageRoute,parseUsageDocument,runPassiveUsageSnapshot,handleNonChatRoute)
+- HarvestSettlementThinkingHelper.js | 21.4K 432L | ✓test; cls:HarvestSettlementThinkingHelper(10m:filterTopLevel,parseThoughtDurationSec,findInlineThoughtToggle,extractThoughtTextAndHeadings,findThinkingSidePanel,extractSidePanelThoughts,closeThinkingSidePanel,shouldCaptureOnSettlement,+2)
+- HarvestSinglePass.js | 18.0K 358L | ✓test; cls:HarvestSinglePass(7m:resolveTurnPaceMs,isThinkingAlreadyCapturedOrExpanded,resolveTitleSync,recordSyncedTitle,syncSidebarRename,collectVisibleTurns,run)
+- HodoBridgeClient.js | 40.5K 745L | ✓test; cls:HodoBridgeClient(39m:setSessionContext,parseBundleManifestEntries,parseBundleManifestHashes,formatRuntimeError,performHttpRequest,ping,getCapabilities,getStatus,+31)
+- HudActionsMenuController.js | 24.3K 560L | ✓test; cls:HudActionsMenuController(10m:getStyles,isOpen,open,close,toggle,mount,adoptItem,installOnHud,+2)
+- HudDragController.js | 9.3K 172L | ✓test; cls:HudDragController(8m:getStyles,clampPosition,computeDrawerShiftX,attach,applyPosition,resetToDefault,loadSavedPosition,destroy)
+- HudShortcutModal.js | 16.8K 364L | ✓test; cls:HudShortcutModal(12m:getStyles,isEditableTarget,setHandlers,isOpen,filterShortcuts,mount,open,close,+4)
+- HudToastSurfaceHelper.js | 10.7K 238L | ✓test; cls:HudToastSurfaceHelper(11m:setToastVisible,shouldKeepTestFailureToast,syncQuotaDumpDomButton,normalizeChatScope,resolveTestLogProvenance,buildAbortDismissKey,loadDismissedAborts,saveDismissedAborts,+3)
+- HudTopRailCompactHelper.js | 3.2K 74L | ✓test; cls:HudTopRailCompactHelper(3m:getCompactRailStyles,formatCompactSprintLabel,applyCompactSprintButton)
+- IdleTabDomPollGuard.js | 14.6K 368L | ✓test; cls:IdleTabDomPollGuard(11m:isActiveSprintState,isStreamingRuntime,shouldSkipHarvesterPoll,markActivity,isTabUnfocusedOrHidden,isIdle,shouldPausePoll,notifySprintActive,+3)
+- IngestReceiptDrawer.js | 18.2K 437L | ✓test; cls:IngestReceiptDrawer(12m:getOrCreate,normalizePendingQuarantine,extractPendingFromTurns,syncFromStatus,recordQuarantineFailure,recordIngestOutcome,getPendingQuarantine,clearPendingQuarantine,+4)
+- InteractivePickerFailOpenPolicy.js | 9.9K 186L | ✓test; cls:InteractivePickerFailOpenPolicy(10m:hasExplicitModelSwitch,isInteractiveNonYolo,hasMountedModelPill,shouldFailOpen,formatDiagnosticsSuffix,formatUnverifiedWarning,evaluateStageResult,evaluateBootstrapGuardFailure,+2)
+- KvCacheLedger.js | 32.2K 623L | ✓test; cls:KvCacheLedger(5m:estimateAttachmentTokens,parseSliceSpec,indexWorkspaceFiles,matchChipToFileMeta,computeLedger)
+- KvGuardAutoArm.js | 7.1K 163L | ✓test; cls:KvGuardAutoArm(6m:normalizeScope,shouldAutoArm,pruneExpired,consumeFromMap,armPendingTab,consumePendingTab)
+- KvGuardStorageAndUiHelper.js | 25.5K 495L | ✓test; cls:KvGuardStorageAndUiHelper(15m:getStyles,formatToggleLabel,isRootScopeKey,computeNextFilePadId,rewriteAndRegisterFileSpec,rehydrateTurnsToleratingDupF1,isEnabled,loadPersistedState,+7)
+- LiveTurnIndexTracker.js | 12.1K 292L | ✓test; cls:LiveTurnIndexTracker(11m:extractPromptKvTurn,extractTelemetryTurn,extractTurnNodeKey,seedHighWater,getHighWater,resolveTurnIndices,bufferLiveTurn,getBufferedTurn,+3)
+- LiveUiSelfTestRunner.js | 14.5K 305L | ✓test; cls:LiveUiSelfTestRunner(6m:runFromHud,runAll,checkModelLevelRoundTrip,checkShowThinkingReveal,checkDraftAndChipStageRestore,checkTurnSidebarIdentity)
+- ManifestPermissionValidator.js | 4.1K 102L | ✓test; cls:ManifestPermissionValidator(4m:findDisallowedOptionalPermissions,findDisallowedHostPermissions,findInvalidOptionalHostPermissions,validateManifest)
+- MarkdownTurnSanitizer.js | 8.2K 205L | ✓test; cls:MarkdownTurnSanitizer(6m:isAttachmentChipElement,stripAttachmentChipNodes,formatInlineBold,stripAttachmentChipLines,restoreDunderIdentifiers,sanitizeResponseMarkdown)
+- ModelTierExecutionHelper.js | 37.3K 739L | ✓test; cls:ModelTierExecutionHelper(16m:slugifyModel,extractModelFamily,normalizeTier,normalizeGear,parseHomeRowHeader,formatGearTag,applyGearTagToPrompt,formatSlashHeader,+8)
+- PortalFormAssistOverlay.js | 20.7K 369L | ✓test; cls:PortalFormAssistOverlay(7m:countWords,evaluateBudget,getStyles,copyValue,mountOverlay,unmountOverlay,getInjectedOverlayFn)
+- PortalFormBridgeRouter.js | 23.1K 525L | ✓test; cls:PortalFormBridgeRouter(14m:isExternalPortalUrl,toOriginPattern,ensureOriginPermission,install,linkPortalToGemini,getLink,pruneTabLink,listOpenPortalTabs,+6)
+- PortalFormFiller.js | 19.4K 390L | ✓test; cls:PortalFormFiller(8m:isBlockedTarget,isCopyOnlyWidget,findControl,applyNativeValue,fillField,fillFields,undoFill,getInjectedFillerFn)
+- PortalFormScraper.js | 18.8K 353L | ✓test; cls:PortalFormScraper(8m:isSensitiveKey,isInsideAssistOverlay,isControlVisible,extractBudgets,resolveLabel,buildSelector,scrapeDocument,getInjectedScraperFn)
+- PreMountRollbackRecoveryHelper.js | 21.1K 454L | ✓test; cls:PreMountRollbackRecoveryHelper(8m:classifyPollFailure,resolveRollbackFileSpecs,formatUploadSessionGuidance,formatPillOverride,reStageWipedSpecsIfNeeded,runBurstCountdown,runNeonBackoffCountdown,handleWaitStreamFailure)
+- PreSendThinkingGuard.js | 32.2K 748L | ✓test; cls:PreSendThinkingGuard(5m:readComposerPromptText,isStopResponseButton,resolveManualPickerRequest,buildEnsureThinkingMessage,install)
+- ProbeCardController.js | 62.4K 1101L | ✓test; cls:ProbeCardController(26m:syncPathScope,hasAutoEvaluated,markEvaluated,hasUnescapedTrailingBackslash,collapseCommandContinuations,joinProbeBlockLines,extractSiblingReadPaths,stripProbeTags,+18)
+- PromptAttachmentInjector.js | 52.0K 1023L | ✓test; cls:PromptAttachmentInjector(25m:FALLBACK_PROMPT_TEMPLATES,isNewChatRootScope,expandTemplateVars,renderPromptTemplate,renderPrompt,formatSprintFailureLogName,syncSessionScopeIfChanged,setWorkspaceFiles,+17)
+- PromptPicklistController.js | 13.6K 344L | ✓test; cls:PromptPicklistController(7m:getStyles,filterTemplates,mountStyles,fetchCatalog,fetchTemplateBody,insertPromptBySlug,renderDrawer)
+- QuarantineRepairController.js | 37.1K 741L | ✓test; cls:QuarantineRepairController(15m:extractTargetPaths,computeErrorSignature,resolveRepairGear,shouldSuppressEmacsPause,extractDiagnosticMetrics,hasStrictMonotonicReduction,evaluateYoloRepairDecision,formatHeadroomContractLines,+7)
+- QuarantineView.js | 28.9K 616L | ✓test; cls:QuarantineView(10m:formatErrorCopyText,appendCopyErrorButton,sendErrorToFix,openInEmacs,promoteQuarantine,resolvePendingQuarantine,renderPendingQuarantineBanner,renderQuarantinePanel,+2)
+- QuotaHudPillController.js | 14.6K 370L | ✓test; cls:QuotaHudPillController(11m:getStyles,classifyTone,formatCountdown,formatBadgeText,formatTooltip,resolveSnapshotForScope,mount,updateSnapshot,+3)
+- QuotaMonitorService.js | 29.8K 735L | ✓test; cls:QuotaMonitorService(16m:formatRolloverAlarmName,parseRolloverAlarmName,bindChromeApi,initialize,recordTabSlot,getSnapshot,getStatusPayload,loadCachedSnapshots,+8)
+- ReadCardController.js | 32.3K 707L | ✓test; cls:ReadCardController(16m:buildStagedPackKey,setActiveSprintScope,getStagedTurnSpecs,markStagedTurnSpecsCommitted,syncPathScope,hasAutoEvaluated,markEvaluated,parseBlockReadInfo,+8)
+- RefusalStrikeLedger.js | 14.1K 307L | ✓test; cls:RefusalStrikeLedger(16m:getRetryDelayMs,getStrike1Routing,computeJitteredBackoffMs,isRefusalText,isWipedH1Stub,isStage0Discovery,isCorpusContext,isRefusalTurn,+8)
+- ResponseActionBarController.js | 6.6K 168L | ✓test; cls:ResponseActionBarController(5m:shouldDecorateTurn,resolveBarHost,copyTurnAction,decorateTurn,decorateTurns)
+- RetryDraftFormatter.js | 7.1K 168L | ✓test; cls:RetryDraftFormatter(7m:isCannedErrorText,stripCannedErrorLines,hasUnclosedModeBTag,isShortWipedStub,formatFailureReason,formatPhaseTarget,buildRetryDraft)
+- RetryFileSpecRelay.js | 9.2K 245L | ✓test; cls:RetryFileSpecRelay(5m:normalizeFileSpecs,collectCandidateSpecs,buildAbortedRetryForwardOpts,resolveForController,forwardToStep)
+- SeedHudRenderer.js | 26.3K 635L | ✓test; cls:SeedHudRenderer(13m:getStyles,mountRailButton,syncRailState,loadPersistentState,savePersistentState,refreshPresets,formatTierLabel,getAvailableTiersForProject,+5)
+- SelectionGuard.js | 11.0K 255L | ✓test; cls:SelectionGuard(9m:containsNode,isGemxNode,syncAriaHiddenWithInert,collectSelections,hasSelectionIn,hasActiveGemxSelection,copyText,createCopyErrorButton,+1)
+- ServiceWorkerImportVerifier.js | 13.4K 430L | ✓test; cls:ServiceWorkerImportVerifier(3m:tokenizeModuleSource,inspectSourceImports,verifyServiceWorkerGraph)
+- SprintArchetypeHelper.js | 18.5K 445L | ✓test; cls:SprintArchetypeHelper(15m:resolveKind,describeKindBadge,createKindBadgeEl,selectSeedTemplateKey,selectReconTemplateKey,buildFallbackDesignPrompt,isDesignBlockedForYolo,isPreSeededCorpusManifest,+7)
+- SprintAudioNotifier.js | 18.3K 487L | ✓test; cls:SprintAudioNotifier(13m:getStyles,formatPillLabel,isActiveStatus,classifyTransition,loadPersistentSetting,setSoundEnabled,toggleSoundEnabled,syncPill,+5)
+- SprintBatchHydrator.js | 52.1K 740L | ✓test; cls:SprintBatchHydrator(16m:deriveLibCounterpartPath,prioritizeAndCapBatchFiles,normalizeRelPath,collectMissingBatchFiles,collectHandoffTargetFiles,formatHydratePackName,registerHydratedSpecs,extractReadPackSpecs,+8)
+- SprintBatchTableView.js | 12.5K 266L | ✓test; cls:SprintBatchTableView(6m:getStyles,recordBatchRouting,formatModelLabel,resolveBatchRowVisualState,resolveBatchRowRouting,buildPlanBatchesTable)
+- SprintCompletionAutomator.js | 24.5K 473L | ✓test; cls:SprintCompletionAutomator(14m:formatCanonicalTitle,extractChatId,isCompletionStatus,isCleanCompletedWorker,loadSettings,setAutoCloseCleanWorkers,renameChatInSidebar,syncTitleForSprint,+6)
+- SprintContextGate.js | 32.6K 718L | ✓test; cls:SprintContextGate(16m:computeByteCeilingHint,hasExplicitDataOnlyContextBypass,isDataOnlyContext,buildSeedPackFiles,collectPriorBatchFiles,buildHandoffPackFiles,resolveMonotonicTurnCount,isOverContextGate,+8)
+- SprintController.js | 207.4K 3444L | ✓test; cls:SprintController(52m:createDefaultState,isBusyStatus,isPausedStatus,isHaltedStatus,isActiveOrPausedStatus,resolveStage4Scope,buildStagedPromptToken,recordStagedComposerPrompt,+44)
+- SprintCorpusWaveHydrator.js | 19.8K 439L | ✓test; cls:SprintCorpusWaveHydrator(10m:extractStandaloneSprintJson,detectPreSeededManifest,toBinaryFileSpec,partitionBatchInputEntries,prunePriorBatchInputSpecs,filterPendingBatchInputs,hydrateSpecsForTransport,hydrateBatchInputSpecs,+2)
+- SprintDiscoveryCoalescer.js | 27.3K 653L | ✓test; cls:SprintDiscoveryCoalescer(12m:clampTurnNumber,resolveTurnNumber,stripLeadingGearHeader,resolveNextFilePadId,ownsYoloTab,countConsecutiveReadTurns,appendReadConvergenceNudge,collectTurnDiscovery,+4)
+- SprintDuplicateLaunchGuard.js | 20.6K 413L | ✓test; cls:SprintDuplicateLaunchGuard(12m:classifySprintStatus,parseTabId,extractAttachSprintId,collectStatusRecords,evaluateLaunchSync,evaluateLaunch,focusRunningTab,clearAttachGuardState,+4)
+- SprintEntropyBatchAdvisor.js | 14.3K 271L | ✓test; cls:SprintEntropyBatchAdvisor(11m:supportsHeadroomHeader,formatHeadroomTag,resolveValidatorFileCap,estimateEntryOutputBytes,calibrateBatch,partitionKLeafBatches,validateSingleShotSplit,injectStreamDropAdvisory,+3)
+- SprintExecutionGatekeeper.js | 47.9K 661L | ✓test; cls:SprintExecutionGatekeeper(16m:resolveBridgeProvenance,resetBatchGateProgress,evaluateIncompleteBatchFiles,verifyProjectTestReceipts,stampDiscoveryBlocks,recordBatchAppliedBlocks,updateBatchTestBlockBadges,handleFailedTestGate,+8)
+- SprintHandoffRecoveryHelper.js | 32.0K 716L | ✓test; cls:SprintHandoffRecoveryHelper(14m:isActiveIntraBatchWork,isGreenAndKvIntact,evaluateTurnAndContextGate,clearPostBatchLeaseState,drainSettledBlocksBeforeContextGate,formatPrePromotionSessionKey,savePrePromotionTabState,loadPrePromotionTabState,+6)
+- SprintHudRenderer.js | 33.4K 557L | ✓test; cls:SprintHudRenderer(16m:hasActiveDrawerSelection,formatDrawerTitle,getStyles,describeStatus,parseBlockSprintSpec,formatCaptureChannelSummary,buildCardLaunchPackFiles,mountRailControls,+8)
+- SprintHydrationSlicePlanner.js | 31.2K 609L | ✓test; cls:SprintHydrationSlicePlanner(10m:isUnconditionalConfigPath,isTestFilePath,extractAstSymbolsFromSource,selectMonolithSliceSpecs,shouldPreferSliceHydration,collectActiveKvPaths,planMonolithSliceSpecs,collectReadOnlyPromptFiles,+2)
+- SprintIdLock.js | 7.5K 184L | ✓test; cls:SprintIdLock(10m:isAutoGeneratedId,normalizeId,extractAuthoritativeId,formatHeadingLine,formatHeaderLine,stampDiscoveryPrompt,applyToSeedState,resolveLockedId,+2)
+- SprintManualActionsView.js | 25.3K 479L | ✓test; cls:SprintManualActionsView(6m:spawnImplSprintFromDesign,triggerForceOverwriteConflict,buildManualActionsBox,buildCompactedRescueBox,mountDrawerPlannerAndIdleCtrls,renderActivePlanDrawerBox)
+- SprintOoTrimHelper.js | 22.2K 581L | ✓test; cls:SprintOoTrimHelper(13m:resetOoTrimState,normalizeOoDebtItems,deriveSiblingScope,verifyPromotionAndRecordDebt,selectNextOoTrimTarget,buildOoTrimPrompt,hydrateSingleOverweightFile,hydrateOoTrimStepIfNeeded,+5)
+- SprintPackPruner.js | 27.7K 632L | ✓test; cls:SprintPackPruner(11m:isSyncedCommonMirror,isGovernanceOrRouterPath,deriveCounterpartPath,formatBatchTombstone,buildDoneBatchTombstones,formatCompletedSummary,indexWorkspaceFileBytes,estimateFallbackBytes,+3)
+- SprintPlanCardView.js | 37.6K 681L | ✓test; cls:SprintPlanCardView(9m:parseBlockSprintSpec,formatCaptureChannelSummary,buildCardLaunchPackFiles,isSprintBlockSuperseded,packCardLaunchSpecs,buildCardLaunchHandoff,launchSprintCardInNewTab,renderSprintPlanCard,+1)
+- SprintPlanLedgerSync.js | 32.6K 638L | ✓test; cls:SprintPlanLedgerSync(15m:dedupeManualActions,collectCreditedBatchFiles,ensureUpdateBlockSets,persistUpdateBlockSets,applySingleUpdateIdempotent,syncBatchesFromServerLedger,reconcileMonotonicDoneBatches,prepareHandoffRemainingManifest,+7)
+- SprintQueueDrainHelper.js | 4.1K 108L | ✓test; cls:SprintQueueDrainHelper(2m:resolveFiveHourPct,maybeDrainSprintQueue)
+- SprintQuotaPacer.js | 31.2K 702L | ✓test; cls:SprintQuotaPacer(14m:extractQuotaSnapshot,rewritePromptGearTag,isBatchMedEligible,evaluateQuotaDecision,refreshLiveQuotaSnapshot,formatPauseDetail,formatPillOverride,resolveNeonFallbackStep,+6)
+- SprintRecoveryCleaner.js | 34.4K 687L | ✓test; cls:SprintRecoveryCleaner(16m:bindHostGlobal,bindRuntimeMessenger,wrapHostTimer,bindStreamRetryCallbacks,collectCommittedUploadNames,isIllegalInvocationError,normalizeBridgeError,isMachineStagedDraft,+8)
+- SprintRepairDiskGuard.js | 11.8K 302L | ✓test; cls:SprintRepairDiskGuard(9m:collectCurrentFileDigests,recordDiskWriteDigestUpdates,snapshotPreTestDiskState,hasNewDiskWritesSinceLastTest,recordProcessedTurnWatermark,isLatestSettledTurnEligible,hasUnprocessedSettledTurn,hasClosedModeBCapture,+1)
+- SprintRepairPromotionGuard.js | 18.0K 418L | ✓test; cls:SprintRepairPromotionGuard(13m:computePromptHeaderHashes,deduplicatePromptBeforeStage,recordPromptHeaderStage,extractFailingTestFiles,recordFailingCallerTests,resolveAllowedTargetProjects,validateRepairWriteTargets,verifyRepairPromotion,+5)
+- SprintRuntimeCoordinator.js | 36.4K 738L | ✓test; cls:SprintRuntimeCoordinator(16m:install,mountStreamLockControl,setStreamLockEnabled,syncBridgeStatusDrift,backupSprintState,tryRehydrateReloadedSprint,clearStagedInfoToast,handleTurnAdvanceToastCleanup,+8)
+- SprintSessionBackupStore.js | 12.0K 308L | ✓test; cls:SprintSessionBackupStore(6m:resolveBackupScopeKey,resolveTabId,resolveTabIdAsync,applyRehydratedSprintState,backupSprintState,tryRehydrateReloadedSprint)
+- SprintSettlementRechecker.js | 21.8K 533L | ✓test; cls:SprintSettlementRechecker(15m:bindCallable,resolveSleepFn,isHiddenTab,hasPendingFenceSignals,readTurnSnapshot,forceDomLayoutRead,measureResponseChars,confirmPostIdleFenceStability,+7)
+- SprintTabKeepAwake.js | 7.1K 155L | ✓test; cls:SprintTabKeepAwake(9m:hasDebuggerPermission,requestDebuggerPermission,acquire,uploadFilesViaDebugger,isEditorUnmountedError,reloadTabAndWaitForEditor,ensureEditorReadyWithReload,stageWithColdEscalation,+1)
+- SprintTitlePin.js | 8.6K 214L | ✓test; cls:SprintTitlePin(8m:formatTitle,extractChatId,pin,ensurePinned,unpin,dispose,syncSidebarTitleOnce,syncForSprint)
+- SprintTurnSublistRenderer.js | 11.0K 295L | ✓test; cls:SprintTurnSublistRenderer(5m:getStyles,recordTurnEvent,buildActiveBatchEvents,installOnHud,enhanceDrawerDom)
+- SprintTurnWatermarkGuard.js | 13.6K 338L | ✓test; cls:SprintTurnWatermarkGuard(10m:isNewestSettledTurn,computeBlockSignature,computeTurnSignature,hasProcessedTurnSignature,shouldBypassWatermark,isTurnBlockedByWatermark,recordProcessedTurn,applyStartHereTurnWatermark,+2)
+- SprintUploadScope.js | 14.6K 340L | ✓test; cls:SprintUploadScope(7m:recordCommittedUploads,purgeBatchDiscoverySpecs,installCommitAndRetryHooks,bindReadControllerScope,syncReadScope,resetBatchGateProgress,maybeAutoRetryEffortHardStop)
+- SprintVcsReceiptView.js | 6.2K 148L | ✓test; cls:SprintVcsReceiptView(5m:resolveSeal,formatProviderBadge,formatReceiptText,triggerManualSeal,mountReceipt)
+- StagedDraftRevoker.js | 22.1K 521L | ✓test; cls:StagedDraftRevoker(12m:normalizePromptForHash,computePromptHash,extractChipNames,recordAutoStagedDraft,getAutoStagedDraft,clearProvenance,doesComposerMatchProvenance,clearAutoStagedComposerAndChips,+4)
+- StagePayloadNormalizer.js | 7.9K 197L | ✓test; cls:StagePayloadNormalizer(6m:isNewTabTarget,isAutomatedSprintTurn,extractBurstClaimOpts,normalize,buildInlineStageFlags,buildStagePayload)
+- StreamLockAutoPolicy.js | 13.0K 347L | ✓test; cls:StreamLockAutoPolicy(9m:bindCollaborators,isActiveYoloEntry,countYoloSprintsBySlot,evaluateTriggers,setManualEnabled,setManualOverride,evaluate,sync,+1)
+- TabPaceIpcGuard.js | 15.6K 288L | ✓test; cls:TabPaceIpcGuard(12m:createBreaker,getShared,resetShared,bindContext,shouldSkipTick,resetTab,clearTab,getTabState,+4)
+- TabPickerSeeder.js | 34.4K 652L | ✓test; cls:TabPickerSeeder(12m:getMainWorldPickerRunner,getMainWorldWakeBridgeRunner,preWakeDiscoveryTab,normalizeModelPrefix,normalizePickerResult,resolvePickerRequest,buildPickerPayload,resetPickerMutex,+4)
+- TabTelemetryReporter.js | 9.4K 224L | ✓test; cls:TabTelemetryReporter(8m:sampleJsHeap,cleanText,collectSnapshot,buildStatusQueryExtras,emitHeartbeat,formatWindowLine,formatDotTooltip,applyDotTooltip)
+- TurnAndThoughtInspector.js | 42.1K 765L | ✓test; cls:TurnAndThoughtInspector(14m:filterTopLevelElements,parseCompactSizeBytes,extractCleanText,expandUserPromptIfCollapsed,hasBottomActionBar,detectExplicitTurnError,extractUserAttachmentMeta,extractUserAttachmentNames,+6)
+- TurnArchiveBadgeController.js | 9.7K 223L | ✓test; cls:TurnArchiveBadgeController(11m:getStyles,extractChatId,syncScope,hydrateFromPayload,markSaving,markArchived,setDriftState,getTurnStatus,+3)
+- TurnTelemetryTracker.js | 18.2K 417L | ✓test; cls:TurnTelemetryTracker(10m:forContext,extractChatId,normalizeModelSlug,normalizeGear,scrapeLivePicker,markStaged,markSent,markFirstChunk,+2)
+- WindowBoundsController.js | 15.6K 381L | ✓test; cls:WindowBoundsController(13m:normalizeSpawnMode,sanitizeBounds,formatBoundsSummary,buildWindowUpdateOptions,applyWindowBoundsUpdate,loadPreferences,savePreferences,setSpawnMode,+5)
 
 ## chatx/lib/javascript/mxy/chatx/dom (2 files, 18.2K)
-- DomCanary.js | 7.0K 209L 12-20 | ✓test; cls:DomCanary(5m:getContracts,auditSurface,auditDocument,auditHtml,auditGoldenBundle)
-- DomSkeletonNormalizer.js | 11.3K 299L 12-20 | ✓test; cls:DomSkeletonNormalizer(8m:isStrippedAttribute,normalizeAttributeValue,normalizeClassList,normalizeStyleValue,parseHtmlToDom,serializeElement,normalizeHtml,captureAncestorHtml)
+- DomCanary.js | 7.0K 209L | ✓test; cls:DomCanary(5m:getContracts,auditSurface,auditDocument,auditHtml,auditGoldenBundle)
+- DomSkeletonNormalizer.js | 11.3K 299L | ✓test; cls:DomSkeletonNormalizer(8m:isStrippedAttribute,normalizeAttributeValue,normalizeClassList,normalizeStyleValue,parseHtmlToDom,serializeElement,normalizeHtml,captureAncestorHtml)
 
 ## chatx/lib/javascript/mxy/core/chromex (32 files, 782.5K)
-- AlternatePickerAdapter.js | 71.7K 747L 12-26 | ✓vendored-test; cls:AlternatePickerAdapter
-- CdpTabKeepAwake.js | 57.0K 749L 12-26 | ✓vendored-test; cls:CdpTabKeepAwake; fn:installCdpTabKeepAwakeRouter
-- DomFileChipHelper.js | 26.0K 312L 12-26 | ✓vendored-test; cls:DomFileChipHelper
-- FlightEventRingBuffer.js | 6.1K 161L 12-26 | ✓vendored-test; cls:FlightEventRingBuffer
-- FsHandleStore.js | 5.6K 170L 12-26 | ✓vendored-test; cls:FsHandleStore
-- GeminiAccountIdentity.js | 11.0K 231L 12-26 | ✓vendored-test; cls:GeminiAccountIdentity; fn:extractVerifiedAccountIdentity,buildAccountScopedGeminiUrl
-- GeminiComposerUploader.js | 80.0K 490L 12-26 | ✓vendored-test; cls:GeminiComposerUploader
-- GeminiMainWorldKernel.js | 25.3K 406L 12-26 | ✓vendored-test; cls:GeminiMainWorldKernel
-- GeminiModalAndPickerRuntime.js | 62.2K 709L 12-26 | ✓vendored-test; cls:GeminiModalAndPickerRuntime
-- GeminiModelCatalogScraper.js | 18.1K 335L 12-26 | ✓vendored-test; cls:GeminiModelCatalogScraper
-- GeminiPageRuntime.js | 17.6K 303L 12-26 | ✓vendored-test; cls:GeminiPageRuntime
-- GeminiPageStateMonitor.js | 32.4K 672L 12-26 | ✓vendored-test; cls:GeminiPageStateMonitor
-- GeminiPickerAndIdentity.js | 15.2K 233L 12-26 | ✓vendored-test; cls:GeminiPickerAndIdentity
-- GeminiResponseActionBar.js | 7.8K 176L 12-26 | ✓vendored-test; cls:GeminiResponseActionBar
-- GeminiSidebarController.js | 13.8K 227L 12-26 | ✓vendored-test; cls:GeminiSidebarController
-- GeminiStreamAndStopRuntime.js | 55.4K 472L 12-26 | ✓vendored-test; cls:GeminiStreamAndStopRuntime
-- GeminiUiAnomalySerializer.js | 17.2K 274L 12-26 | ✓vendored-test; cls:GeminiUiAnomalySerializer; fn:serializeUiAnomalySnapshot
-- GeminiUsageScraper.js | 19.5K 467L 12-26 | ✓vendored-test; cls:GeminiUsageScraper
-- GemMenuPopoverAdapter.js | 14.4K 229L 12-26 | ✓vendored-test; cls:GemMenuPopoverAdapter
-- HumanPaceClock.js | 7.8K 172L 12-26 | ✓vendored-test; cls:HumanPaceClock
-- KvPossessionLedger.js | 34.3K 752L 12-26 | ✓vendored-test; cls:KvPossessionLedger
-- PeriodicTablePickerGuard.js | 13.5K 248L 12-26 | ✓vendored-test; cls:PeriodicTablePickerGuard
-- PickerClosedPillResolver.js | 35.6K 608L 12-26 | ✓vendored-test; cls:PickerClosedPillResolver
-- PickerSubmenuHelper.js | 17.4K 312L 12-26 | ✓vendored-test; cls:PickerSubmenuHelper
-- PromptAttachmentGuard.js | 30.2K 743L 12-26 | ✓vendored-test; cls:PromptAttachmentGuard
-- SafeTabSpawner.js | 20.0K 470L 12-26 | ✓vendored-test; cls:SafeTabSpawner
-- TabIpcBreaker.js | 9.9K 221L 12-26 | ✓vendored-test; cls:TabIpcBreaker
-- TabSidePanelRouter.js | 13.1K 401L 12-26 | ✓vendored-test; cls:TabSidePanelRouter
-- ThinkingIdleGuard.js | 8.8K 233L 12-26 | ✓vendored-test; cls:ThinkingIdleGuard
-- UploadSpinnerTimeoutHelper.js | 11.3K 178L 12-26 | ✓vendored-test; cls:UploadSpinnerTimeoutHelper
-- WebTurnReadinessMonitor.js | 17.6K 492L 12-26 | ✓vendored-test; cls:WebTurnReadinessMonitor
-- WorkerTimer.js | 6.8K 219L 12-26 | ✓vendored-test; cls:WorkerTimer
+- AlternatePickerAdapter.js | 71.7K 747L | ✓vendored-test; cls:AlternatePickerAdapter
+- CdpTabKeepAwake.js | 57.0K 749L | ✓vendored-test; cls:CdpTabKeepAwake; fn:installCdpTabKeepAwakeRouter
+- DomFileChipHelper.js | 26.0K 312L | ✓vendored-test; cls:DomFileChipHelper
+- FlightEventRingBuffer.js | 6.1K 161L | ✓vendored-test; cls:FlightEventRingBuffer
+- FsHandleStore.js | 5.6K 170L | ✓vendored-test; cls:FsHandleStore
+- GeminiAccountIdentity.js | 11.0K 231L | ✓vendored-test; cls:GeminiAccountIdentity; fn:extractVerifiedAccountIdentity,buildAccountScopedGeminiUrl
+- GeminiComposerUploader.js | 80.0K 490L | ✓vendored-test; cls:GeminiComposerUploader
+- GeminiMainWorldKernel.js | 25.3K 406L | ✓vendored-test; cls:GeminiMainWorldKernel
+- GeminiModalAndPickerRuntime.js | 62.2K 709L | ✓vendored-test; cls:GeminiModalAndPickerRuntime
+- GeminiModelCatalogScraper.js | 18.1K 335L | ✓vendored-test; cls:GeminiModelCatalogScraper
+- GeminiPageRuntime.js | 17.6K 303L | ✓vendored-test; cls:GeminiPageRuntime
+- GeminiPageStateMonitor.js | 32.4K 672L | ✓vendored-test; cls:GeminiPageStateMonitor
+- GeminiPickerAndIdentity.js | 15.2K 233L | ✓vendored-test; cls:GeminiPickerAndIdentity
+- GeminiResponseActionBar.js | 7.8K 176L | ✓vendored-test; cls:GeminiResponseActionBar
+- GeminiSidebarController.js | 13.8K 227L | ✓vendored-test; cls:GeminiSidebarController
+- GeminiStreamAndStopRuntime.js | 55.4K 472L | ✓vendored-test; cls:GeminiStreamAndStopRuntime
+- GeminiUiAnomalySerializer.js | 17.2K 274L | ✓vendored-test; cls:GeminiUiAnomalySerializer; fn:serializeUiAnomalySnapshot
+- GeminiUsageScraper.js | 19.5K 467L | ✓vendored-test; cls:GeminiUsageScraper
+- GemMenuPopoverAdapter.js | 14.4K 229L | ✓vendored-test; cls:GemMenuPopoverAdapter
+- HumanPaceClock.js | 7.8K 172L | ✓vendored-test; cls:HumanPaceClock
+- KvPossessionLedger.js | 34.3K 752L | ✓vendored-test; cls:KvPossessionLedger
+- PeriodicTablePickerGuard.js | 13.5K 248L | ✓vendored-test; cls:PeriodicTablePickerGuard
+- PickerClosedPillResolver.js | 35.6K 608L | ✓vendored-test; cls:PickerClosedPillResolver
+- PickerSubmenuHelper.js | 17.4K 312L | ✓vendored-test; cls:PickerSubmenuHelper
+- PromptAttachmentGuard.js | 30.2K 743L | ✓vendored-test; cls:PromptAttachmentGuard
+- SafeTabSpawner.js | 20.0K 470L | ✓vendored-test; cls:SafeTabSpawner
+- TabIpcBreaker.js | 9.9K 221L | ✓vendored-test; cls:TabIpcBreaker
+- TabSidePanelRouter.js | 13.1K 401L | ✓vendored-test; cls:TabSidePanelRouter
+- ThinkingIdleGuard.js | 8.8K 233L | ✓vendored-test; cls:ThinkingIdleGuard
+- UploadSpinnerTimeoutHelper.js | 11.3K 178L | ✓vendored-test; cls:UploadSpinnerTimeoutHelper
+- WebTurnReadinessMonitor.js | 17.6K 492L | ✓vendored-test; cls:WebTurnReadinessMonitor
+- WorkerTimer.js | 6.8K 219L | ✓vendored-test; cls:WorkerTimer
 
 ## chatx/lib/javascript/mxy/core/markdown (1 files, 10.6K)
-- MarkdownFenceCodec.js | 10.6K 293L 12-26 | ✓vendored-test; cls:MarkdownFenceCodec
+- MarkdownFenceCodec.js | 10.6K 293L | ✓vendored-test; cls:MarkdownFenceCodec
 
 ## chatx/lib/javascript/mxy/core/prompts (1 files, 12.9K)
-- PromptCatalog.js | 12.9K 373L 12-26 | ✓vendored-test; cls:PromptCatalog
+- PromptCatalog.js | 12.9K 373L | ✓vendored-test; cls:PromptCatalog
 
 ## chatx/lib/javascript/mxy/core/sprint (4 files, 92.7K)
-- SprintManifestValidator.js | 43.7K 725L 12-26 | ✓vendored-test; cls:SprintManifestValidator
-- SprintPlanReducer.js | 22.9K 477L 12-26 | ✓vendored-test; cls:SprintPlanReducer
-- SprintUpdateNormalizer.js | 23.1K 544L 12-26 | ✓vendored-test; cls:SprintUpdateNormalizer
-- WorkspaceRootPolicy.js | 3.1K 121L 12-27 | ✓vendored-test; cls:WorkspaceRootPolicy
+- SprintManifestValidator.js | 43.7K 725L | ✓vendored-test; cls:SprintManifestValidator
+- SprintPlanReducer.js | 22.9K 477L | ✓vendored-test; cls:SprintPlanReducer
+- SprintUpdateNormalizer.js | 23.1K 544L | ✓vendored-test; cls:SprintUpdateNormalizer
+- WorkspaceRootPolicy.js | 3.1K 121L | ✓vendored-test; cls:WorkspaceRootPolicy
 
 ## chatx/lib/python/mxy/chatx/server (9 files, 110.3K)
-- __init__.py | 1.3K 47L 12-29
-- BridgeHandler.py | 32.6K 747L 12-29 | ✓test; cls:BridgeHandler(15m:checkRequestAuth,buildStatusPayload,listWorkspaceFiles,executeReadFiles,executeRawFile,executePack,executeIngest,executeRunTests,+7)
-- HarnessRoute.py | 4.4K 117L 12-29 | ✓test; cls:HarnessRoute(4m:checkHostOnly,buildDefaultRunner,handleGet,handlePost)
-- IngestReceiptBuilder.py | 13.7K 347L 12-29 | ✓test; cls:IngestReceiptBuilder(9m:nextRequestId,extractChatId,parseMergeOptions,snapshotPreState,buildReceipts,emitStartLog,emitCommitLogs,emitQuarantineLog,+1)
-- PortableStager.py | 10.5K 268L 12-19 | ✓test; cls:PortableStager(9m:normalizeText,computeSha12,computeFileSha12,writeTextAtomic,stageFiles,applySearchReplacePatch,stagePart,inspectPendingParts,+1)
-- ProcessRunner.py | 11.1K 290L 12-26 | ✓test; cls:ProcessRunner(6m:normalizeOs,loadCommonSandbox,popenGroupKwargs,terminateTree,run,describeCapabilities)
-- ServiceLifecycle.py | 15.3K 398L 12-26 | ✓test; cls:ServiceLifecycle(10m:serverScriptPath,serviceArtifactPath,setup,start,stop,status,doctor,renderServiceArtifact,+2)
-- TodoPluginHook.py | 15.6K 385L 12-29 | ✓test; cls:TodoPluginHook(10m:isAvailable,loadTodoHandlerClass,buildTodoPaths,hasTodoChannels,supportsExtendedRoute,describe,extractIngestOpts,dispatchCaptureBlocks,+2)
-- WorkspacePaths.py | 5.9K 143L 12-26 | ✓test; cls:WorkspacePaths(11m:sanitizeScopeId,withScope,normalizeRelPath,resolveSafePath,formatRel,serverDataDir,partialFilesDir,packsDir,+3)
+- __init__.py | 1.3K 47L
+- BridgeHandler.py | 32.6K 747L | ✓test; cls:BridgeHandler(15m:checkRequestAuth,buildStatusPayload,listWorkspaceFiles,executeReadFiles,executeRawFile,executePack,executeIngest,executeRunTests,+7)
+- HarnessRoute.py | 4.4K 117L | ✓test; cls:HarnessRoute(4m:checkHostOnly,buildDefaultRunner,handleGet,handlePost)
+- IngestReceiptBuilder.py | 13.7K 347L | ✓test; cls:IngestReceiptBuilder(9m:nextRequestId,extractChatId,parseMergeOptions,snapshotPreState,buildReceipts,emitStartLog,emitCommitLogs,emitQuarantineLog,+1)
+- PortableStager.py | 10.5K 268L | ✓test; cls:PortableStager(9m:normalizeText,computeSha12,computeFileSha12,writeTextAtomic,stageFiles,applySearchReplacePatch,stagePart,inspectPendingParts,+1)
+- ProcessRunner.py | 11.1K 290L | ✓test; cls:ProcessRunner(6m:normalizeOs,loadCommonSandbox,popenGroupKwargs,terminateTree,run,describeCapabilities)
+- ServiceLifecycle.py | 15.3K 398L | ✓test; cls:ServiceLifecycle(10m:serverScriptPath,serviceArtifactPath,setup,start,stop,status,doctor,renderServiceArtifact,+2)
+- TodoPluginHook.py | 15.6K 385L | ✓test; cls:TodoPluginHook(10m:isAvailable,loadTodoHandlerClass,buildTodoPaths,hasTodoChannels,supportsExtendedRoute,describe,extractIngestOpts,dispatchCaptureBlocks,+2)
+- WorkspacePaths.py | 5.9K 143L | ✓test; cls:WorkspacePaths(11m:sanitizeScopeId,withScope,normalizeRelPath,resolveSafePath,formatRel,serverDataDir,partialFilesDir,packsDir,+3)
 
 ## chatx/tests/javascript/mxy/chatx (130 files, 2.27M)
-- GemxHudViewTestHarness.js | 4.3K 160L 12-06 | fn:makeDomNode,collectNodes
-- SprintControllerTestHarness.js | 9.0K 261L 12-26 | cls:MemSessionStorage; fn:unwrapCaptureFenceForMockBridge,makeTurnFromRawBlock,buildSampleManifest,+2
-- TestArchiveHudController.js | 18.8K 549L 12-27 | cls:MiniRailEl
-- TestAttachCardController.js | 51.3K 1167L 12-26 | cls:MemSession
-- TestAttachmentMimeNormalizer.js | 5.2K 110L 12-26
-- TestAttachSubCardHelper.js | 14.3K 270L 12-26
-- TestBackgroundComposerRelay.js | 30.5K 747L 12-26
-- TestBackgroundKeepaliveAndAttachSeed.js | 22.6K 619L 12-27
-- TestBackgroundMediaHydrator.js | 18.5K 419L 12-27
-- TestBackgroundWorker.js | 65.1K 1440L 12-27 | cls:Sprint2cR3StageFirstMockOrderSuite,Sprint2cR5BackgroundKeepAwakeSuite,+1
-- TestBinaryMediaSpecHydrator.js | 8.9K 257L 12-26
-- TestBlockDispositionTracker.js | 6.4K 140L 12-26 | cls:MemStore
-- TestBridgeSocketPool.js | 15.7K 509L 12-26
-- TestBusyStreamWaiter.js | 14.7K 443L 12-26 | cls:FakeCoord
-- TestCdkThinkingProbe.js | 11.6K 307L 12-26
-- TestCompactionDomRescuer.js | 3.9K 108L 12-26
-- TestCompactionGuardController.js | 53.4K 1049L 12-26 | cls:Sprint3cR1ComposerQuillListSuite,Sprint2e1bR2CompactionProofAndToastSuite,+2
-- TestComposerDomStamper.js | 13.3K 372L 12-27
-- TestComposerEnterKeyGuard.js | 17.7K 526L 12-26
-- TestEmailCardMountAdapter.js | 6.3K 157L 12-26
-- TestEmailDraftCardController.js | 7.0K 199L 12-26
-- TestEmailReadCardController.js | 6.2K 194L 12-26
-- TestExecCardController.js | 5.6K 182L 12-26
-- TestExtensionReloader.js | 8.0K 237L 12-26
-- TestFailedTurnRecoveryTracker.js | 42.6K 781L 12-26 | cls:MemSessionStorage
-- TestFailureLogDeduplicator.js | 6.6K 172L 12-26 | cls:Sprint2cR3UnmountedUploadGuardSuite
-- TestFormCaptureController.js | 8.5K 246L 12-27
-- TestGeminiChatHarvester.js | 65.1K 1204L 12-27 | cls:SynthNode
-- TestGeminiHarvestTurnCache.js | 17.9K 454L 12-26
-- TestGemxBootstrap.js | 27.8K 740L 12-26 | cls:FakeCustomEvent,TrackingObs
-- TestGemxConfig.js | 34.1K 747L 12-27
-- TestGemxConfigRfq.js | 3.4K 98L 12-26
-- TestGemxHudView.js | 81.9K 1617L 12-29
-- TestGemxHudViewAttachAndSync.js | 26.1K 760L 12-26
-- TestGemxHudViewGuardAndCards.js | 24.6K 642L 12-26
-- TestGemxHudViewNavAndQuarantine.js | 24.0K 747L 12-27
-- TestGemxHudViewPhasePollAndSeed.js | 7.8K 242L 12-26 | cls:FakeEl
-- TestGemxRouteGate.js | 5.5K 144L 12-26
-- TestHarvestSettlementThinkingHelper.js | 19.6K 512L 12-26
-- TestHarvestSinglePass.js | 8.6K 199L 12-26
-- TestHodoBridgeClient.js | 30.1K 786L 12-29
-- TestHudActionsMenuController.js | 19.3K 571L 12-27
-- TestHudDragController.js | 6.8K 193L 12-26
-- TestHudShortcutModal.js | 7.9K 260L 12-26
-- TestHudToastSurfaceHelper.js | 8.2K 207L 12-26 | cls:MemSessionStore
-- TestHudTopRailCompactHelper.js | 2.6K 60L 12-26
-- TestIdleTabDomPollGuard.js | 12.5K 400L 12-26 | cls:FakeMutationObserver,TrackingObserver,+1
-- TestIngestReceiptDrawer.js | 8.2K 223L 12-29
-- TestInteractivePickerFailOpenPolicy.js | 8.5K 203L 12-26
-- TestKvCacheLedger.js | 21.9K 666L 12-26
-- TestKvGuardAutoArm.js | 3.3K 109L 12-26
-- TestKvGuardStorageAndUiHelper.js | 15.3K 403L 12-26
-- TestLiveTurnIndexTracker.js | 5.7K 137L 12-26
-- TestLiveUiSelfTestRunner.js | 8.2K 188L 12-27
-- TestManifestPermissionValidator.js | 4.7K 150L 12-26
-- TestMarkdownTurnSanitizer.js | 3.5K 86L 12-26
-- TestModelTierExecutionHelper.js | 32.8K 740L 12-27
-- TestPortalFormAssistOverlay.js | 8.4K 220L 12-27
-- TestPortalFormBridgeRouter.js | 12.4K 323L 12-26
-- TestPortalFormFiller.js | 9.5K 238L 12-27 | cls:FakeEvent,FakeInput,+2
-- TestPortalFormScraper.js | 7.6K 199L 12-27
-- TestPreMountRollbackRecoveryHelper.js | 15.2K 461L 12-26
-- TestPreSendThinkingGuard.js | 9.9K 260L 12-27
-- TestProbeCardController.js | 42.4K 978L 12-26 | cls:MemSessionStorage
-- TestPromptAttachmentInjector.js | 29.3K 741L 12-26 | cls:MemSessionStorage
-- TestPromptPicklistController.js | 6.8K 212L 12-26
-- TestQuarantineRepairController.js | 17.7K 456L 12-29 | cls:FakeCtrl
-- TestQuarantineView.js | 17.1K 526L 12-29
-- TestQuotaHudPillController.js | 8.8K 279L 12-26
-- TestQuotaMonitorService.js | 24.8K 731L 12-26
-- TestReadCardController.js | 28.2K 743L 12-26 | cls:MemSessionStore
-- TestRefusalStrikeLedger.js | 10.0K 227L 12-26
-- TestResponseActionBarController.js | 3.6K 99L 12-26
-- TestRetryDraftFormatter.js | 7.1K 171L 12-26
-- TestRetryFileSpecRelay.js | 5.6K 137L 12-26
-- TestSeedHudRenderer.js | 24.7K 738L 12-26 | cls:MiniEl
-- TestSelectionGuard.js | 6.8K 183L 12-26
-- TestServiceWorkerImportVerifier.js | 4.9K 141L 12-26
-- TestSprintArchetypeHelper.js | 9.8K 273L 12-26
-- TestSprintAudioNotifier.js | 12.8K 329L 12-26
-- TestSprintBatchHydrator.js | 65.9K 1577L 12-26 | cls:StrictReceiverController
-- TestSprintBatchTableView.js | 6.7K 150L 12-26
-- TestSprintCompletionAutomator.js | 12.9K 370L 12-26 | cls:FakeObserver
-- TestSprintContextGate.js | 36.7K 747L 12-26
-- TestSprintController.js | 84.5K 1778L 12-26 | cls:Sprint2cR2ErrorStreamDraftSuite
-- TestSprintControllerDiscoveryAndQuota.js | 24.0K 746L 12-26
-- TestSprintControllerLedgerAndYolo.js | 19.4K 609L 12-26
-- TestSprintControllerLoopAndBlocks.js | 15.6K 476L 12-26
-- TestSprintControllerQuarantineAndGate.js | 18.3K 591L 12-26
-- TestSprintControllerReconcileAndRetry.js | 22.7K 675L 12-26
-- TestSprintControllerStabilization.js | 29.4K 743L 12-26
-- TestSprintControllerThinkingAndSend.js | 31.6K 672L 12-26
-- TestSprintCorpusWaveHydrator.js | 10.2K 267L 12-26
-- TestSprintDiscoveryCoalescer.js | 20.0K 533L 12-26
-- TestSprintDuplicateLaunchGuard.js | 8.1K 217L 12-26
-- TestSprintEntropyBatchAdvisor.js | 6.5K 172L 12-26
-- TestSprintExecutionGatekeeper.js | 66.9K 1259L 12-26 | cls:Sprint2cR3ConfigAndRootStage4MappingSuite,Sprint2cR4GatekeeperAndBadgeStateSuite,+2
-- TestSprintHandoffRecoveryHelper.js | 23.4K 683L 12-26
-- TestSprintHudRenderer.js | 89.5K 2079L 12-26 | cls:Batch2cHaltedResumeHudSuite,Sprint2cR3ScopedStage4PillSuite,+2
-- TestSprintHydrationSlicePlanner.js | 10.9K 300L 12-26
-- TestSprintIdLock.js | 5.0K 119L 12-26
-- TestSprintManualActionsView.js | 7.4K 199L 12-26
-- TestSprintOoTrimHelper.js | 10.6K 303L 12-26
-- TestSprintPackPruner.js | 17.2K 434L 12-26
-- TestSprintPlanCardView.js | 8.7K 204L 12-26
-- TestSprintPlanLedgerSync.js | 16.7K 468L 12-26
-- TestSprintQueueDrainHelper.js | 2.5K 79L 12-26
-- TestSprintQuotaPacer.js | 12.7K 280L 12-26
-- TestSprintRecoveryCleaner.js | 16.8K 481L 12-26
-- TestSprintRepairDiskGuard.js | 4.3K 131L 12-26
-- TestSprintRepairPromotionGuard.js | 10.8K 320L 12-26
-- TestSprintRuntimeCoordinator.js | 43.9K 875L 12-26 | cls:Sprint2cR4CoordinatorDedupSuite,Sprint2cR4bCoordinatorCrossSprintGuardSuite,+1
-- TestSprintSessionBackupStore.js | 8.1K 228L 12-26
-- TestSprintSettlementRechecker.js | 17.5K 562L 12-26
-- TestSprintTabKeepAwake.js | 16.9K 403L 12-27
-- TestSprintTitlePin.js | 7.0K 199L 12-26 | cls:FakeObserver,TrackingObserver
-- TestSprintTurnSublistRenderer.js | 6.0K 178L 12-26
-- TestSprintTurnWatermarkGuard.js | 10.9K 344L 12-26
-- TestSprintUploadScope.js | 5.8K 155L 12-26
-- TestSprintVcsReceiptView.js | 4.2K 135L 12-26
-- TestStagedDraftRevoker.js | 20.1K 608L 12-26
-- TestStagePayloadNormalizer.js | 9.2K 243L 12-26
-- TestStreamLockAutoPolicy.js | 7.6K 236L 12-26
-- TestTabPaceIpcGuard.js | 6.5K 193L 12-26
-- TestTabPickerSeeder.js | 30.8K 742L 12-26
-- TestTabTelemetryReporter.js | 4.8K 141L 12-26
-- TestTurnAndThoughtInspector.js | 42.1K 1014L 12-26 | cls:Batch2cTurnWeakMapCacheSuite
-- TestTurnArchiveBadgeController.js | 4.8K 143L 12-26
-- TestTurnTelemetryTracker.js | 10.7K 285L 12-26
-- TestWindowBoundsController.js | 10.0K 314L 12-26
+- GemxHudViewTestHarness.js | 4.3K 160L | fn:makeDomNode,collectNodes
+- SprintControllerTestHarness.js | 9.0K 261L | cls:MemSessionStorage; fn:unwrapCaptureFenceForMockBridge,makeTurnFromRawBlock,buildSampleManifest,+2
+- TestArchiveHudController.js | 18.8K 549L | cls:MiniRailEl
+- TestAttachCardController.js | 51.3K 1167L | cls:MemSession
+- TestAttachmentMimeNormalizer.js | 5.2K 110L
+- TestAttachSubCardHelper.js | 14.3K 270L
+- TestBackgroundComposerRelay.js | 30.5K 747L
+- TestBackgroundKeepaliveAndAttachSeed.js | 22.6K 619L
+- TestBackgroundMediaHydrator.js | 18.5K 419L
+- TestBackgroundWorker.js | 65.1K 1440L | cls:Sprint2cR3StageFirstMockOrderSuite,Sprint2cR5BackgroundKeepAwakeSuite,+1
+- TestBinaryMediaSpecHydrator.js | 8.9K 257L
+- TestBlockDispositionTracker.js | 6.4K 140L | cls:MemStore
+- TestBridgeSocketPool.js | 15.7K 509L
+- TestBusyStreamWaiter.js | 14.7K 443L | cls:FakeCoord
+- TestCdkThinkingProbe.js | 11.6K 307L
+- TestCompactionDomRescuer.js | 3.9K 108L
+- TestCompactionGuardController.js | 53.4K 1049L | cls:Sprint3cR1ComposerQuillListSuite,Sprint2e1bR2CompactionProofAndToastSuite,+2
+- TestComposerDomStamper.js | 13.3K 372L
+- TestComposerEnterKeyGuard.js | 17.7K 526L
+- TestEmailCardMountAdapter.js | 6.3K 157L
+- TestEmailDraftCardController.js | 7.0K 199L
+- TestEmailReadCardController.js | 6.2K 194L
+- TestExecCardController.js | 5.6K 182L
+- TestExtensionReloader.js | 8.0K 237L
+- TestFailedTurnRecoveryTracker.js | 42.6K 781L | cls:MemSessionStorage
+- TestFailureLogDeduplicator.js | 6.6K 172L | cls:Sprint2cR3UnmountedUploadGuardSuite
+- TestFormCaptureController.js | 8.5K 246L
+- TestGeminiChatHarvester.js | 65.1K 1204L | cls:SynthNode
+- TestGeminiHarvestTurnCache.js | 17.9K 454L
+- TestGemxBootstrap.js | 27.8K 740L | cls:FakeCustomEvent,TrackingObs
+- TestGemxConfig.js | 34.1K 747L
+- TestGemxConfigRfq.js | 3.4K 98L
+- TestGemxHudView.js | 81.9K 1617L
+- TestGemxHudViewAttachAndSync.js | 26.1K 760L
+- TestGemxHudViewGuardAndCards.js | 24.6K 642L
+- TestGemxHudViewNavAndQuarantine.js | 24.0K 747L
+- TestGemxHudViewPhasePollAndSeed.js | 7.8K 242L | cls:FakeEl
+- TestGemxRouteGate.js | 5.5K 144L
+- TestHarvestSettlementThinkingHelper.js | 19.6K 512L
+- TestHarvestSinglePass.js | 8.6K 199L
+- TestHodoBridgeClient.js | 30.1K 786L
+- TestHudActionsMenuController.js | 19.3K 571L
+- TestHudDragController.js | 6.8K 193L
+- TestHudShortcutModal.js | 7.9K 260L
+- TestHudToastSurfaceHelper.js | 8.2K 207L | cls:MemSessionStore
+- TestHudTopRailCompactHelper.js | 2.6K 60L
+- TestIdleTabDomPollGuard.js | 12.5K 400L | cls:FakeMutationObserver,TrackingObserver,+1
+- TestIngestReceiptDrawer.js | 8.2K 223L
+- TestInteractivePickerFailOpenPolicy.js | 8.5K 203L
+- TestKvCacheLedger.js | 21.9K 666L
+- TestKvGuardAutoArm.js | 3.3K 109L
+- TestKvGuardStorageAndUiHelper.js | 15.3K 403L
+- TestLiveTurnIndexTracker.js | 5.7K 137L
+- TestLiveUiSelfTestRunner.js | 8.2K 188L
+- TestManifestPermissionValidator.js | 4.7K 150L
+- TestMarkdownTurnSanitizer.js | 3.5K 86L
+- TestModelTierExecutionHelper.js | 32.8K 740L
+- TestPortalFormAssistOverlay.js | 8.4K 220L
+- TestPortalFormBridgeRouter.js | 12.4K 323L
+- TestPortalFormFiller.js | 9.5K 238L | cls:FakeEvent,FakeInput,+2
+- TestPortalFormScraper.js | 7.6K 199L
+- TestPreMountRollbackRecoveryHelper.js | 15.2K 461L
+- TestPreSendThinkingGuard.js | 9.9K 260L
+- TestProbeCardController.js | 42.4K 978L | cls:MemSessionStorage
+- TestPromptAttachmentInjector.js | 29.3K 741L | cls:MemSessionStorage
+- TestPromptPicklistController.js | 6.8K 212L
+- TestQuarantineRepairController.js | 17.7K 456L | cls:FakeCtrl
+- TestQuarantineView.js | 17.1K 526L
+- TestQuotaHudPillController.js | 8.8K 279L
+- TestQuotaMonitorService.js | 24.8K 731L
+- TestReadCardController.js | 28.2K 743L | cls:MemSessionStore
+- TestRefusalStrikeLedger.js | 10.0K 227L
+- TestResponseActionBarController.js | 3.6K 99L
+- TestRetryDraftFormatter.js | 7.1K 171L
+- TestRetryFileSpecRelay.js | 5.6K 137L
+- TestSeedHudRenderer.js | 24.7K 738L | cls:MiniEl
+- TestSelectionGuard.js | 6.8K 183L
+- TestServiceWorkerImportVerifier.js | 4.9K 141L
+- TestSprintArchetypeHelper.js | 9.8K 273L
+- TestSprintAudioNotifier.js | 12.8K 329L
+- TestSprintBatchHydrator.js | 65.9K 1577L | cls:StrictReceiverController
+- TestSprintBatchTableView.js | 6.7K 150L
+- TestSprintCompletionAutomator.js | 12.9K 370L | cls:FakeObserver
+- TestSprintContextGate.js | 36.7K 747L
+- TestSprintController.js | 84.5K 1778L | cls:Sprint2cR2ErrorStreamDraftSuite
+- TestSprintControllerDiscoveryAndQuota.js | 24.0K 746L
+- TestSprintControllerLedgerAndYolo.js | 19.4K 609L
+- TestSprintControllerLoopAndBlocks.js | 15.6K 476L
+- TestSprintControllerQuarantineAndGate.js | 18.3K 591L
+- TestSprintControllerReconcileAndRetry.js | 22.7K 675L
+- TestSprintControllerStabilization.js | 29.4K 743L
+- TestSprintControllerThinkingAndSend.js | 31.6K 672L
+- TestSprintCorpusWaveHydrator.js | 10.2K 267L
+- TestSprintDiscoveryCoalescer.js | 20.0K 533L
+- TestSprintDuplicateLaunchGuard.js | 8.1K 217L
+- TestSprintEntropyBatchAdvisor.js | 6.5K 172L
+- TestSprintExecutionGatekeeper.js | 66.9K 1259L | cls:Sprint2cR3ConfigAndRootStage4MappingSuite,Sprint2cR4GatekeeperAndBadgeStateSuite,+2
+- TestSprintHandoffRecoveryHelper.js | 23.4K 683L
+- TestSprintHudRenderer.js | 89.5K 2079L | cls:Batch2cHaltedResumeHudSuite,Sprint2cR3ScopedStage4PillSuite,+2
+- TestSprintHydrationSlicePlanner.js | 10.9K 300L
+- TestSprintIdLock.js | 5.0K 119L
+- TestSprintManualActionsView.js | 7.4K 199L
+- TestSprintOoTrimHelper.js | 10.6K 303L
+- TestSprintPackPruner.js | 17.2K 434L
+- TestSprintPlanCardView.js | 8.7K 204L
+- TestSprintPlanLedgerSync.js | 16.7K 468L
+- TestSprintQueueDrainHelper.js | 2.5K 79L
+- TestSprintQuotaPacer.js | 12.7K 280L
+- TestSprintRecoveryCleaner.js | 16.8K 481L
+- TestSprintRepairDiskGuard.js | 4.3K 131L
+- TestSprintRepairPromotionGuard.js | 10.8K 320L
+- TestSprintRuntimeCoordinator.js | 43.9K 875L | cls:Sprint2cR4CoordinatorDedupSuite,Sprint2cR4bCoordinatorCrossSprintGuardSuite,+1
+- TestSprintSessionBackupStore.js | 8.1K 228L
+- TestSprintSettlementRechecker.js | 17.5K 562L
+- TestSprintTabKeepAwake.js | 16.9K 403L
+- TestSprintTitlePin.js | 7.0K 199L | cls:FakeObserver,TrackingObserver
+- TestSprintTurnSublistRenderer.js | 6.0K 178L
+- TestSprintTurnWatermarkGuard.js | 10.9K 344L
+- TestSprintUploadScope.js | 5.8K 155L
+- TestSprintVcsReceiptView.js | 4.2K 135L
+- TestStagedDraftRevoker.js | 20.1K 608L
+- TestStagePayloadNormalizer.js | 9.2K 243L
+- TestStreamLockAutoPolicy.js | 7.6K 236L
+- TestTabPaceIpcGuard.js | 6.5K 193L
+- TestTabPickerSeeder.js | 30.8K 742L
+- TestTabTelemetryReporter.js | 4.8K 141L
+- TestTurnAndThoughtInspector.js | 42.1K 1014L | cls:Batch2cTurnWeakMapCacheSuite
+- TestTurnArchiveBadgeController.js | 4.8K 143L
+- TestTurnTelemetryTracker.js | 10.7K 285L
+- TestWindowBoundsController.js | 10.0K 314L
 
 ## chatx/tests/javascript/mxy/chatx/dom (2 files, 6.3K)
-- TestDomCanary.js | 3.5K 85L 12-26
-- TestDomSkeletonNormalizer.js | 2.8K 60L 12-26
+- TestDomCanary.js | 3.5K 85L
+- TestDomSkeletonNormalizer.js | 2.8K 60L
 
 ## chatx/tests/python/mxy/chatx/server (8 files, 67.1K)
-- TestBridgeHandler.py | 19.2K 421L 12-29 | cli; cls:TestBridgeHandler(11m)
-- TestHarnessRoute.py | 6.1K 149L 12-29 | cli; cls:_FakeHarnessRunner(2m),TestHarnessRoute(7m)
-- TestIngestReceiptBuilder.py | 6.5K 150L 12-29 | cli; cls:TestIngestReceiptBuilder(4m)
-- TestPortableStager.py | 5.7K 128L 12-26 | cli; cls:TestPortableStager(7m)
-- TestProcessRunner.py | 6.0K 157L 12-26 | cli; cls:_FakeProc(3m),TestProcessRunner(7m)
-- TestServiceLifecycle.py | 5.8K 142L 12-26 | cli; cls:TestServiceLifecycle(4m)
-- TestTodoPluginHook.py | 12.7K 277L 12-29 | cli; cls:TestTodoPluginHook(7m)
-- TestWorkspacePaths.py | 5.1K 118L 12-26 | cli; cls:TestWorkspacePaths(8m)
+- TestBridgeHandler.py | 19.2K 421L | cli; cls:TestBridgeHandler(11m)
+- TestHarnessRoute.py | 6.1K 149L | cli; cls:_FakeHarnessRunner(2m),TestHarnessRoute(7m)
+- TestIngestReceiptBuilder.py | 6.5K 150L | cli; cls:TestIngestReceiptBuilder(4m)
+- TestPortableStager.py | 5.7K 128L | cli; cls:TestPortableStager(7m)
+- TestProcessRunner.py | 6.0K 157L | cli; cls:_FakeProc(3m),TestProcessRunner(7m)
+- TestServiceLifecycle.py | 5.8K 142L | cli; cls:TestServiceLifecycle(4m)
+- TestTodoPluginHook.py | 12.7K 277L | cli; cls:TestTodoPluginHook(7m)
+- TestWorkspacePaths.py | 5.1K 118L | cli; cls:TestWorkspacePaths(8m)
