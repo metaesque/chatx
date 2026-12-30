@@ -54,7 +54,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - emitQuarantineLog(cls, *, request_id: Any, quarantine_id: Optional[str] = None, staged_count: int = 0, error_count: int = 1, chat_scope: Optional[str] = None, chat_id: Optional[str] = None, turn: Optional[Any] = None, emit_fn: Optional[Callable[[str], None]] = None) -> str - Emit single-line INGEST_QUARANTINE audit log on ingest failure.
   - finalizeIngestResponse(cls, paths: WorkspacePaths, payload: Dict[str, Any], *, request_id: Any, pre_state: Mapping[str, Mapping[str, Any]], written_rels: Sequence[str], channel_by_rel: Optional[Mapping[str, str]] = None, todo_res: Optional[Mapping[str, Any]] = None, quarantine_id: Optional[str] = None, emit_fn: Optional[Callable[[str], None]] = None) -> Dict[str, Any] - Merge optional todo receipts, attach 4-bucket fields, and emit audit logs.
 
-### chatx/lib/python/mxy/chatx/server/PortableStager.py (268 lines, 10,703 bytes | Test: OK (chatx/tests/python/mxy/chatx/server/TestPortableStager.py))
+### chatx/lib/python/mxy/chatx/server/PortableStager.py (276 lines, 11,017 bytes | Test: OK (chatx/tests/python/mxy/chatx/server/TestPortableStager.py))
 
 - Summary: Cross-OS UTF-8 LF atomic file stager, patcher, and PART=k/N assembler.
 - Class PortableStager - Stages workspace files atomically with explicit UTF-8 and LF endings.
@@ -1160,7 +1160,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - async insertPromptBySlug(slug, opts = {}) - Inserts the named prompt template unsent into Gemini's composer without auto-sending.
   - renderDrawer(drawerTitleEl, drawerBodyEl, opts = {}) - Renders the searchable Insert Named Prompt picklist inside the GemX inspector drawer.
 
-### chatx/lib/javascript/mxy/chatx/QuarantineRepairController.js (741 lines, 38,013 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestQuarantineRepairController.js))
+### chatx/lib/javascript/mxy/chatx/QuarantineRepairController.js (723 lines, 38,605 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestQuarantineRepairController.js))
 
 - Summary: Computes 422 quarantine metrics, monotonic YOLO gates, & repair prompts.
 - Class QuarantineRepairController - Evaluates monotonic 422 repair progress and dispatches Mode B fix prompts.
@@ -1175,15 +1175,16 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - static extractStagedQuarantineFiles(diagInput = {}, qInfo = null, qErrors = []) - Extract validated staged_quarantine_files excluding broken targets.
   - static extractQuarantineId(diagInput = null, qInfo = null) - Extracts turn-scoped quarantine_id from 422 payloads, state, or prompt text.
   - static extractQuarantineBinding(diagInput = {}, qInfo = null, qErrors = []) - Extracts normalized quarantine_id, stagedFiles, and paths from 422 data.
-  - static buildModeBRepairPrompt({ blockState = {}, block = null, preflightData = null, workspaceFiles = [], gear = "MED", } = {}) - Builds a zero-backtick Mode B 422 repair prompt via PromptCatalog.
+  - static buildModeBRepairPrompt({ blockState = {}, block = null, preflightData = null, workspaceFiles = [], gear = "MED", enableOverlay = QuarantineRepairController.ENABLE_QUARANTINE_OVERLAY, } = {}) - Builds a zero-backtick Mode B 422 repair prompt via PromptCatalog.
   - static resetControllerQuarantineState(ctrl) - Resets per-batch quarantine repair counters and signature history.
   - static async handleSprintIngestFailure(ctrl, ingRes, actionableBlocks = [], primaryBlock = null) - Handles SprintController ingest 409, 422 3-round YOLO, and 400 gates.
   - static async dispatchSendErrorToFix(hud, block, opts = {}) - Hydrates headroom via /batch-preflight and dispatches the Mode B fix prompt.
 
-### chatx/lib/javascript/mxy/chatx/QuarantineView.js (616 lines, 29,603 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestQuarantineView.js))
+### chatx/lib/javascript/mxy/chatx/QuarantineView.js (636 lines, 30,234 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestQuarantineView.js))
 
 - Summary: Collaborator for Mode B quarantine panels, 1-click Copy Error buttons,
 - Class QuarantineView - Renders Mode B quarantine panels, error copy controls, and Emacs/promote actions.
+  - static isOverlayUiEnabled(hud = null) - Returns true when cross-turn quarantine overlay HUD controls are enabled.
   - static formatErrorCopyText(blockState = {}, fallbackBadge = "") - Formats badge and per-file quarantine errors into clipboard-ready plaintext.
   - static appendCopyErrorButton(doc, containerEl, errorText, opts = {}) - Appends a 1-click 'Copy Error' button to containerEl when errorText is non-empty.
   - static async sendErrorToFix(hud, block, opts = {}) - Formats 422 diagnostics + OO-HEADROOM contract and dispatches a fix turn.

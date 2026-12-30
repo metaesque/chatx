@@ -1,5 +1,5 @@
 # WORKSPACE INVENTORY: projects
-Scope: chatx | Listed Files: 332 (6.74M) | Collapsed Cache Dirs: 1 (32 files)
+Scope: chatx | Listed Files: 332 (6.75M) | Collapsed Cache Dirs: 1 (32 files)
 
 ## chatx (9 files, 16.3K)
 - .gitignore | 482B 36L
@@ -18,13 +18,13 @@ Scope: chatx | Listed Files: 332 (6.74M) | Collapsed Cache Dirs: 1 (32 files)
 - check_chatx.js | 28.6K 912L | fn:collectJsFiles,validateManifest,checkServiceWorkerImports,+4
 - dom_audit.js | 3.3K 89L | fn:parseArgs,runDomAudit,formatReport,+1
 
-## chatx/data (3 files, 136.5K)
+## chatx/data (3 files, 136.6K)
 - dom_canary_goldens.json | 5.9K 79L | json:dict(schema_version,updated_at,surfaces)
 - gemx_defaults.json | 799B 28L | json:dict(schemaVersion,version,bridgeBaseUrl,+14)
 - prompts_catalog.json | 129.8K 448L | json:dict(schema_version,catalog_sha12,prompts,+2)
 - [cache/archive] handoffs/ | 32 files, 463.5K (collapsed)
 
-## chatx/docs (9 files, 433.1K)
+## chatx/docs (9 files, 433.3K)
 - AGENTS.md | 4.3K 67L
 - CHANGELOG.md | 92.9K 1542L
 - CLI.md | 3.6K 79L
@@ -32,7 +32,7 @@ Scope: chatx | Listed Files: 332 (6.74M) | Collapsed Cache Dirs: 1 (32 files)
 - DESIGN.md | 3.4K 54L
 - IMPLEMENTATION.md | 2.2K 34L
 - INSTALL_FRIENDS.md | 3.2K 87L
-- INTERFACE.md | 315.4K 2693L
+- INTERFACE.md | 315.6K 2694L
 - ROADMAP.md | 1.4K 26L
 
 ## chatx/ext (5 files, 119.1K)
@@ -99,8 +99,8 @@ Scope: chatx | Listed Files: 332 (6.74M) | Collapsed Cache Dirs: 1 (32 files)
 - ProbeCardController.js | 62.4K 1101L | ✓test; cls:ProbeCardController(26m:syncPathScope,hasAutoEvaluated,markEvaluated,hasUnescapedTrailingBackslash,collapseCommandContinuations,joinProbeBlockLines,extractSiblingReadPaths,stripProbeTags,+18)
 - PromptAttachmentInjector.js | 52.0K 1023L | ✓test; cls:PromptAttachmentInjector(25m:FALLBACK_PROMPT_TEMPLATES,isNewChatRootScope,expandTemplateVars,renderPromptTemplate,renderPrompt,formatSprintFailureLogName,syncSessionScopeIfChanged,setWorkspaceFiles,+17)
 - PromptPicklistController.js | 13.6K 344L | ✓test; cls:PromptPicklistController(7m:getStyles,filterTemplates,mountStyles,fetchCatalog,fetchTemplateBody,insertPromptBySlug,renderDrawer)
-- QuarantineRepairController.js | 37.1K 741L | ✓test; cls:QuarantineRepairController(15m:extractTargetPaths,computeErrorSignature,resolveRepairGear,shouldSuppressEmacsPause,extractDiagnosticMetrics,hasStrictMonotonicReduction,evaluateYoloRepairDecision,formatHeadroomContractLines,+7)
-- QuarantineView.js | 28.9K 616L | ✓test; cls:QuarantineView(10m:formatErrorCopyText,appendCopyErrorButton,sendErrorToFix,openInEmacs,promoteQuarantine,resolvePendingQuarantine,renderPendingQuarantineBanner,renderQuarantinePanel,+2)
+- QuarantineRepairController.js | 37.7K 723L | ✓test; cls:QuarantineRepairController(15m:extractTargetPaths,computeErrorSignature,resolveRepairGear,shouldSuppressEmacsPause,extractDiagnosticMetrics,hasStrictMonotonicReduction,evaluateYoloRepairDecision,formatHeadroomContractLines,+7)
+- QuarantineView.js | 29.5K 636L | ✓test; cls:QuarantineView(11m:isOverlayUiEnabled,formatErrorCopyText,appendCopyErrorButton,sendErrorToFix,openInEmacs,promoteQuarantine,resolvePendingQuarantine,renderPendingQuarantineBanner,+3)
 - QuotaHudPillController.js | 14.6K 370L | ✓test; cls:QuotaHudPillController(11m:getStyles,classifyTone,formatCountdown,formatBadgeText,formatTooltip,resolveSnapshotForScope,mount,updateSnapshot,+3)
 - QuotaMonitorService.js | 29.8K 735L | ✓test; cls:QuotaMonitorService(16m:formatRolloverAlarmName,parseRolloverAlarmName,bindChromeApi,initialize,recordTabSlot,getSnapshot,getStatusPayload,loadCachedSnapshots,+8)
 - ReadCardController.js | 32.3K 707L | ✓test; cls:ReadCardController(16m:buildStagedPackKey,setActiveSprintScope,getStagedTurnSpecs,markStagedTurnSpecsCommitted,syncPathScope,hasAutoEvaluated,markEvaluated,parseBlockReadInfo,+8)
@@ -207,12 +207,12 @@ Scope: chatx | Listed Files: 332 (6.74M) | Collapsed Cache Dirs: 1 (32 files)
 - SprintUpdateNormalizer.js | 23.1K 544L | ✓vendored-test; cls:SprintUpdateNormalizer
 - WorkspaceRootPolicy.js | 3.1K 121L | ✓vendored-test; cls:WorkspaceRootPolicy
 
-## chatx/lib/python/mxy/chatx/server (9 files, 110.3K)
+## chatx/lib/python/mxy/chatx/server (9 files, 110.6K)
 - __init__.py | 1.3K 47L
 - BridgeHandler.py | 32.6K 747L | ✓test; cls:BridgeHandler(15m:checkRequestAuth,buildStatusPayload,listWorkspaceFiles,executeReadFiles,executeRawFile,executePack,executeIngest,executeRunTests,+7)
 - HarnessRoute.py | 4.4K 117L | ✓test; cls:HarnessRoute(4m:checkHostOnly,buildDefaultRunner,handleGet,handlePost)
 - IngestReceiptBuilder.py | 13.7K 347L | ✓test; cls:IngestReceiptBuilder(9m:nextRequestId,extractChatId,parseMergeOptions,snapshotPreState,buildReceipts,emitStartLog,emitCommitLogs,emitQuarantineLog,+1)
-- PortableStager.py | 10.5K 268L | ✓test; cls:PortableStager(9m:normalizeText,computeSha12,computeFileSha12,writeTextAtomic,stageFiles,applySearchReplacePatch,stagePart,inspectPendingParts,+1)
+- PortableStager.py | 10.8K 276L | ✓test; cls:PortableStager(9m:normalizeText,computeSha12,computeFileSha12,writeTextAtomic,stageFiles,applySearchReplacePatch,stagePart,inspectPendingParts,+1)
 - ProcessRunner.py | 11.1K 290L | ✓test; cls:ProcessRunner(6m:normalizeOs,loadCommonSandbox,popenGroupKwargs,terminateTree,run,describeCapabilities)
 - ServiceLifecycle.py | 15.3K 398L | ✓test; cls:ServiceLifecycle(10m:serverScriptPath,serviceArtifactPath,setup,start,stop,status,doctor,renderServiceArtifact,+2)
 - TodoPluginHook.py | 15.6K 385L | ✓test; cls:TodoPluginHook(10m:isAvailable,loadTodoHandlerClass,buildTodoPaths,hasTodoChannels,supportsExtendedRoute,describe,extractIngestOpts,dispatchCaptureBlocks,+2)
@@ -285,8 +285,8 @@ Scope: chatx | Listed Files: 332 (6.74M) | Collapsed Cache Dirs: 1 (32 files)
 - TestProbeCardController.js | 42.4K 978L | cls:MemSessionStorage
 - TestPromptAttachmentInjector.js | 29.3K 741L | cls:MemSessionStorage
 - TestPromptPicklistController.js | 6.8K 212L
-- TestQuarantineRepairController.js | 17.7K 456L | cls:FakeCtrl
-- TestQuarantineView.js | 17.1K 526L
+- TestQuarantineRepairController.js | 18.1K 469L | cls:FakeCtrl
+- TestQuarantineView.js | 18.0K 542L
 - TestQuotaHudPillController.js | 8.8K 279L
 - TestQuotaMonitorService.js | 24.8K 731L
 - TestReadCardController.js | 28.2K 743L | cls:MemSessionStore
@@ -354,11 +354,11 @@ Scope: chatx | Listed Files: 332 (6.74M) | Collapsed Cache Dirs: 1 (32 files)
 - TestDomCanary.js | 3.5K 85L
 - TestDomSkeletonNormalizer.js | 2.8K 60L
 
-## chatx/tests/python/mxy/chatx/server (8 files, 67.1K)
+## chatx/tests/python/mxy/chatx/server (8 files, 67.9K)
 - TestBridgeHandler.py | 19.2K 421L | cli; cls:TestBridgeHandler(11m)
 - TestHarnessRoute.py | 6.1K 149L | cli; cls:_FakeHarnessRunner(2m),TestHarnessRoute(7m)
 - TestIngestReceiptBuilder.py | 6.5K 150L | cli; cls:TestIngestReceiptBuilder(4m)
-- TestPortableStager.py | 5.7K 128L | cli; cls:TestPortableStager(7m)
+- TestPortableStager.py | 6.4K 142L | cli; cls:TestPortableStager(8m)
 - TestProcessRunner.py | 6.0K 157L | cli; cls:_FakeProc(3m),TestProcessRunner(7m)
 - TestServiceLifecycle.py | 5.8K 142L | cli; cls:TestServiceLifecycle(4m)
 - TestTodoPluginHook.py | 12.7K 277L | cli; cls:TestTodoPluginHook(7m)

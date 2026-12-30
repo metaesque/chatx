@@ -75,12 +75,20 @@ class PortableStager:
     ) -> str:
         """Write UTF-8 LF text atomically with optional .bak and return SHA-12."""
         norm_text = self.normalizeText(content)
-        do_backup = self.backup if create_backup is None else bool(create_backup)
-        if do_backup and target.is_file():
+        prompts_root = (self.paths.projects_root / "config" / "prompts").resolve()
+        in_prompts = target.resolve().is_relative_to(prompts_root)
+        do_backup = (
+            False
+            if in_prompts
+            else (self.backup if create_backup is None else bool(create_backup))
+        )
+        bak_path = target.with_name(f"{target.name}.bak")
+        if in_prompts and bak_path.is_file():
+            bak_path.unlink(missing_ok=True)
+        elif do_backup and target.is_file():
             prior = self.normalizeText(
                 target.read_text(encoding="utf-8", errors="replace")
             )
-            bak_path = target.with_name(f"{target.name}.bak")
             self._writeAtomicRaw(bak_path, prior)
         self._writeAtomicRaw(target, norm_text)
         return self.computeSha12(norm_text)

@@ -48,6 +48,20 @@ class TestPortableStager(unittest.TestCase):
             self.assertTrue(bak.is_file())
             self.assertEqual(bak.read_bytes(), b"first\nline\n")
 
+    def test_writeTextAtomic_prompts(self) -> None:
+        """Omits .bak backups and clears stale .bak files under config/prompts."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            wp = server.WorkspacePaths(projects_root=root)
+            stager = server.PortableStager(wp, backup=True)
+            prof = root / "config" / "prompts" / "profiles" / "local_farm.md"
+            stager.writeTextAtomic(prof, "# v1\n")
+            stale_bak = prof.with_name("local_farm.md.bak")
+            stale_bak.write_text("# old\n", encoding="utf-8")
+            stager.writeTextAtomic(prof, "# v2\n")
+            self.assertEqual(prof.read_bytes(), b"# v2\n")
+            self.assertFalse(stale_bak.exists())
+
     def test_stageFiles_atomic(self) -> None:
         """Validates all entries before writing so bad paths write zero files."""
         with tempfile.TemporaryDirectory() as tmp:

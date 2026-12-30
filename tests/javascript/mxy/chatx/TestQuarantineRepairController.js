@@ -364,20 +364,32 @@ test("test_dispatchSendErrorToFix_and_jsdoc", async () => {
 });
 
 test("test_stagedQuarantineFiles_and_turn24Handoff", async () => {
-  const prompt = QuarantineRepairController.buildModeBRepairPrompt({
-    blockState: {
-      quarantineInfo: {
-        files_dir: "tasks/data/.quarantine/gemx_88/files",
-        staged_quarantine_files: [
-          "tasks/lib/python/mxy/tasks/CleanOne.py",
-          "tasks/lib/python/mxy/tasks/BrokenTwo.py",
-        ],
-      },
-      quarantineErrors: [
-        { rel_path: "tasks/lib/python/mxy/tasks/BrokenTwo.py", line: 14, message: "SyntaxError: invalid syntax" },
+  const sampleState = {
+    quarantineInfo: {
+      files_dir: "tasks/data/.quarantine/gemx_88/files",
+      staged_quarantine_files: [
+        "tasks/lib/python/mxy/tasks/CleanOne.py",
+        "tasks/lib/python/mxy/tasks/BrokenTwo.py",
       ],
     },
+    quarantineErrors: [
+      { rel_path: "tasks/lib/python/mxy/tasks/BrokenTwo.py", line: 14, message: "SyntaxError: invalid syntax" },
+    ],
+  };
+
+  assert.equal(QuarantineRepairController.ENABLE_QUARANTINE_OVERLAY, false);
+  const fullFencePrompt = QuarantineRepairController.buildModeBRepairPrompt({
+    blockState: sampleState,
     gear: "MED",
+  });
+  assert.equal(fullFencePrompt.includes("\x60"), false);
+  assert.equal(fullFencePrompt.includes("DO NOT RE-EMIT"), false);
+  assert.match(fullFencePrompt, /re-emit the complete corrected Mode B capture block/);
+
+  const prompt = QuarantineRepairController.buildModeBRepairPrompt({
+    blockState: sampleState,
+    gear: "MED",
+    enableOverlay: true,
   });
   assert.equal(prompt.includes("\x60"), false);
   assert.match(prompt, /ALREADY-STAGED CLEAN QUARANTINE FILES \(DO NOT RE-EMIT\)/);
@@ -448,6 +460,7 @@ test("test_extractQuarantineId_marker", () => {
       quarantineErrors: [{ rel_path: "tasks/lib/BrokenTwo.py", line: 3, message: "SyntaxError" }],
     },
     gear: "HIGH",
+    enableOverlay: true,
   });
   assert.equal(prompt.includes("\x60"), false);
   assert.match(prompt, /SELF-HEAL OVERLAY INSTRUCTIONS \(merge_quarantine=true, quarantine_id=gemx_705989253_t9_abcdef\)/);

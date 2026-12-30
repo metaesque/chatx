@@ -483,7 +483,6 @@ test("test_appendCaptureGateButtons_merge", () => {
     },
     _handleQuarantinePromote() {},
   };
-  const rightEl = makeNode("div");
   const mkBtn = (label, _bg, _tip, onClick) => {
     const b = makeNode("button");
     b.textContent = label;
@@ -491,8 +490,23 @@ test("test_appendCaptureGateButtons_merge", () => {
     return b;
   };
   const deltaBlock = { blockId: "turn11-b0", turnNumber: 11, shouldRunTests: false };
-  QuarantineView.appendCaptureGateButtons(hud, deltaBlock, {}, rightEl, mkBtn);
 
+  // Default disabled: renders standard single Apply button and zero amber banner
+  assert.equal(QuarantineView.ENABLE_QUARANTINE_OVERLAY_UI, false);
+  const defaultRight = makeNode("div");
+  QuarantineView.appendCaptureGateButtons(hud, deltaBlock, {}, defaultRight, mkBtn);
+  assert.equal(defaultRight.children.length, 1);
+  assert.equal(defaultRight.children[0].textContent, "⬇️ Apply via hodo");
+
+  const scope = makeNode("div");
+  const bar = makeNode("div");
+  scope.appendChild(bar);
+  assert.equal(QuarantineView.renderPendingQuarantineBanner(hud, deltaBlock, bar, scope), null);
+
+  // Opt-in enabled: renders Merge + Delta-Only on unapplied blocks, hides on applied blocks
+  hud.enableQuarantineOverlayUi = true;
+  const rightEl = makeNode("div");
+  QuarantineView.appendCaptureGateButtons(hud, deltaBlock, {}, rightEl, mkBtn);
   assert.equal(rightEl.children.length, 2);
   assert.match(rightEl.children[0].textContent, /Apply Fix \+ Promote 3 Staged Files/);
   assert.equal(rightEl.children[1].textContent, "Apply Delta Only");
@@ -511,9 +525,11 @@ test("test_appendCaptureGateButtons_merge", () => {
     mergeQuarantine: false,
   });
 
-  const scope = makeNode("div");
-  const bar = makeNode("div");
-  scope.appendChild(bar);
+  const appliedRight = makeNode("div");
+  QuarantineView.appendCaptureGateButtons(hud, deltaBlock, { applied: true }, appliedRight, mkBtn);
+  assert.equal(appliedRight.children.length, 1);
+  assert.equal(appliedRight.children[0].textContent, "⬇️ Apply via hodo");
+
   const amber = QuarantineView.renderPendingQuarantineBanner(hud, deltaBlock, bar, scope);
   assert.ok(amber);
   assert.match(amber.children[0].textContent, /3 staged quarantine files remain unpromoted/);
