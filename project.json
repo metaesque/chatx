@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "name": "chatx",
-  "version": "1.13.83",
+  "version": "1.13.85",
   "tag_prefix": "chatx-v",
   "changelog": "chatx/docs/CHANGELOG.md",
   "lockstep_group": "metaclaw_core",

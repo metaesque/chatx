@@ -423,3 +423,34 @@ test("test_stagedQuarantineFiles_and_turn24Handoff", async () => {
   assert.equal(step, null);
   assert.equal(spawned, 1);
 });
+
+test("test_extractQuarantineId_marker", () => {
+  const binding = QuarantineRepairController.extractQuarantineBinding(
+    {
+      quarantine_id: "gemx_705989253_t9_abcdef",
+      staged_files: ["tasks/lib/CleanOne.py", "tasks/lib/BrokenTwo.py"],
+      quarantine: { files_dir: "tasks/data/.quarantine/gemx_705989253/files" },
+    },
+    null,
+    [{ rel_path: "tasks/lib/BrokenTwo.py", line: 3, message: "SyntaxError" }]
+  );
+  assert.equal(binding.quarantineId, "gemx_705989253_t9_abcdef");
+  assert.deepEqual(binding.stagedFiles, ["tasks/lib/CleanOne.py"]);
+
+  const prompt = QuarantineRepairController.buildModeBRepairPrompt({
+    blockState: {
+      quarantineId: binding.quarantineId,
+      quarantineInfo: {
+        quarantine_id: binding.quarantineId,
+        files_dir: binding.filesDir,
+        staged_files: ["tasks/lib/CleanOne.py"],
+      },
+      quarantineErrors: [{ rel_path: "tasks/lib/BrokenTwo.py", line: 3, message: "SyntaxError" }],
+    },
+    gear: "HIGH",
+  });
+  assert.equal(prompt.includes("\x60"), false);
+  assert.match(prompt, /SELF-HEAL OVERLAY INSTRUCTIONS \(merge_quarantine=true, quarantine_id=gemx_705989253_t9_abcdef\)/);
+  assert.match(prompt, /QUARANTINE_ID: gemx_705989253_t9_abcdef/);
+  assert.equal(QuarantineRepairController.extractQuarantineId(prompt), "gemx_705989253_t9_abcdef");
+});

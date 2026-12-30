@@ -82,6 +82,64 @@ class TestTodoPluginHook(unittest.TestCase):
             self.assertEqual(st, 200)
             self.assertEqual(pay["tokens"], 4)
 
+    def test_dispatchCaptureBlocks_quarantine(self) -> None:
+        """Forwards merge_quarantine, quarantine_id, turn_number, and preserves receipts."""
+        seen: List[Dict[str, Any]] = []
+
+        class _FakeTodoPaths:
+            def __init__(self, projects_root: Path, domain_project: str, scope_id: Any = None) -> None:
+                self.projects_root = projects_root
+
+        class _FakeHandler:
+            BRIDGE_VERSION = "1.13.49"
+
+            @classmethod
+            def execute_ingest(
+                cls, paths: Any, raw_text: str, source_label: str = "",
+                merge_quarantine: Any = None, quarantine_id: Any = None,
+                turn_number: Any = None, origin_chat_scope: Any = None,
+            ) -> Tuple[int, Dict[str, Any]]:
+                seen.append({
+                    "merge_quarantine": merge_quarantine, "quarantine_id": quarantine_id,
+                    "turn_number": turn_number, "origin_chat_scope": origin_chat_scope,
+                })
+                return 200, {
+                    "ok": True,
+                    "promoted_from_quarantine": True,
+                    "quarantine_id": quarantine_id,
+                    "direct_files_written": [],
+                    "quarantine_files_promoted": ["chatx/a.py"],
+                    "structured_records_applied": {"total": 1, "counts": {"MEM": 1}, "ledger_paths": []},
+                    "noop_identical_files": [],
+                    "total_mutations": 2,
+                    "op_receipts": [],
+                }
+
+        mods = {
+            "mxy.tasks.HodoBridgeHandler": types.SimpleNamespace(HodoBridgeHandler=_FakeHandler),
+            "mxy.tasks.WorkspacePaths": types.SimpleNamespace(WorkspacePaths=_FakeTodoPaths),
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            wp = server.WorkspacePaths(projects_root=Path(tmp).resolve())
+            hook = server.TodoPluginHook(wp, module_loader=lambda n: mods[n])
+            opts = server.TodoPluginHook.extractIngestOpts({
+                "merge_quarantine": True,
+                "quarantine_id": "gemx_705_t9_abcdef",
+                "turn_number": 11,
+                "chat_scope": "/app/chat705",
+            })
+            res = hook.dispatchCaptureBlocks(
+                '[MEM]\n{"slug":"k","summary":"v"}\n[/MEM]\n',
+                extra_opts=opts,
+            )
+            self.assertTrue(res["ok"] and res["dispatched"])
+            self.assertEqual(seen[0]["merge_quarantine"], True)
+            self.assertEqual(seen[0]["quarantine_id"], "gemx_705_t9_abcdef")
+            self.assertEqual(seen[0]["turn_number"], 11)
+            self.assertEqual(seen[0]["origin_chat_scope"], "/app/chat705")
+            self.assertEqual(res["total_mutations"], 2)
+            self.assertEqual(res["quarantine_files_promoted"], ["chatx/a.py"])
+
     def test_dispatchExtendedPost_allRoutes(self) -> None:
         """Maps every EXTENDED_POST_ROUTES entry and returns 501 when todo is absent."""
         self.assertEqual(

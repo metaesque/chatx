@@ -465,3 +465,62 @@ test("test_sendErrorToFix_unpausesQuarantine", async () => {
   assert.equal(ingested, 1);
   assert.equal(ctrl.state.status, SprintController.STATUS.COMPLETED);
 });
+
+test("test_appendCaptureGateButtons_merge", () => {
+  const applyCalls = [];
+  const doc = { createElement: (t) => makeNode(t) };
+  const hud = {
+    doc,
+    blockStates: new Map(),
+    pendingQuarantine: {
+      quarantine_id: "gemx_705989253_t9_abcdef",
+      status: "pending",
+      staged_files: ["agent/bin/a.py", "agent/bin/b.py", "agent/bin/c.py"],
+      errors_path: "tasks/data/.quarantine/gemx_705989253/ERRORS.txt",
+    },
+    _handleCaptureApply(blk, opts) {
+      applyCalls.push({ blockId: blk.blockId, ...opts });
+    },
+    _handleQuarantinePromote() {},
+  };
+  const rightEl = makeNode("div");
+  const mkBtn = (label, _bg, _tip, onClick) => {
+    const b = makeNode("button");
+    b.textContent = label;
+    b.addEventListener("click", onClick);
+    return b;
+  };
+  const deltaBlock = { blockId: "turn11-b0", turnNumber: 11, shouldRunTests: false };
+  QuarantineView.appendCaptureGateButtons(hud, deltaBlock, {}, rightEl, mkBtn);
+
+  assert.equal(rightEl.children.length, 2);
+  assert.match(rightEl.children[0].textContent, /Apply Fix \+ Promote 3 Staged Files/);
+  assert.equal(rightEl.children[1].textContent, "Apply Delta Only");
+
+  rightEl.children[0].click();
+  rightEl.children[1].click();
+  assert.deepEqual(applyCalls[0], {
+    blockId: "turn11-b0",
+    runTests: false,
+    mergeQuarantine: true,
+    quarantineId: "gemx_705989253_t9_abcdef",
+  });
+  assert.deepEqual(applyCalls[1], {
+    blockId: "turn11-b0",
+    runTests: false,
+    mergeQuarantine: false,
+  });
+
+  const scope = makeNode("div");
+  const bar = makeNode("div");
+  scope.appendChild(bar);
+  const amber = QuarantineView.renderPendingQuarantineBanner(hud, deltaBlock, bar, scope);
+  assert.ok(amber);
+  assert.match(amber.children[0].textContent, /3 staged quarantine files remain unpromoted/);
+  assert.match(amber.children[0].textContent, /gemx_705989253_t9_abcdef/);
+
+  hud.pendingQuarantine = { ...hud.pendingQuarantine, status: "promoted" };
+  const cleared = QuarantineView.renderPendingQuarantineBanner(hud, deltaBlock, bar, scope);
+  assert.equal(cleared, null);
+  assert.equal(scope.querySelector('[data-gemx-pending-quarantine="turn11-b0"]'), null);
+});

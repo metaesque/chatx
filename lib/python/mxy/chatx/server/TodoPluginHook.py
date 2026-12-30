@@ -14,7 +14,7 @@ class TodoPluginHook:
     """Lazily detects optional mxy.tasks and dispatches [TODO] blocks and routes."""
 
     TODO_CHANNEL_RE = re.compile(
-        r"^\s*\[(TODO|REM|ADD|RFQ(?::[A-Za-z0-9_.-]+)?)\]\s*$",
+        r"^\s*\[(TODO|REM|ADD|MEM|SPRINT_UPDATE|RFQ(?::[A-Za-z0-9_.-]+)?)\]\s*$",
         re.MULTILINE,
     )
     EXTENDED_POST_ROUTES = frozenset(
@@ -181,14 +181,54 @@ class TodoPluginHook:
             ),
         }
 
+    @classmethod
+    def extractIngestOpts(cls, body: Mapping[str, Any]) -> Dict[str, Any]:
+        """Extract tri-state quarantine and provenance options for mxy.tasks."""
+        opts: Dict[str, Any] = {}
+        if "merge_quarantine" in body:
+            opts["merge_quarantine"] = body.get("merge_quarantine")
+        elif "mergeQuarantine" in body:
+            opts["merge_quarantine"] = body.get("mergeQuarantine")
+        qid = body.get("quarantine_id") or body.get("quarantineId")
+        if qid not in (None, ""):
+            opts["quarantine_id"] = str(qid).strip()
+        for key in ("turn_number", "turnNumber", "turn"):
+            if body.get(key) is not None:
+                opts["turn_number"] = body.get(key)
+                break
+        for out_k, in_keys in (
+            ("origin_session_id", ("origin_session_id", "session_id", "sessionId")),
+            ("origin_tab_id", ("origin_tab_id", "tab_id", "tabId")),
+            ("origin_chat_scope", ("origin_chat_scope", "chat_scope", "chatScope")),
+            ("sprint_id", ("sprint_id", "sprintId")),
+            ("batch_id", ("batch_id", "batchId")),
+        ):
+            for k in in_keys:
+                if body.get(k) not in (None, ""):
+                    opts[out_k] = body.get(k)
+                    break
+        return opts
+
+    @staticmethod
+    def _filterSupportedKwargs(fn: Any, raw_opts: Mapping[str, Any]) -> Dict[str, Any]:
+        """Filter raw_opts to keyword arguments accepted by fn's signature."""
+        try:
+            sig = inspect.signature(fn)
+        except (TypeError, ValueError):
+            return dict(raw_opts)
+        if any(p.kind == inspect.Parameter.VAR_KEYWORD for p in sig.parameters.values()):
+            return dict(raw_opts)
+        return {k: v for k, v in raw_opts.items() if k in sig.parameters}
+
     def dispatchCaptureBlocks(
         self,
         raw_text: str,
         source_label: str = "chelax-server",
         extra_opts: Optional[Mapping[str, Any]] = None,
+        force_dispatch: bool = False,
     ) -> Dict[str, Any]:
-        """Dispatch [TODO]/[REM]/[ADD]/[RFQ] capture text to mxy.tasks if installed."""
-        if not self.hasTodoChannels(raw_text):
+        """Dispatch todo/MEM/quarantine capture text to mxy.tasks if installed."""
+        if not force_dispatch and not self.hasTodoChannels(raw_text):
             return {
                 "ok": True,
                 "available": self.isAvailable(),
@@ -206,14 +246,14 @@ class TodoPluginHook:
                 "skipped": True,
                 "reason": "todo_plugin_not_installed",
             }
-        opts = dict(extra_opts or {})
+        opts = self._filterSupportedKwargs(handler_cls.execute_ingest, extra_opts or {})
         status, payload = handler_cls.execute_ingest(
             todo_paths,
             raw_text=raw_text,
             source_label=source_label,
             **opts,
         )
-        return {
+        res: Dict[str, Any] = {
             "ok": status < 400 and bool(payload.get("ok", True)),
             "available": True,
             "dispatched": True,
@@ -221,6 +261,21 @@ class TodoPluginHook:
             "status_code": int(status),
             "payload": payload,
         }
+        for key in (
+            "direct_files_written",
+            "quarantine_files_promoted",
+            "structured_records_applied",
+            "noop_identical_files",
+            "total_mutations",
+            "op_receipts",
+            "quarantine_id",
+            "pending_quarantine",
+            "pending_quarantine_warning",
+            "promoted_from_quarantine",
+        ):
+            if key in payload:
+                res[key] = payload[key]
+        return res
 
     @classmethod
     def _invokeMappedMethod(

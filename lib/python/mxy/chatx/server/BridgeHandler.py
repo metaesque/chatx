@@ -1,5 +1,25 @@
 """Cross-platform localhost HTTP bridge daemon (:8766) with zero todo dependency."""
 
+import json
+import mimetypes
+import re
+import shlex
+import sys
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
+from urllib.parse import parse_qs, quote, urlparse
+
+from .HarnessRoute import HarnessRoute
+from .IngestReceiptBuilder import IngestReceiptBuilder
+from .PortableStager import PortableStager
+from .ProcessRunner import ProcessRunner
+from .TodoPluginHook import TodoPluginHook
+from .WorkspacePaths import WorkspacePaths
+
+"""Cross-platform localhost HTTP bridge daemon (:8766) with zero todo dependency."""
+
 """Cross-platform localhost HTTP bridge daemon (:8766) with zero todo dependency."""
 
 import json
@@ -18,17 +38,12 @@ from .ProcessRunner import ProcessRunner
 from .TodoPluginHook import TodoPluginHook
 from .WorkspacePaths import WorkspacePaths
 
-_FILE_OPEN_RE = re.compile(
-    r"^\[FILE:([^\s\]]+)(?:\s+PART=(\d+)/(\d+))?\]\s*$"
-)
+_FILE_OPEN_RE = re.compile(r"^\[FILE:([^\s\]]+)(?:\s+PART=(\d+)/(\d+))?\]\s*$")
 _PATCH_OPEN_RE = re.compile(r"^\[PATCH:([^\s\]]+)\]\s*$")
 _SHELL_META_RE = re.compile(r"[|;&><`$]|\$\(")
 _SAFE_PROBE_BINS = frozenset(
-    {
-        "cat", "dir", "echo", "find", "git", "grep", "head",
-        "ls", "node", "pwd", "python", "python3", "rg", "tail",
-        "wc", "where", "which",
-    }
+    { "cat", "dir", "echo", "find", "git", "grep", "head",
+    "ls", "node", "pwd", "python", "python3", "rg", "tail", "wc", "where", "which", }
 )
 _SKIP_WALK_DIRS = frozenset(
     {".git", "node_modules", "__pycache__", ".venv", "venv", "dist", "server"}
@@ -79,9 +94,7 @@ class BridgeHandler(BaseHTTPRequestHandler):
 
     @classmethod
     def checkRequestAuth(
-        cls,
-        headers: Any,
-        require_client: bool = False,
+        cls, headers: Any, require_client: bool = False
     ) -> Tuple[bool, int, str, str]:
         """Validate Origin CORS header and optional ChelaX/Hodo client header."""
         origin = str(headers.get("Origin") or "").strip() if headers else ""
@@ -103,31 +116,19 @@ class BridgeHandler(BaseHTTPRequestHandler):
 
     @classmethod
     def buildStatusPayload(
-        cls,
-        paths: WorkspacePaths,
-        runner: ProcessRunner,
-        todo_hook: TodoPluginHook,
+        cls, paths: WorkspacePaths, runner: ProcessRunner, todo_hook: TodoPluginHook
     ) -> Dict[str, Any]:
         """Build lightweight lock-free GET /status response payload."""
         stager = PortableStager(paths)
         return {
-            "ok": True,
-            "service": "chelax-server",
-            "server_name": cls.SERVER_NAME,
-            "version": cls.BRIDGE_VERSION,
-            "started_at_ns": int(cls.STARTED_AT_NS),
-            "projects_root": str(paths.projects_root),
-            "os_family": runner.os_family,
-            "todo_plugin": todo_hook.describe(),
-            "pending_parts": stager.inspectPendingParts(),
+            "ok": True, "service": "chelax-server", "server_name": cls.SERVER_NAME,
+            "version": cls.BRIDGE_VERSION, "started_at_ns": int(cls.STARTED_AT_NS),
+            "projects_root": str(paths.projects_root), "os_family": runner.os_family,
+            "todo_plugin": todo_hook.describe(), "pending_parts": stager.inspectPendingParts()
         }
 
     @classmethod
-    def listWorkspaceFiles(
-        cls,
-        paths: WorkspacePaths,
-        limit: int = 500,
-    ) -> Dict[str, Any]:
+    def listWorkspaceFiles(cls, paths: WorkspacePaths, limit: int = 500) -> Dict[str, Any]:
         """List safe workspace text files without touching secrets or build dirs."""
         root = paths.projects_root.resolve()
         items: List[Dict[str, Any]] = []
@@ -150,20 +151,14 @@ class BridgeHandler(BaseHTTPRequestHandler):
             except OSError:
                 continue
             items.append(
-                {
-                    "rel_path": norm_rel,
-                    "name": path.name,
-                    "bytes": int(st.st_size),
-                    "mtime": float(st.st_mtime),
-                }
+                { "rel_path": norm_rel, "name": path.name, "bytes": int(st.st_size),
+                "mtime": float(st.st_mtime), }
             )
         return {"ok": True, "files": items, "count": len(items)}
 
     @classmethod
     def executeReadFiles(
-        cls,
-        paths: WorkspacePaths,
-        body: Mapping[str, Any],
+        cls, paths: WorkspacePaths, body: Mapping[str, Any]
     ) -> Tuple[int, Dict[str, Any]]:
         """Read 1..24 workspace-contained UTF-8 files for /read-file and /read-files."""
         raw_list: List[str] = []
@@ -201,13 +196,8 @@ class BridgeHandler(BaseHTTPRequestHandler):
             if total_bytes > cls.MAX_READ_BYTES:
                 return 413, {"ok": False, "error": "Read batch exceeds size limit."}
             results.append(
-                {
-                    "rel_path": norm_rel,
-                    "exists": True,
-                    "bytes": byte_len,
-                    "sha256_12": PortableStager.computeSha12(raw_text),
-                    "content": raw_text,
-                }
+                { "rel_path": norm_rel, "exists": True, "bytes": byte_len,
+                "sha256_12": PortableStager.computeSha12(raw_text), "content": raw_text, }
             )
         payload: Dict[str, Any] = {"ok": True, "files": results}
         if len(results) == 1 and (body.get("rel_path") or body.get("path")):
@@ -225,10 +215,7 @@ class BridgeHandler(BaseHTTPRequestHandler):
 
     @classmethod
     def executeRawFile(
-        cls,
-        paths: WorkspacePaths,
-        rel_path: str,
-        meta_only: bool = False,
+        cls, paths: WorkspacePaths, rel_path: str, meta_only: bool = False
     ) -> Tuple[int, Any, Dict[str, str]]:
         """Serve raw workspace binary bytes or ?meta=1 JSON metadata safely."""
         norm_rel, err = paths.normalizeRelPath(str(rel_path or ""))
@@ -247,18 +234,10 @@ class BridgeHandler(BaseHTTPRequestHandler):
         raw_url = f"/raw-file?rel_path={quote(norm_rel, safe='/')}"
         if meta_only:
             return (
-                200,
-                {
-                    "ok": True,
-                    "rel_path": norm_rel,
-                    "name": target.name,
-                    "mime_type": mime_type,
-                    "size_bytes": size_bytes,
-                    "is_binary": not mime_type.startswith("text/"),
-                    "raw_url": raw_url,
-                    "local_path": str(target),
-                },
-                {},
+                200, { "ok": True, "rel_path": norm_rel, "name": target.name,
+                "mime_type": mime_type, "size_bytes": size_bytes,
+                "is_binary": not mime_type.startswith("text/"), "raw_url": raw_url,
+                "local_path": str(target), }, {}
             )
         headers = {
             "Content-Type": mime_type,
@@ -386,9 +365,39 @@ class BridgeHandler(BaseHTTPRequestHandler):
         raw_text = str(body.get("raw_text") or body.get("content") or "")
         if not raw_text.strip():
             return 400, {"ok": False, "error": "raw_text is required."}
+        merge_opt, qid_opt, turn_opt = IngestReceiptBuilder.parseMergeOptions(body)
+        req_id = IngestReceiptBuilder.nextRequestId()
+        chat_scope = str(body.get("chat_scope") or body.get("chatScope") or "")
+        source_label = str(body.get("source_label") or "chelax-server")
+        extra_opts = TodoPluginHook.extractIngestOpts(body)
+        if (merge_opt is True or qid_opt is not None) and todo_hook.isAvailable():
+            todo_res = todo_hook.dispatchCaptureBlocks(
+                raw_text, source_label=source_label, extra_opts=extra_opts, force_dispatch=True
+            )
+            st_code = int(todo_res.get("status_code") or (200 if todo_res.get("ok") else 400))
+            pay = dict(todo_res.get("payload") or {"ok": bool(todo_res.get("ok"))})
+            pay["todo_plugin"] = todo_res
+            return st_code, pay
+
+        IngestReceiptBuilder.emitStartLog(
+            request_id=req_id, chat_scope=chat_scope, turn=turn_opt,
+            merge_quarantine=merge_opt, quarantine_id=qid_opt,
+        )
         parsed, parse_err = cls._parseModeBCapture(raw_text)
         if parse_err is not None:
+            IngestReceiptBuilder.emitQuarantineLog(
+                request_id=req_id, quarantine_id=qid_opt, error_count=1, chat_scope=chat_scope, turn=turn_opt
+            )
             return 422, {"ok": False, "error": parse_err}
+
+        ch_by_rel: Dict[str, str] = {}
+        for rel, _b in parsed["files"]:
+            ch_by_rel[rel] = "FILE"
+        for rel, _pi, _pt, _b in parsed["parts"]:
+            ch_by_rel[rel] = "FILE"
+        for rel, _b in parsed["patches"]:
+            ch_by_rel[rel] = "PATCH"
+        pre_state = IngestReceiptBuilder.snapshotPreState(paths, list(ch_by_rel.keys()))
 
         written: List[str] = []
         sha12_map: Dict[str, str] = {}
@@ -396,12 +405,14 @@ class BridgeHandler(BaseHTTPRequestHandler):
         if parsed["files"]:
             res = stager.stageFiles(parsed["files"])
             if not res.get("ok"):
+                IngestReceiptBuilder.emitQuarantineLog(request_id=req_id, quarantine_id=qid_opt, error_count=1, chat_scope=chat_scope, turn=turn_opt)
                 return 422, {"ok": False, "error": res.get("error", "Stage failed.")}
             written.extend(res["written"])
             sha12_map.update(res["sha12"])
         for rel, p_idx, p_tot, p_body in parsed["parts"]:
             p_res = stager.stagePart(rel, p_idx, p_tot, p_body)
             if not p_res.get("ok"):
+                IngestReceiptBuilder.emitQuarantineLog(request_id=req_id, quarantine_id=qid_opt, error_count=1, chat_scope=chat_scope, turn=turn_opt)
                 return 422, {"ok": False, "error": p_res.get("error", "Part stage failed.")}
             part_results.append(p_res)
             if p_res.get("assembled"):
@@ -411,31 +422,28 @@ class BridgeHandler(BaseHTTPRequestHandler):
             try:
                 patch_obj = json.loads(p_body)
             except ValueError as exc:
+                IngestReceiptBuilder.emitQuarantineLog(request_id=req_id, quarantine_id=qid_opt, error_count=1, chat_scope=chat_scope, turn=turn_opt)
                 return 422, {"ok": False, "error": f"Invalid PATCH JSON for {rel}: {exc}"}
             if not isinstance(patch_obj, dict) or "old" not in patch_obj or "new" not in patch_obj:
+                IngestReceiptBuilder.emitQuarantineLog(request_id=req_id, quarantine_id=qid_opt, error_count=1, chat_scope=chat_scope, turn=turn_opt)
                 return 422, {"ok": False, "error": f"PATCH for {rel} requires old and new keys."}
-            p_res = stager.applySearchReplacePatch(
-                rel,
-                str(patch_obj["old"]),
-                str(patch_obj["new"]),
-                expected_sha12=patch_obj.get("base_sha12"),
-            )
+            p_res = stager.applySearchReplacePatch(rel, str(patch_obj["old"]), str(patch_obj["new"]), expected_sha12=patch_obj.get("base_sha12"))
             if not p_res.get("ok"):
-                code = 409 if p_res.get("conflict") else 422
-                return code, p_res
+                IngestReceiptBuilder.emitQuarantineLog(request_id=req_id, quarantine_id=qid_opt, error_count=1, chat_scope=chat_scope, turn=turn_opt)
+                return (409 if p_res.get("conflict") else 422), p_res
             written.append(p_res["rel_path"])
             sha12_map[p_res["rel_path"]] = p_res["sha12"]
 
-        todo_res = todo_hook.dispatchCaptureBlocks(
-            raw_text, source_label=str(body.get("source_label") or "chelax-server")
-        )
-        return 200, {
-            "ok": True,
-            "written_files": written,
-            "sha12": sha12_map,
-            "parts": part_results,
-            "todo_plugin": todo_res,
+        todo_res = todo_hook.dispatchCaptureBlocks(raw_text, source_label=source_label, extra_opts=extra_opts)
+        resp: Dict[str, Any] = {
+            "ok": True, "written_files": written, "sha12": sha12_map,
+            "parts": part_results, "todo_plugin": todo_res,
         }
+        IngestReceiptBuilder.finalizeIngestResponse(
+            paths, resp, request_id=req_id, pre_state=pre_state, written_rels=written,
+            channel_by_rel=ch_by_rel, todo_res=todo_res, quarantine_id=qid_opt,
+        )
+        return 200, resp
 
     @classmethod
     def executeRunTests(
@@ -644,7 +652,7 @@ class BridgeHandler(BaseHTTPRequestHandler):
             return
 
     def do_GET(self) -> None:
-        """Dispatch GET /ping, /status, /capabilities, /workspace-files, /raw-file, and hooks."""
+        """Dispatch GET /ping, /status, /capabilities, /harness, /raw-file, and hooks."""
         ok, code, origin, err = self.checkRequestAuth(self.headers, require_client=False)
         if not ok:
             self._sendJson(code, {"ok": False, "error": err})
@@ -656,28 +664,20 @@ class BridgeHandler(BaseHTTPRequestHandler):
             self._sendJson(
                 200,
                 {
-                    "ok": True,
-                    "service": "chelax-server",
-                    "server_name": self.SERVER_NAME,
-                    "version": self.BRIDGE_VERSION,
-                    "started_at_ns": int(self.STARTED_AT_NS),
+                    "ok": True, "service": "chelax-server", "server_name": self.SERVER_NAME,
+                    "version": self.BRIDGE_VERSION, "started_at_ns": int(self.STARTED_AT_NS),
                 },
                 origin,
             )
             return
         if route == "/status":
-            self._sendJson(
-                200,
-                self.buildStatusPayload(self.paths, self.runner, self.todo_hook),
-                origin,
-            )
+            self._sendJson(200, self.buildStatusPayload(self.paths, self.runner, self.todo_hook), origin)
             return
         if route == "/capabilities":
             self._sendJson(
                 200,
                 {
-                    "ok": True,
-                    "version": self.BRIDGE_VERSION,
+                    "ok": True, "version": self.BRIDGE_VERSION,
                     "process_runner": self.runner.describeCapabilities(),
                     "todo_plugin": self.todo_hook.describe(),
                 },
@@ -686,6 +686,10 @@ class BridgeHandler(BaseHTTPRequestHandler):
             return
         if route == "/workspace-files":
             self._sendJson(200, self.listWorkspaceFiles(self.paths), origin)
+            return
+        if route == "/harness":
+            st, pay = HarnessRoute.handleGet(self.paths, qs, runner=getattr(self, "harness_runner", None))
+            self._sendJson(st, pay, origin)
             return
         if route == "/raw-file":
             rel_val = (qs.get("rel_path") or qs.get("path") or [""])[0]
@@ -698,13 +702,27 @@ class BridgeHandler(BaseHTTPRequestHandler):
             return
         ext = self.todo_hook.dispatchExtendedGet(route, qs)
         if ext is not None:
-            st, pay = ext
-            self._sendJson(st, pay, origin)
+            self._sendJson(ext[0], ext[1], origin)
             return
         self._sendJson(404, {"ok": False, "error": f"Unknown endpoint: {route}"}, origin)
 
     def do_POST(self) -> None:
-        """Dispatch authenticated Mode B POST routes and optional todo hooks."""
+        """Dispatch host-only /harness and authenticated Mode B POST routes."""
+        route = urlparse(self.path).path.rstrip("/") or "/"
+        if route == "/harness":
+            ok_h, code_h, err_h = HarnessRoute.checkHostOnly(self.headers)
+            if not ok_h:
+                self._sendJson(code_h, {"ok": False, "error": err_h})
+                return
+            body, b_err = self._readJsonBody()
+            if b_err is not None or body is None:
+                self._sendJson(400, {"ok": False, "error": b_err or "Bad JSON"})
+                return
+            st, pay = HarnessRoute.handlePost(
+                self.paths, self.headers, body, runner=getattr(self, "harness_runner", None)
+            )
+            self._sendJson(st, pay)
+            return
         ok, code, origin, err = self.checkRequestAuth(self.headers, require_client=True)
         if not ok:
             self._sendJson(code, {"ok": False, "error": err}, origin)
@@ -713,7 +731,6 @@ class BridgeHandler(BaseHTTPRequestHandler):
         if b_err is not None or body is None:
             self._sendJson(400, {"ok": False, "error": b_err or "Bad JSON"}, origin)
             return
-        route = urlparse(self.path).path.rstrip("/") or "/"
         if route in ("/read-file", "/read-files"):
             st, pay = self.executeReadFiles(self.paths, body)
         elif route == "/pack":
@@ -726,8 +743,5 @@ class BridgeHandler(BaseHTTPRequestHandler):
             st, pay = self.executeProbe(self.paths, self.runner, body)
         else:
             ext = self.todo_hook.dispatchExtendedPost(route, body)
-            if ext is not None:
-                st, pay = ext
-            else:
-                st, pay = 404, {"ok": False, "error": f"Unknown endpoint: {route}"}
+            st, pay = ext if ext is not None else (404, {"ok": False, "error": f"Unknown endpoint: {route}"})
         self._sendJson(st, pay, origin)

@@ -1,6 +1,6 @@
 # chatx Project Interface Index
 
-Auto-generated on 2026-12-27 16:38:24. Attach alongside CLI scripts or WORKSPACE_INTERFACE.md
+Auto-generated on 2026-12-29 21:16:03. Attach alongside CLI scripts or WORKSPACE_INTERFACE.md
 so AI collaborators can pinpoint exact class files before requesting source.
 
 ## 1. CLI Entrypoints (bin/)
@@ -10,7 +10,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
 
 ## 2. Python Library Classes (lib/python/mxy/)
 
-### chatx/lib/python/mxy/chatx/server/BridgeHandler.py (733 lines, 30,255 bytes | Test: OK (chatx/tests/python/mxy/chatx/server/TestBridgeHandler.py))
+### chatx/lib/python/mxy/chatx/server/BridgeHandler.py (747 lines, 33,386 bytes | Test: OK (chatx/tests/python/mxy/chatx/server/TestBridgeHandler.py))
 
 - Summary: Cross-platform localhost HTTP bridge daemon (:8766) with zero todo dependency.
 - Class BridgeHandler(BaseHTTPRequestHandler) - Serves ChelaX localhost:8766 HTTP Mode B routes across macOS, Linux, Windows.
@@ -27,8 +27,32 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - serveForever(cls, paths: WorkspacePaths, host: str = DEFAULT_HOST, port: int = DEFAULT_PORT, verbose: bool = False) -> None - Run the ChelaX localhost HTTP bridge daemon until interrupted.
   - log_message(self, fmt: str, *args: Any) -> None - Suppress noisy default BaseHTTPRequestHandler stderr logging.
   - do_OPTIONS(self) -> None - Handle CORS preflight OPTIONS requests.
-  - do_GET(self) -> None - Dispatch GET /ping, /status, /capabilities, /workspace-files, /raw-file, and hooks.
-  - do_POST(self) -> None - Dispatch authenticated Mode B POST routes and optional todo hooks.
+  - do_GET(self) -> None - Dispatch GET /ping, /status, /capabilities, /harness, /raw-file, and hooks.
+  - do_POST(self) -> None - Dispatch host-only /harness and authenticated Mode B POST routes.
+
+### chatx/lib/python/mxy/chatx/server/HarnessRoute.py (117 lines, 4,493 bytes | Test: OK (chatx/tests/python/mxy/chatx/server/TestHarnessRoute.py))
+
+- Summary: Host-only HTTP route collaborator for GET and POST /harness on :8766.
+- WMC Imports: mxy.core (harness)
+- Class HarnessRoute - Serves GET /harness discovery and host-only POST /harness task dispatch.
+  - checkHostOnly(cls, headers: Any) -> Tuple[bool, int, str] - Fail closed with HTTP 403 whenever browser fetch/origin headers exist.
+  - buildDefaultRunner(cls, paths: WorkspacePaths, environ: Optional[Mapping[str, str]] = None, which_fn: Optional[Any] = None) -> Any - Construct a vendor-neutral HarnessRunner anchored at paths.projects_root.
+  - handleGet(cls, paths: WorkspacePaths, qs: Optional[Mapping[str, Any]] = None, runner: Optional[Any] = None) -> Tuple[int, Dict[str, Any]] - Handle GET /harness returning provider readiness and transport discovery.
+  - handlePost(cls, paths: WorkspacePaths, headers: Any, body: Mapping[str, Any], runner: Optional[Any] = None) -> Tuple[int, Dict[str, Any]] - Handle host-only POST /harness task dispatch after header validation.
+
+### chatx/lib/python/mxy/chatx/server/IngestReceiptBuilder.py (347 lines, 14,012 bytes | Test: OK (chatx/tests/python/mxy/chatx/server/TestIngestReceiptBuilder.py))
+
+- Summary: Standalone 4-bucket ingest receipts and audit logger with zero tasks imports.
+- Class IngestReceiptBuilder - Computes 4-bucket ingest receipts and emits single-line INGEST_* logs.
+  - nextRequestId(cls) -> int - Return next process-local monotonic ingest request ID.
+  - extractChatId(cls, raw_scope_or_id: Any = None) -> str - Extract lowercase Gemini chat_id from URL, /app/ scope, or bare ID.
+  - parseMergeOptions(cls, body: Mapping[str, Any]) -> Tuple[Optional[bool], Optional[str], Optional[int]] - Parse tri-state merge_quarantine, quarantine_id, and turn_number.
+  - snapshotPreState(cls, paths: WorkspacePaths, rel_paths: Sequence[str]) -> Dict[str, Dict[str, Any]] - Capture pre-write SHA-256 and line counts for workspace rel_paths.
+  - buildReceipts(cls, paths: WorkspacePaths, *, pre_state: Mapping[str, Mapping[str, Any]], written_rels: Sequence[str], channel_by_rel: Optional[Mapping[str, str]] = None, todo_payload: Optional[Mapping[str, Any]] = None, quarantine_id: Optional[str] = None) -> Dict[str, Any] - Build disjoint 4-bucket ingest receipts and per-artifact op_receipts.
+  - emitStartLog(cls, *, request_id: Any, chat_scope: Optional[str] = None, chat_id: Optional[str] = None, turn: Optional[Any] = None, merge_quarantine: Optional[bool] = None, quarantine_id: Optional[str] = None, emit_fn: Optional[Callable[[str], None]] = None) -> str - Emit single-line INGEST_START bridge audit log.
+  - emitCommitLogs(cls, *, request_id: Any, receipts: Mapping[str, Any], quarantine_id: Optional[str] = None, emit_fn: Optional[Callable[[str], None]] = None) -> List[str] - Emit one INGEST_OP per artifact and a closing INGEST_COMMIT summary.
+  - emitQuarantineLog(cls, *, request_id: Any, quarantine_id: Optional[str] = None, staged_count: int = 0, error_count: int = 1, chat_scope: Optional[str] = None, chat_id: Optional[str] = None, turn: Optional[Any] = None, emit_fn: Optional[Callable[[str], None]] = None) -> str - Emit single-line INGEST_QUARANTINE audit log on ingest failure.
+  - finalizeIngestResponse(cls, paths: WorkspacePaths, payload: Dict[str, Any], *, request_id: Any, pre_state: Mapping[str, Mapping[str, Any]], written_rels: Sequence[str], channel_by_rel: Optional[Mapping[str, str]] = None, todo_res: Optional[Mapping[str, Any]] = None, quarantine_id: Optional[str] = None, emit_fn: Optional[Callable[[str], None]] = None) -> Dict[str, Any] - Merge optional todo receipts, attach 4-bucket fields, and emit audit logs.
 
 ### chatx/lib/python/mxy/chatx/server/PortableStager.py (268 lines, 10,703 bytes | Test: OK (chatx/tests/python/mxy/chatx/server/TestPortableStager.py))
 
@@ -73,7 +97,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - installService(self, activate: bool = True) -> Dict[str, Any] - Install user-scope OS auto-start service artifact and optionally activate.
   - uninstallService(self, deactivate: bool = True) -> Dict[str, Any] - Deactivate and remove user-scope OS auto-start service artifact.
 
-### chatx/lib/python/mxy/chatx/server/TodoPluginHook.py (330 lines, 13,505 bytes | Test: OK (chatx/tests/python/mxy/chatx/server/TestTodoPluginHook.py))
+### chatx/lib/python/mxy/chatx/server/TodoPluginHook.py (385 lines, 15,946 bytes | Test: OK (chatx/tests/python/mxy/chatx/server/TestTodoPluginHook.py))
 
 - Summary: Optional runtime plugin hook dispatching to mxy.tasks only when installed.
 - Class TodoPluginHook - Lazily detects optional mxy.tasks and dispatches [TODO] blocks and routes.
@@ -84,7 +108,8 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - hasTodoChannels(cls, raw_text: str) -> bool - Return True when raw_text contains [TODO], [REM], [ADD], or [RFQ] tags.
   - supportsExtendedRoute(cls, method: str, route: str) -> bool - Return True when (method, route) belongs to optional todo routes.
   - describe(self) -> Dict[str, Any] - Return JSON-serializable optional todo plugin availability metadata.
-  - dispatchCaptureBlocks(self, raw_text: str, source_label: str = 'chelax-server', extra_opts: Optional[Mapping[str, Any]] = None) -> Dict[str, Any] - Dispatch [TODO]/[REM]/[ADD]/[RFQ] capture text to mxy.tasks if installed.
+  - extractIngestOpts(cls, body: Mapping[str, Any]) -> Dict[str, Any] - Extract tri-state quarantine and provenance options for mxy.tasks.
+  - dispatchCaptureBlocks(self, raw_text: str, source_label: str = 'chelax-server', extra_opts: Optional[Mapping[str, Any]] = None, force_dispatch: bool = False) -> Dict[str, Any] - Dispatch todo/MEM/quarantine capture text to mxy.tasks if installed.
   - dispatchExtendedGet(self, route: str, query_params: Optional[Mapping[str, Any]] = None) -> Optional[Tuple[int, Dict[str, Any]]] - Delegate supported extended GET routes to mxy.tasks when installed.
   - dispatchExtendedPost(self, route: str, body: Mapping[str, Any]) -> Optional[Tuple[int, Dict[str, Any]]] - Delegate supported extended POST routes to mxy.tasks when installed.
 
@@ -629,7 +654,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - static hasUnclosedCodeFence(rawMarkdownText = "") - Returns true if rawMarkdownText leaves an outer 3-to-6 backtick code fence unclosed.
   - static fnv1aHex(str = "") - Computes a deterministic 8-hex-character 32-bit FNV-1a hash of str.
 
-### chatx/lib/javascript/mxy/chatx/GemxHudView.js (2937 lines, 167,046 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestGemxHudView.js) | Frozen Monolith: 0 net growth (ratchet <= 3115L))
+### chatx/lib/javascript/mxy/chatx/GemxHudView.js (2924 lines, 168,632 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestGemxHudView.js) | Frozen Monolith: 0 net growth (ratchet <= 3115L))
 
 - Summary: Isolated Shadow-DOM HUD controller for gemx (v1.12.2) inside gemini.google.com:
 - Class GemxHudView - Coordinates Shadow-DOM HUD rail, drawers, override toasts, and in-page Mode B cards.
@@ -704,7 +729,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - static async collectVisibleTurns(harvester, collectedMap, settledKeys, walkOpts = {}) - Collects visible mounted turns in one top-to-bottom pass with 1.2s pacing and thought-skip.
   - static async run(harvester, opts = {}) - Runs unified 1-pass top-to-bottom Harvest and persists via 90s-timeout /archive-chat.
 
-### chatx/lib/javascript/mxy/chatx/HodoBridgeClient.js (750 lines, 41,128 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestHodoBridgeClient.js))
+### chatx/lib/javascript/mxy/chatx/HodoBridgeClient.js (745 lines, 41,430 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestHodoBridgeClient.js))
 
 - Summary: Localhost HTTP companion client (127.0.0.1:8766) for sync_todos.py --serve.
 - Class HodoBridgeClient - Client for all hodo-serve HTTP routes including /sprint-ledger, /report-issue, /ingest, and /probe.
@@ -740,8 +765,8 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - async archiveChat(payload = {}, opts = {}) - Archives a multi-turn Gemini conversation and thinking traces into mxy.qs via POST /archive-chat.
   - async archiveTurn(payload = {}, opts = {}) - Archives a single settled or pre-wipe aborted Gemini turn into mxy.qs via POST /archive-turn.
   - async countTokens(payloadOrText = "", opts = {}) - Counts Gemini tokens via POST /count-tokens using pure-Rust GeminiTokenCounter.
-  - async ingestCapture(rawText, opts = {}) - Validates, security-gates, and applies a Mode B capture payload via POST /ingest.
-  - async applyQuarantine(opts = {}) - Validates and promotes repaired files in tasks/data/.quarantine/ via POST /apply-quarantine.
+  - async ingestCapture(rawText, opts = {}) - Applies Mode B capture via POST /ingest with quarantine/turn options.
+  - async applyQuarantine(opts = {}) - Promotes repaired quarantine shard files via POST /apply-quarantine.
   - async openInEmacs(opts = {}) - Opens a workspace-contained file or quarantine ERRORS.txt via POST /open-in-emacs.
   - async runTests(opts = {}) - Execute jailed unit tests and static verifiers via POST /run-tests.
   - async runProbe(rawText, opts = {}) - Executes or validates a [PROBE] diagnostic block via POST /probe.
@@ -835,6 +860,24 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - installListeners() - Subscribes to window focus/blur and document visibilitychange for instant resume.
   - dispose() - Removes attached focus, blur, and visibilitychange listeners cleanly.
   - static installBootstrapPolls(ctx = {}) - Installs guarded bootstrap MutationObserver, scroll sync, title pin, and poll interval.
+
+### chatx/lib/javascript/mxy/chatx/IngestReceiptDrawer.js (437 lines, 18,633 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestIngestReceiptDrawer.js))
+
+- Summary: Tracks per-chat pending quarantine state and renders 4-bucket HUD receipts.
+- Class IngestReceiptDrawer - Manages chat-scoped pending quarantine state and inline Mode B receipt drawers.
+  - constructor(opts = {}) - Initializes per-scope pending quarantine and cleared-ID maps.
+  - static getOrCreate(hud) - Lazily returns or attaches an IngestReceiptDrawer singleton onto hud.
+  - static normalizePendingQuarantine(raw = null, fallbackScope = "") - Normalizes a raw pending quarantine object into canonical HUD state or null.
+  - static extractPendingFromTurns(turns = [], scopeKey = "") - Extracts pending quarantine metadata from recent self-heal prompt markers.
+  - syncFromStatus(statusData = null, scopeKey = "") - Synchronizes active pending quarantine state from a GET /status payload.
+  - recordQuarantineFailure(respData = null, scopeKey = "", meta = {}) - Records an active pending quarantine batch from a 400/422 bridge response.
+  - recordIngestOutcome(respData = null, scopeKey = "") - Updates or clears pending quarantine state after a 200 POST /ingest response.
+  - getPendingQuarantine(scopeKey = "", turns = null) - Returns active pending quarantine metadata for scopeKey or prompt markers.
+  - clearPendingQuarantine(scopeKey = "", quarantineId = "") - Clears active pending quarantine state and tombstones promoted quarantineId.
+  - static normalizeReceiptPayload(data = null) - Normalizes a bridge ingest payload into the 4 disjoint receipt buckets.
+  - static formatReceiptSummary(data = null, actionPrefix = "Applied") - Formats 4-bucket receipt summary, reserving (0 changes) strictly for no-ops.
+  - static buildSuccessBadge(data = null, actionPrefix = "Applied", timingsSummary = "") - Builds the complete Mode B success badge string with 4-bucket summary.
+  - static renderReceiptDrawer(hud, block, bottomBar, barScope) - Renders or updates the expandable inline 4-bucket receipt drawer under bottomBar.
 
 ### chatx/lib/javascript/mxy/chatx/InteractivePickerFailOpenPolicy.js (186 lines, 10,098 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestInteractivePickerFailOpenPolicy.js))
 
@@ -1117,7 +1160,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - async insertPromptBySlug(slug, opts = {}) - Inserts the named prompt template unsent into Gemini's composer without auto-sending.
   - renderDrawer(drawerTitleEl, drawerBodyEl, opts = {}) - Renders the searchable Insert Named Prompt picklist inside the GemX inspector drawer.
 
-### chatx/lib/javascript/mxy/chatx/QuarantineRepairController.js (683 lines, 35,152 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestQuarantineRepairController.js))
+### chatx/lib/javascript/mxy/chatx/QuarantineRepairController.js (741 lines, 38,013 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestQuarantineRepairController.js))
 
 - Summary: Computes 422 quarantine metrics, monotonic YOLO gates, & repair prompts.
 - Class QuarantineRepairController - Evaluates monotonic 422 repair progress and dispatches Mode B fix prompts.
@@ -1130,12 +1173,14 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - static evaluateYoloRepairDecision({ attempt = 1, baselineMetrics = null, currentMetrics = null, previousSignatures = [], baseMaxAttempts = 1, maxAttempts = null, monotonicMaxAttempts = QuarantineRepairController.MAX_YOLO_AUTO_REPAIR_ATTEMPTS, autonomyMode = "yolo", baseGear = "MED", batchId = "batch", } = {}) - Evaluates 3-round YOLO 422 auto-repair, dedup halt, and gear step.
   - static formatHeadroomContractLines(targetPaths = [], preflightData = null, workspaceFiles = []) - Formats zero-backtick per-file [OO-HEADROOM] contract lines for targets.
   - static extractStagedQuarantineFiles(diagInput = {}, qInfo = null, qErrors = []) - Extract validated staged_quarantine_files excluding broken targets.
+  - static extractQuarantineId(diagInput = null, qInfo = null) - Extracts turn-scoped quarantine_id from 422 payloads, state, or prompt text.
+  - static extractQuarantineBinding(diagInput = {}, qInfo = null, qErrors = []) - Extracts normalized quarantine_id, stagedFiles, and paths from 422 data.
   - static buildModeBRepairPrompt({ blockState = {}, block = null, preflightData = null, workspaceFiles = [], gear = "MED", } = {}) - Builds a zero-backtick Mode B 422 repair prompt via PromptCatalog.
   - static resetControllerQuarantineState(ctrl) - Resets per-batch quarantine repair counters and signature history.
   - static async handleSprintIngestFailure(ctrl, ingRes, actionableBlocks = [], primaryBlock = null) - Handles SprintController ingest 409, 422 3-round YOLO, and 400 gates.
   - static async dispatchSendErrorToFix(hud, block, opts = {}) - Hydrates headroom via /batch-preflight and dispatches the Mode B fix prompt.
 
-### chatx/lib/javascript/mxy/chatx/QuarantineView.js (458 lines, 21,811 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestQuarantineView.js))
+### chatx/lib/javascript/mxy/chatx/QuarantineView.js (616 lines, 29,603 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestQuarantineView.js))
 
 - Summary: Collaborator for Mode B quarantine panels, 1-click Copy Error buttons,
 - Class QuarantineView - Renders Mode B quarantine panels, error copy controls, and Emacs/promote actions.
@@ -1144,8 +1189,10 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - static async sendErrorToFix(hud, block, opts = {}) - Formats 422 diagnostics + OO-HEADROOM contract and dispatches a fix turn.
   - static async openInEmacs(hud, relPath = null, line = 1, opts = {}) - Opens a workspace or quarantine error file in Emacs via POST /open-in-emacs.
   - static async promoteQuarantine(hud, block, opts = {}) - Validates and promotes repaired quarantine shard files via POST /apply-quarantine.
+  - static resolvePendingQuarantine(hud, block = null, st = null) - Resolves active pending quarantine batch metadata for the current chat/tab.
+  - static renderPendingQuarantineBanner(hud, block, bottomBar, barScope) - Renders or removes the amber warning banner when staged files remain unpromoted.
   - static renderQuarantinePanel(hud, block, bottomBar, barScope) - Renders or updates the red Mode B quarantine jump panel beneath bottomBar.
-  - static appendCaptureGateButtons(hud, block, st, rightEl, mkBtn) - Appends Apply, Emacs, Promote, Force Overwrite, and 422 gate buttons to rightEl.
+  - static appendCaptureGateButtons(hud, block, st, rightEl, mkBtn) - Appends Apply, Merge/Delta-Only, Emacs, Promote, and 422 gate buttons.
   - static syncTallBlockTopStrip(hud, block, host, barScope, bottomBar, chanSummary, folded, minLines, mkBtn, onToggleFold) - Renders or removes the top jump/fold strip on tall Mode B capture blocks.
 
 ### chatx/lib/javascript/mxy/chatx/QuotaHudPillController.js (370 lines, 14,964 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestQuotaHudPillController.js))

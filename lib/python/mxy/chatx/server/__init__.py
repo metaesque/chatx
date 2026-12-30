@@ -10,6 +10,7 @@ __all__ = [
     "PortableStager",
     "ProcessRunner",
     "TodoPluginHook",
+    "HarnessRoute",
     "BridgeHandler",
     "ServiceLifecycle",
 ]

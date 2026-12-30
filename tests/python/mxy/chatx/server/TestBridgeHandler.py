@@ -228,6 +228,38 @@ class TestBridgeHandler(unittest.TestCase):
             self.assertEqual(st2, 200)
             self.assertEqual((root / "chatx" / "note.txt").read_bytes(), b"hello\nchelax\n")
 
+    def test_executeIngest_receipts(self) -> None:
+        """Emits 4-bucket receipts, no-op classification, and INGEST_* logs."""
+        import contextlib
+        import io
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            wp = server.WorkspacePaths(projects_root=root)
+            stager = server.PortableStager(wp)
+            hook = server.TodoPluginHook(wp)
+            raw = "[FILE:chatx/alpha.txt]\nline1\nline2\n[/FILE:chatx/alpha.txt]\n"
+            buf1 = io.StringIO()
+            with contextlib.redirect_stdout(buf1):
+                st1, pay1 = server.BridgeHandler.executeIngest(
+                    wp, stager, hook, {"raw_text": raw, "chat_scope": "/app/chat123456", "turn_number": 4}
+                )
+            self.assertEqual(st1, 200)
+            self.assertEqual(pay1["direct_files_written"], ["chatx/alpha.txt"])
+            self.assertEqual(pay1["noop_identical_files"], [])
+            self.assertEqual(pay1["total_mutations"], 1)
+            out1 = buf1.getvalue()
+            self.assertTrue("INGEST_START" in out1 and "INGEST_OP op=FILE rel_path=chatx/alpha.txt" in out1)
+            self.assertTrue("INGEST_COMMIT" in out1)
+
+            buf2 = io.StringIO()
+            with contextlib.redirect_stdout(buf2):
+                st2, pay2 = server.BridgeHandler.executeIngest(wp, stager, hook, {"raw_text": raw})
+            self.assertEqual(st2, 200)
+            self.assertEqual(pay2["direct_files_written"], [])
+            self.assertEqual(pay2["noop_identical_files"], ["chatx/alpha.txt"])
+            self.assertEqual(pay2["total_mutations"], 0)
+
     def test_executePack_readFiles(self) -> None:
         """Reads and packs workspace files while blocking .exec_auth_token."""
         with tempfile.TemporaryDirectory() as tmp:
@@ -299,6 +331,87 @@ class TestBridgeHandler(unittest.TestCase):
                 )
                 self.assertEqual(st, 200)
                 self.assertEqual(pay["tokens"], 42)
+            finally:
+                srv.shutdown()
+                srv.server_close()
+
+    def test_do_GET_harness(self) -> None:
+        """Serves GET /harness readiness discovery via HarnessRoute collaborator."""
+        class _StubRunner:
+            def doctor(self) -> Dict[str, Any]:
+                return {
+                    "ok": True,
+                    "ready_count": 1,
+                    "total_count": 5,
+                    "ready_providers": ["agy"],
+                    "providers": [{"id": "agy", "ready": True, "available_transports": ["acp"]}],
+                    "farm": {"endpoint": "", "has_api_key": False},
+                }
+
+        with tempfile.TemporaryDirectory() as tmp:
+            wp = server.WorkspacePaths(projects_root=Path(tmp).resolve())
+            srv = server.BridgeHandler.createServer(wp, host="127.0.0.1", port=0)
+            srv.RequestHandlerClass.harness_runner = _StubRunner()
+            port = srv.server_address[1]
+            thread = threading.Thread(target=srv.serve_forever, daemon=True)
+            thread.start()
+            try:
+                st, pay, _ = self._httpReq(f"http://127.0.0.1:{port}/harness")
+                self.assertEqual(st, 200)
+                self.assertTrue(pay["ok"])
+                self.assertTrue(pay["host_only_post"])
+                self.assertEqual(pay["ready_providers"], ["agy"])
+            finally:
+                srv.shutdown()
+                srv.server_close()
+
+    def test_do_POST_harness(self) -> None:
+        """Rejects browser Origin/Sec-Fetch-Site on POST /harness and accepts host CLI."""
+        class _StubRunner:
+            def runTask(self, req: Dict[str, Any]) -> Dict[str, Any]:
+                return {
+                    "ok": True,
+                    "provider": req.get("provider", "agy"),
+                    "transport": req.get("transport", "print"),
+                    "output": "host-ok",
+                    "exit_code": 0,
+                }
+
+        with tempfile.TemporaryDirectory() as tmp:
+            wp = server.WorkspacePaths(projects_root=Path(tmp).resolve())
+            srv = server.BridgeHandler.createServer(wp, host="127.0.0.1", port=0)
+            srv.RequestHandlerClass.harness_runner = _StubRunner()
+            port = srv.server_address[1]
+            thread = threading.Thread(target=srv.serve_forever, daemon=True)
+            thread.start()
+            try:
+                url = f"http://127.0.0.1:{port}/harness"
+                st_o, pay_o, _ = self._httpReq(
+                    url,
+                    method="POST",
+                    body={"provider": "agy", "prompt": "blocked"},
+                    headers={"Origin": "https://gemini.google.com"},
+                )
+                self.assertEqual(st_o, 403)
+                self.assertFalse(pay_o["ok"])
+
+                st_s, pay_s, _ = self._httpReq(
+                    url,
+                    method="POST",
+                    body={"provider": "agy", "prompt": "blocked"},
+                    headers={"Sec-Fetch-Site": "same-origin"},
+                )
+                self.assertEqual(st_s, 403)
+                self.assertFalse(pay_s["ok"])
+
+                st_ok, pay_ok, _ = self._httpReq(
+                    url,
+                    method="POST",
+                    body={"provider": "agy", "transport": "print", "prompt": "ping"},
+                )
+                self.assertEqual(st_ok, 200)
+                self.assertTrue(pay_ok["ok"])
+                self.assertEqual(pay_ok["output"], "host-ok")
             finally:
                 srv.shutdown()
                 srv.server_close()

@@ -137,47 +137,49 @@ test("test_selectionFreeze_and_copyError", async () => {
 
 test("test_handleCaptureApply_stamps200OkOnly", async () => {
   const fsMod = await import("node:fs");
-  const hudSrc = fsMod
-    .readFileSync(new URL("../../../../lib/javascript/mxy/chatx/GemxHudView.js", import.meta.url), "utf8")
-    .replace(/\r\n/g, "\n");
+  const hudSrc = fsMod.readFileSync(new URL("../../../../lib/javascript/mxy/chatx/GemxHudView.js", import.meta.url), "utf8").replace(/\r\n/g, "\n");
   const srcLines = hudSrc.split("\n"), topHeader = srcLines.slice(0, 36).join("\n"), topImports = srcLines.slice(0, 42).join("\n");
-  const bottomTail = srcLines.slice(-15).join("\n");
   assert.match(topHeader, /import \{ ReadCardController \} from "\.\/ReadCardController\.js";/);
   assert.match(topHeader, /import \{ SprintRuntimeCoordinator \} from "\.\/SprintRuntimeCoordinator\.js";/);
   assert.match(topImports, /import \{ SprintRecoveryCleaner \} from "\.\/SprintRecoveryCleaner\.js";/);
-  assert.equal(/import\s+\{/.test(bottomTail), false, "Must have zero bottom-of-file ES6 imports");
+  assert.equal(/import\s+\{/.test(srcLines.slice(-15).join("\n")), false, "Must have zero bottom-of-file ES6 imports");
 
-  let nextStatus = 500;
+  let nextResp = { ok: false, status: 500, error: "Server busy" };
+  const seenIngestOpts = [];
   const bridgeStub = {
-    async ingestCapture() {
-      if (nextStatus !== 200) return { ok: false, status: nextStatus, error: "Server busy" };
-      return { ok: true, status: 200, data: { counts: { PATCH: 2, RFQ: 1 } } };
-    },
+    async ingestCapture(_raw, opts) { seenIngestOpts.push(opts); return nextResp; },
     async getStatus() { return { ok: true, data: { active_version: "1.12.2" } }; },
     async listWorkspaceFiles() { return { ok: true, data: { files: [] } }; },
   };
-
   const hud = new GemxHudView({
     doc: { getElementById: () => null, createElement: (t) => makeDomNode(t) },
-    win: { location: { pathname: "/app/chat_ledger_1" } },
-    bridge: bridgeStub,
-    sessionStore: null,
+    win: { location: { pathname: "/app/chat_ledger_1" } }, bridge: bridgeStub, sessionStore: null,
   });
   hud.bridgeOnline = true;
   assert.equal(hud.appliedBlockIds, hud.sprintController.appliedBlockIds);
-  const sampleBlock = {
-    blockId: "blk-manual-1", turnNumber: 4, isCaptureBlock: true, hasAttachBlock: false,
-    rawText: "[PATCH:chatx/lib/A.js]\n@@ replace f\nfunction f() {}\n[/PATCH:chatx/lib/A.js]",
-  };
+  const sampleBlock = { blockId: "blk-manual-1", turnNumber: 4, isCaptureBlock: true, hasAttachBlock: false, rawText: "[PATCH:chatx/lib/A.js]\n@@ replace f\nfunction f() {}\n[/PATCH:chatx/lib/A.js]" };
 
   await hud._handleCaptureApply(sampleBlock, { runTests: false });
   assert.equal(hud.appliedBlockIds.has("blk-manual-1"), false, "500 response must NOT stamp appliedBlockIds");
+  assert.equal("mergeQuarantine" in seenIngestOpts[0], false);
 
-  nextStatus = 200;
+  nextResp = { ok: true, status: 200, data: { counts: { PATCH: 2, RFQ: 1 } } };
   await hud._handleCaptureApply(sampleBlock, { runTests: false });
   assert.equal(hud.appliedBlockIds.has("blk-manual-1"), true);
   assert.equal(hud.sprintController._hasBlockApplied("blk-manual-1"), true);
   assert.equal(hud.blockStates.get("blk-manual-1").badgeText, "✅ Applied (2 PATCH, 1 RFQ)");
+
+  nextResp = { ok: false, status: 400, data: { quarantined: true, quarantine_id: "gemx_7_t9_abcdef", staged_files: ["tasks/lib/a.py", "tasks/lib/b.py"], quarantine: { files_dir: "tasks/data/.quarantine/gemx_7/files" }, errors: [{ rel_path: "tasks/lib/bad.py", line: 1, message: "err" }] } };
+  await hud._handleCaptureApply({ blockId: "blk-q9", turnNumber: 9, rawText: "[FILE:tasks/lib/bad.py]\nx(\n[/FILE:tasks/lib/bad.py]" }, { runTests: false });
+  assert.equal(hud.pendingQuarantine?.quarantineId, "gemx_7_t9_abcdef");
+  assert.deepEqual(hud.pendingQuarantine?.stagedFiles, ["tasks/lib/a.py", "tasks/lib/b.py"]);
+
+  nextResp = { ok: true, status: 200, data: { promoted_from_quarantine: true, quarantine_id: "gemx_7_t9_abcdef", direct_files_written: [], quarantine_files_promoted: ["tasks/lib/a.py", "tasks/lib/b.py"], structured_records_applied: { total: 1, counts: { MEM: 1 }, ledger_paths: [] }, noop_identical_files: [], total_mutations: 3, op_receipts: [{ op: "MEM", rel_path: "qs/data/memory/memories.jsonl", pre_sha8: "none", post_sha8: "12345678", line_delta: 1 }] } };
+  await hud._handleCaptureApply({ blockId: "blk-q11", turnNumber: 11, rawText: "[MEM]\n{}\n[/MEM]" }, { runTests: false, mergeQuarantine: true, quarantineId: "gemx_7_t9_abcdef" });
+  assert.equal(seenIngestOpts.at(-1).mergeQuarantine, true);
+  assert.equal(seenIngestOpts.at(-1).quarantineId, "gemx_7_t9_abcdef");
+  assert.equal(hud.pendingQuarantine, null);
+  assert.equal(hud.blockStates.get("blk-q11").badgeText, "✅ Applied 3 changes: 2 promoted from quarantine + 1 MEM");
 });
 
 test("test_handleCaptureApply_sub300msBgRefresh", async () => {
@@ -593,6 +595,7 @@ test("test_pollBridgeStatus_scopeAndYoloGuard", async () => {
   const Ctrl = SprintController;
   let currentPath = "/app/chat-beta", composerDraft = "Wait, do not auto-launch sprint while I am typing!";
   let statusLastTestRun = { mtime: 1765500100, ok: false, acknowledged: false, failed_projects: ["tasks"], summary: "FAIL: Chat Alpha failure", origin_tab_id: 210, origin_session_id: "gemx:210", origin_chat_scope: "/app/chat-alpha" };
+  let statusPendingQuarantine = { quarantine_id: "gemx_210_t9_abcdef", status: "pending", turn_index: 9, staged_files: ["agent/bin/a.py"] };
   const mockEditor = { get innerText() { return composerDraft; }, get textContent() { return composerDraft; } };
   const relayMsgs = [], hbMsgs = [];
   const sampleTelem = { tab_count: 2, stale_tab_count: 0, tab: { tab_id: 210, title: "todo: Sprint CHELAX-TABS", sprint_id: "CHELAX-TABS", sprint_status: "RUNNING", js_heap_used_mb: 100, windows: { "1m": { commands: { count: 2, avg_wall_ms: 45, avg_cpu_ms: 8 }, polls: { count: 9, avg_wall_ms: 1.2, avg_cpu_ms: 0.2 } } } } };
@@ -602,7 +605,7 @@ test("test_pollBridgeStatus_scopeAndYoloGuard", async () => {
     win: { location: { get pathname() { return currentPath; } }, performance: { memory: { usedJSHeapSize: 104857600, jsHeapSizeLimit: 4294967296 } } },
     bridge: {
       tabId: 210, sessionId: "gemx:210", getChatScope: () => currentPath,
-      async getStatus() { return { ok: true, status: 200, data: { active_version: 11, last_test_run: statusLastTestRun, tab_telemetry: sampleTelem } }; },
+      async getStatus() { return { ok: true, status: 200, data: { active_version: 11, last_test_run: statusLastTestRun, pending_quarantine: statusPendingQuarantine, tab_telemetry: sampleTelem } }; },
       async listWorkspaceFiles() { return { ok: true, status: 200, data: { files: [] } }; },
       async sprintLedger() { return { ok: true, data: {} }; },
       async reconcileSprint() { return { ok: true, data: { verified_files: [], missing_files: ["chatx/lib/X.js"], pending_parts: [] } }; },
@@ -624,21 +627,19 @@ test("test_pollBridgeStatus_scopeAndYoloGuard", async () => {
   };
   await hud.pollBridgeStatus(false);
   assert.equal(hud.els.testToast.classList.contains("visible"), false);
+  assert.equal(hud.pendingQuarantine?.quarantineId, "gemx_210_t9_abcdef");
   assert.ok(hud.els.dot.title.includes("gemclaw bridge online (v11)") && hud.els.dot.title.includes("JS Heap: 100.0 MB") && hud.els.dot.title.includes("Live Tabs: 2") && hud.els.dot.title.includes("1m: cmd=2"));
   assert.ok(hbMsgs.some((m) => m.type === "GEMX_TAB_TELEMETRY_HEARTBEAT" && m.telemetry?.title === "todo: Sprint CHELAX-TABS" && m.telemetry?.js_heap?.usedJSHeapSize === 104857600));
   assert.equal(relayMsgs.length, 0);
   statusLastTestRun = { ...statusLastTestRun, mtime: 1765500200, origin_chat_scope: "/app/chat-beta" };
   await hud.pollBridgeStatus(false);
   assert.equal(hud.els.testToast.classList.contains("visible"), true);
-  currentPath = "/app/chat-gamma"; statusLastTestRun = null;
+  currentPath = "/app/chat-gamma"; statusLastTestRun = null; statusPendingQuarantine = null;
   await hud.pollBridgeStatus(false);
   assert.equal(hud.els.testToast.classList.contains("visible"), false);
+  assert.equal(hud.pendingQuarantine, null);
 
-  const validManifestRaw = [
-    "[SPRINT]",
-    JSON.stringify({ sprint_id: "sp-yolo-guard", title: "YOLO Guard Test", target_projects: ["chatx"], batches: [{ id: "B1", title: "Batch 1", gear: "MED", expected_files: ["chatx/lib/X.js"], run_tests: true, prompt: "Build X" }] }),
-    "[/SPRINT]",
-  ].join("\n");
+  const validManifestRaw = ["[SPRINT]", JSON.stringify({ sprint_id: "sp-yolo-guard", title: "YOLO Guard Test", target_projects: ["chatx"], batches: [{ id: "B1", title: "Batch 1", gear: "MED", expected_files: ["chatx/lib/X.js"], run_tests: true, prompt: "Build X" }] }), "[/SPRINT]"].join("\n");
   const sprintBlockMeta = GemxConfig.inspectCapturePayload(validManifestRaw);
   const makeManifestTurn = (num) => ({ turnNumber: num, isStreaming: false, failureVerdict: { isFailed: false }, captureBlocks: [{ blockId: `blk-sp-t${num}`, turnNumber: num, rawText: validManifestRaw, ...sprintBlockMeta }] });
   const ctrl = hud.sprintController;

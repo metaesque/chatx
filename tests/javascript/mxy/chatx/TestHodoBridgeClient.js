@@ -736,3 +736,51 @@ test("test_illegalInvocation_normalizedWithoutThrow", async () => {
   assert.equal(objRes.ok, false);
   assert.equal(objRes.illegalInvocation, true);
 });
+
+test("test_ingestCapture_quarantineOpts", async () => {
+  const seen = [];
+  const client = new HodoBridgeClient({
+    baseUrl: "http://127.0.0.1:8766",
+    tabId: 705,
+    chatScope: "/app/chat705",
+    fetchFn: async (url, init) => {
+      seen.push({ url, body: JSON.parse(init.body) });
+      return { ok: true, status: 200, async json() { return { ok: true }; } };
+    },
+  });
+
+  await client.ingestCapture("[FILE:a.py]\nx = 1\n[/FILE:a.py]");
+  assert.equal("merge_quarantine" in seen[0].body, false);
+  assert.equal("quarantine_id" in seen[0].body, false);
+  assert.equal("turn_number" in seen[0].body, false);
+
+  await client.ingestCapture("[FILE:a.py]\nx = 1\n[/FILE:a.py]", { mergeQuarantine: false });
+  assert.equal(seen[1].body.merge_quarantine, false);
+
+  await client.ingestCapture("[FILE:a.py]\nx = 1\n[/FILE:a.py]", {
+    mergeQuarantine: true,
+    quarantineId: "gemx_705_t9_abcdef",
+    turnNumber: 11,
+  });
+  assert.equal(seen[2].body.merge_quarantine, true);
+  assert.equal(seen[2].body.quarantine_id, "gemx_705_t9_abcdef");
+  assert.equal(seen[2].body.turn_number, 11);
+
+  await client.ingestCapture("[FILE:a.py]\nx = 1\n[/FILE:a.py]", {
+    merge_quarantine: false,
+    quarantine_id: "gemx_705_t21_123456",
+    turn_number: "22",
+  });
+  assert.equal(seen[3].body.merge_quarantine, false);
+  assert.equal(seen[3].body.quarantine_id, "gemx_705_t21_123456");
+  assert.equal(seen[3].body.turn_number, 22);
+
+  await client.applyQuarantine({ quarantineId: "gemx_705_t9_abcdef", turnNumber: 11 });
+  assert.equal(seen[4].url, "http://127.0.0.1:8766/apply-quarantine");
+  assert.equal(seen[4].body.quarantine_id, "gemx_705_t9_abcdef");
+  assert.equal(seen[4].body.turn_number, 11);
+
+  await client.applyQuarantine();
+  assert.equal("quarantine_id" in seen[5].body, false);
+  assert.equal("turn_number" in seen[5].body, false);
+});
