@@ -12,9 +12,9 @@ Scope: chatx | Listed Files: 334 (6.79M) | Collapsed Cache Dirs: 1 (32 files)
 - Start-ChelaX.bat | 591B bin
 - Start-ChelaX.command | 775B bin
 
-## chatx/bin (4 files, 48.6K)
+## chatx/bin (4 files, 48.7K)
 - chatx_ctl.py | 5.2K 135L | cli; fn:build_parser,main
-- chatx_server.py | 11.5K 303L | cli; fn:build_parser,main
+- chatx_server.py | 11.5K 304L | cli; fn:build_parser,main
 - check_chatx.js | 28.6K 912L | fn:collectJsFiles,validateManifest,checkServiceWorkerImports,+4
 - dom_audit.js | 3.3K 89L | fn:parseArgs,runDomAudit,formatReport,+1
 
@@ -208,9 +208,9 @@ Scope: chatx | Listed Files: 334 (6.79M) | Collapsed Cache Dirs: 1 (32 files)
 - SprintUpdateNormalizer.js | 23.1K 544L | ✓vendored-test; cls:SprintUpdateNormalizer
 - WorkspaceRootPolicy.js | 3.1K 121L | ✓vendored-test; cls:WorkspaceRootPolicy
 
-## chatx/lib/python/mxy/chatx/server (9 files, 113.6K)
+## chatx/lib/python/mxy/chatx/server (9 files, 113.7K)
 - __init__.py | 1.3K 47L
-- BridgeHandler.py | 32.0K 727L | ✓test; cls:BridgeHandler(15m:checkRequestAuth,buildStatusPayload,listWorkspaceFiles,executeReadFiles,executeRawFile,executePack,executeIngest,executeRunTests,+7)
+- BridgeHandler.py | 32.1K 729L | ✓test; cls:BridgeHandler(15m:checkRequestAuth,buildStatusPayload,listWorkspaceFiles,executeReadFiles,executeRawFile,executePack,executeIngest,executeRunTests,+7)
 - HarnessRoute.py | 4.4K 117L | ✓test; cls:HarnessRoute(4m:checkHostOnly,buildDefaultRunner,handleGet,handlePost)
 - IngestReceiptBuilder.py | 13.7K 347L | ✓test; cls:IngestReceiptBuilder(9m:nextRequestId,extractChatId,parseMergeOptions,snapshotPreState,buildReceipts,emitStartLog,emitCommitLogs,emitQuarantineLog,+1)
 - PortableStager.py | 10.8K 276L | ✓test; cls:PortableStager(9m:normalizeText,computeSha12,computeFileSha12,writeTextAtomic,stageFiles,applySearchReplacePatch,stagePart,inspectPendingParts,+1)

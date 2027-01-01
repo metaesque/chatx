@@ -10,11 +10,11 @@ so AI collaborators can pinpoint exact class files before requesting source.
 
 ## 2. Python Library Classes (lib/python/mxy/)
 
-### chatx/lib/python/mxy/chatx/server/BridgeHandler.py (727 lines, 32,774 bytes | Test: OK (chatx/tests/python/mxy/chatx/server/TestBridgeHandler.py))
+### chatx/lib/python/mxy/chatx/server/BridgeHandler.py (729 lines, 32,871 bytes | Test: OK (chatx/tests/python/mxy/chatx/server/TestBridgeHandler.py))
 
 - Summary: Cross-platform localhost HTTP bridge daemon (:8766) with zero todo dependency.
 - Class BridgeHandler(BaseHTTPRequestHandler) - Serves ChelaX localhost:8766 HTTP Mode B routes across macOS, Linux, Windows.
-  - checkRequestAuth(cls, headers: Any, require_client: bool = False) -> Tuple[bool, int, str, str] - Validate Origin CORS header and optional ChelaX/Hodo client header.
+  - checkRequestAuth(cls, headers: Any, require_client: bool = False) -> Tuple[bool, int, str, str] - Validate Origin CORS header and optional X-Chatx-Client header.
   - buildStatusPayload(cls, paths: WorkspacePaths, runner: ProcessRunner, todo_hook: TodoPluginHook) -> Dict[str, Any] - Build lightweight lock-free GET /status response payload.
   - listWorkspaceFiles(cls, paths: WorkspacePaths, limit: int = 500) -> Dict[str, Any] - List safe workspace text files without touching secrets or build dirs.
   - executeReadFiles(cls, paths: WorkspacePaths, body: Mapping[str, Any]) -> Tuple[int, Dict[str, Any]] - Read 1..24 workspace-contained UTF-8 files for /read-file and /read-files.

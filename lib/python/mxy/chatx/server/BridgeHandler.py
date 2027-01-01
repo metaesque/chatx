@@ -62,8 +62,10 @@ class BridgeHandler(BaseHTTPRequestHandler):
         ".gz": "application/gzip",
     }
     ALLOWED_ORIGINS = ("https://gemini.google.com",)
-    CLIENT_HEADERS = ("X-Chelax-Client", "X-WMC-Hodo-Client")
-    CLIENT_PREFIXES = ("gemx", "chelax")
+    CLIENT_HEADERS = ("X-Chatx-Client", "X-Chelax-Client", "X-WMC-Hodo-Client")
+    CLIENT_PREFIXES = (
+        "chatx", "mxy", "gemx", "chelax", "openclaw", "hodo", "gemclaw", "farm", "local-farm",
+    )
     STARTED_AT_NS: int = time.time_ns()
 
     paths: WorkspacePaths
@@ -76,7 +78,7 @@ class BridgeHandler(BaseHTTPRequestHandler):
     def checkRequestAuth(
         cls, headers: Any, require_client: bool = False
     ) -> Tuple[bool, int, str, str]:
-        """Validate Origin CORS header and optional ChelaX/Hodo client header."""
+        """Validate Origin CORS header and optional X-Chatx-Client header."""
         origin = str(headers.get("Origin") or "").strip() if headers else ""
         if origin and origin not in cls.ALLOWED_ORIGINS and not origin.startswith("chrome-extension://"):
             return False, 403, "", f"Forbidden Origin: {origin}"
@@ -91,7 +93,7 @@ class BridgeHandler(BaseHTTPRequestHandler):
                     break
         low = found_val.lower()
         if not low or not any(low.startswith(p) for p in cls.CLIENT_PREFIXES):
-            return False, 403, origin, "Missing or invalid X-Chelax-Client header."
+            return False, 403, origin, "Missing or invalid X-Chatx-Client header."
         return True, 200, origin, ""
 
     @classmethod

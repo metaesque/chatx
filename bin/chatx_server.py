@@ -135,14 +135,15 @@ def _runOptionalTodoSelfCheck(root: Path, domain_project: str) -> Optional[dict]
     bridge_mod = _loadOptionalCli("wmc_chelax_todo_bridge_cli", TODO_BRIDGE_CLI_PATH)
     if bridge_mod is None or not callable(getattr(bridge_mod, "run_self_check", None)):
         return None
-    todo_lib = DEFAULT_PROJECTS_ROOT / "tasks" / "lib" / "python"
-    if todo_lib.is_dir() and str(todo_lib) not in sys.path:
-        sys.path.insert(0, str(todo_lib))
-    hook = server.TodoPluginHook(
-        server.WorkspacePaths(projects_root=root),
-        domain_project=domain_project,
-    )
-    todo_paths = hook.buildTodoPaths()
+    wp_cls = getattr(bridge_mod, "WorkspacePaths", None)
+    if callable(wp_cls):
+        todo_paths = wp_cls(projects_root=root, domain_project=domain_project)
+    else:
+        hook = server.TodoPluginHook(
+            server.WorkspacePaths(projects_root=root),
+            domain_project=domain_project,
+        )
+        todo_paths = hook.buildTodoPaths()
     if todo_paths is None:
         return None
     rc, pay = bridge_mod.run_self_check(todo_paths)
