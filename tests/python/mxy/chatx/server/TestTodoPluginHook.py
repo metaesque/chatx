@@ -272,6 +272,90 @@ class TestTodoPluginHook(unittest.TestCase):
             self.assertTrue(res[1]["include_unscoped"])
             self.assertEqual(res[1]["tabs"][0]["tab_id"], 77)
 
+    def test_dispatchExtendedPost_queueBanners(self) -> None:
+        """Suppresses banners on idle queue polls and logs active/error queue ops."""
+        import contextlib
+        import io
+
+        scopes: List[Tuple[str, bool, str]] = []
+        seen_headers: List[Any] = []
+
+        class _FakeTodoPaths:
+            def __init__(self, projects_root: Path, domain_project: str, scope_id: Any = None) -> None:
+                self.projects_root = projects_root
+
+        class _FakeFmt:
+            @classmethod
+            @contextlib.contextmanager
+            def request_scope(cls, action: str, detail: str = "", emit_banners: bool = True, inherit_existing: bool = True):
+                ctx = {"action": action, "emit_banners": emit_banners, "status": ""}
+                sys.stdout.write(f"START {action}\n")
+                try:
+                    yield ctx
+                finally:
+                    scopes.append((action, emit_banners, str(ctx.get("status") or "")))
+                    sys.stdout.write(f"DONE {action} -> {ctx.get('status')}\n")
+
+        class _FakeSvc:
+            @classmethod
+            def execute_composer_queue_request(cls, paths: Any, body: Dict[str, Any], stdout: Any = None) -> Tuple[int, Dict[str, Any]]:
+                act = body.get("action") or "peek"
+                if act == "peek":
+                    return 200, {"ok": True, "summary": {"pending_count": 0}}
+                if act == "claim":
+                    if body.get("hit"):
+                        if stdout is not None:
+                            stdout.write("  + [composer #1] claimed\n")
+                        return 200, {"ok": True, "item": {"item_id": "cmp-0001"}}
+                    return 200, {"ok": True, "item": None}
+                print("  + [composer #2] queued")
+                return 200, {"ok": True, "item": {"item_id": "cmp-0002"}}
+
+            @classmethod
+            def execute_exec_queue_request(cls, paths: Any, body: Dict[str, Any], headers: Any = None) -> Tuple[int, Dict[str, Any]]:
+                seen_headers.append(headers)
+                act = body.get("action") or "peek"
+                if act == "peek":
+                    return 200, {"ok": True, "summary": {"pending_count": 0}}
+                if act == "claim":
+                    return 403, {"ok": False, "error": "Forbidden"}
+                return 200, {"ok": True, "item": {"selector": "#1"}}
+
+        mods = {
+            "mxy.tasks.HodoBridgeHandler": types.SimpleNamespace(HodoBridgeHandler=type("_Min", (), {"BRIDGE_VERSION": "1.13.56"})),
+            "mxy.tasks.WorkspacePaths": types.SimpleNamespace(WorkspacePaths=_FakeTodoPaths),
+            "mxy.tasks.BridgeRequestLogFormatter": types.SimpleNamespace(BridgeRequestLogFormatter=_FakeFmt),
+            "mxy.tasks.BridgeComposerQueueService": types.SimpleNamespace(BridgeComposerQueueService=_FakeSvc),
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            wp = server.WorkspacePaths(projects_root=Path(tmp).resolve())
+            hook = server.TodoPluginHook(wp, module_loader=lambda n: mods.get(n))
+            idle_buf = io.StringIO()
+            with contextlib.redirect_stdout(idle_buf):
+                self.assertEqual(hook.dispatchExtendedPost("/composer-queue", {"action": "peek"})[0], 200)
+                self.assertEqual(hook.dispatchExtendedPost("/composer-queue", {"action": "claim"})[0], 200)
+                self.assertEqual(hook.dispatchExtendedPost("/exec-queue", {}, headers={"X-Test": "1"})[0], 200)
+            self.assertEqual(idle_buf.getvalue(), "")
+            self.assertEqual(scopes, [])
+            self.assertEqual(seen_headers[-1], {"X-Test": "1"})
+
+            active_buf = io.StringIO()
+            with contextlib.redirect_stdout(active_buf):
+                self.assertEqual(hook.dispatchExtendedPost("/composer-queue", {"action": "enqueue", "prompt": "hi"})[0], 200)
+                self.assertEqual(hook.dispatchExtendedPost("/composer-queue", {"action": "claim", "hit": True})[0], 200)
+                self.assertEqual(hook.dispatchExtendedPost("/exec-queue", {"action": "claim"})[0], 403)
+            out = active_buf.getvalue()
+            self.assertTrue("  + [composer #1] claimed" in out)
+            self.assertTrue("  + [composer #2] queued" in out)
+            self.assertEqual(
+                scopes,
+                [
+                    ("POST /composer-queue", True, "200"),
+                    ("POST /composer-queue", True, "200"),
+                    ("POST /exec-queue", True, "403"),
+                ],
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

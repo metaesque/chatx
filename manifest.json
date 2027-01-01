@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "MetaClaw GemX HUD",
-  "version": "1.13.85",
+  "version": "1.13.86",
   "description": "Always-on HUD for gemini.google.com: SprintStateLedger safe-branch automation, live & retroactive Gemini conversation/thinking archiver, persistent MV3 sprint keepalive, draggable top rail, and sandboxed [READ]+[PROBE] workbench.",
   "permissions": [
     "activeTab",

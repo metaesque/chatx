@@ -1,5 +1,5 @@
 # WORKSPACE INVENTORY: projects
-Scope: chatx | Listed Files: 332 (6.75M) | Collapsed Cache Dirs: 1 (32 files)
+Scope: chatx | Listed Files: 332 (6.76M) | Collapsed Cache Dirs: 1 (32 files)
 
 ## chatx (9 files, 16.3K)
 - .gitignore | 482B 36L
@@ -207,15 +207,15 @@ Scope: chatx | Listed Files: 332 (6.75M) | Collapsed Cache Dirs: 1 (32 files)
 - SprintUpdateNormalizer.js | 23.1K 544L | ✓vendored-test; cls:SprintUpdateNormalizer
 - WorkspaceRootPolicy.js | 3.1K 121L | ✓vendored-test; cls:WorkspaceRootPolicy
 
-## chatx/lib/python/mxy/chatx/server (9 files, 110.6K)
+## chatx/lib/python/mxy/chatx/server (9 files, 113.6K)
 - __init__.py | 1.3K 47L
-- BridgeHandler.py | 32.6K 747L | ✓test; cls:BridgeHandler(15m:checkRequestAuth,buildStatusPayload,listWorkspaceFiles,executeReadFiles,executeRawFile,executePack,executeIngest,executeRunTests,+7)
+- BridgeHandler.py | 32.0K 727L | ✓test; cls:BridgeHandler(15m:checkRequestAuth,buildStatusPayload,listWorkspaceFiles,executeReadFiles,executeRawFile,executePack,executeIngest,executeRunTests,+7)
 - HarnessRoute.py | 4.4K 117L | ✓test; cls:HarnessRoute(4m:checkHostOnly,buildDefaultRunner,handleGet,handlePost)
 - IngestReceiptBuilder.py | 13.7K 347L | ✓test; cls:IngestReceiptBuilder(9m:nextRequestId,extractChatId,parseMergeOptions,snapshotPreState,buildReceipts,emitStartLog,emitCommitLogs,emitQuarantineLog,+1)
 - PortableStager.py | 10.8K 276L | ✓test; cls:PortableStager(9m:normalizeText,computeSha12,computeFileSha12,writeTextAtomic,stageFiles,applySearchReplacePatch,stagePart,inspectPendingParts,+1)
 - ProcessRunner.py | 11.1K 290L | ✓test; cls:ProcessRunner(6m:normalizeOs,loadCommonSandbox,popenGroupKwargs,terminateTree,run,describeCapabilities)
 - ServiceLifecycle.py | 15.3K 398L | ✓test; cls:ServiceLifecycle(10m:serverScriptPath,serviceArtifactPath,setup,start,stop,status,doctor,renderServiceArtifact,+2)
-- TodoPluginHook.py | 15.6K 385L | ✓test; cls:TodoPluginHook(10m:isAvailable,loadTodoHandlerClass,buildTodoPaths,hasTodoChannels,supportsExtendedRoute,describe,extractIngestOpts,dispatchCaptureBlocks,+2)
+- TodoPluginHook.py | 19.2K 462L | ✓test; cls:TodoPluginHook(10m:isAvailable,loadTodoHandlerClass,buildTodoPaths,hasTodoChannels,supportsExtendedRoute,describe,extractIngestOpts,dispatchCaptureBlocks,+2)
 - WorkspacePaths.py | 5.9K 143L | ✓test; cls:WorkspacePaths(11m:sanitizeScopeId,withScope,normalizeRelPath,resolveSafePath,formatRel,serverDataDir,partialFilesDir,packsDir,+3)
 
 ## chatx/tests/javascript/mxy/chatx (130 files, 2.27M)
@@ -354,12 +354,12 @@ Scope: chatx | Listed Files: 332 (6.75M) | Collapsed Cache Dirs: 1 (32 files)
 - TestDomCanary.js | 3.5K 85L
 - TestDomSkeletonNormalizer.js | 2.8K 60L
 
-## chatx/tests/python/mxy/chatx/server (8 files, 67.9K)
-- TestBridgeHandler.py | 19.2K 421L | cli; cls:TestBridgeHandler(11m)
+## chatx/tests/python/mxy/chatx/server (8 files, 76.9K)
+- TestBridgeHandler.py | 23.8K 507L | cli; cls:TestBridgeHandler(12m)
 - TestHarnessRoute.py | 6.1K 149L | cli; cls:_FakeHarnessRunner(2m),TestHarnessRoute(7m)
 - TestIngestReceiptBuilder.py | 6.5K 150L | cli; cls:TestIngestReceiptBuilder(4m)
 - TestPortableStager.py | 6.4K 142L | cli; cls:TestPortableStager(8m)
 - TestProcessRunner.py | 6.0K 157L | cli; cls:_FakeProc(3m),TestProcessRunner(7m)
 - TestServiceLifecycle.py | 5.8K 142L | cli; cls:TestServiceLifecycle(4m)
-- TestTodoPluginHook.py | 12.7K 277L | cli; cls:TestTodoPluginHook(7m)
+- TestTodoPluginHook.py | 17.1K 361L | cli; cls:TestTodoPluginHook(8m)
 - TestWorkspacePaths.py | 5.1K 118L | cli; cls:TestWorkspacePaths(8m)

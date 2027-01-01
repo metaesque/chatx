@@ -10,7 +10,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
 
 ## 2. Python Library Classes (lib/python/mxy/)
 
-### chatx/lib/python/mxy/chatx/server/BridgeHandler.py (747 lines, 33,386 bytes | Test: OK (chatx/tests/python/mxy/chatx/server/TestBridgeHandler.py))
+### chatx/lib/python/mxy/chatx/server/BridgeHandler.py (727 lines, 32,774 bytes | Test: OK (chatx/tests/python/mxy/chatx/server/TestBridgeHandler.py))
 
 - Summary: Cross-platform localhost HTTP bridge daemon (:8766) with zero todo dependency.
 - Class BridgeHandler(BaseHTTPRequestHandler) - Serves ChelaX localhost:8766 HTTP Mode B routes across macOS, Linux, Windows.
@@ -97,7 +97,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - installService(self, activate: bool = True) -> Dict[str, Any] - Install user-scope OS auto-start service artifact and optionally activate.
   - uninstallService(self, deactivate: bool = True) -> Dict[str, Any] - Deactivate and remove user-scope OS auto-start service artifact.
 
-### chatx/lib/python/mxy/chatx/server/TodoPluginHook.py (385 lines, 15,946 bytes | Test: OK (chatx/tests/python/mxy/chatx/server/TestTodoPluginHook.py))
+### chatx/lib/python/mxy/chatx/server/TodoPluginHook.py (462 lines, 19,657 bytes | Test: OK (chatx/tests/python/mxy/chatx/server/TestTodoPluginHook.py))
 
 - Summary: Optional runtime plugin hook dispatching to mxy.tasks only when installed.
 - Class TodoPluginHook - Lazily detects optional mxy.tasks and dispatches [TODO] blocks and routes.
@@ -111,7 +111,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - extractIngestOpts(cls, body: Mapping[str, Any]) -> Dict[str, Any] - Extract tri-state quarantine and provenance options for mxy.tasks.
   - dispatchCaptureBlocks(self, raw_text: str, source_label: str = 'chelax-server', extra_opts: Optional[Mapping[str, Any]] = None, force_dispatch: bool = False) -> Dict[str, Any] - Dispatch todo/MEM/quarantine capture text to mxy.tasks if installed.
   - dispatchExtendedGet(self, route: str, query_params: Optional[Mapping[str, Any]] = None) -> Optional[Tuple[int, Dict[str, Any]]] - Delegate supported extended GET routes to mxy.tasks when installed.
-  - dispatchExtendedPost(self, route: str, body: Mapping[str, Any]) -> Optional[Tuple[int, Dict[str, Any]]] - Delegate supported extended POST routes to mxy.tasks when installed.
+  - dispatchExtendedPost(self, route: str, body: Mapping[str, Any], headers: Optional[Mapping[str, Any]] = None) -> Optional[Tuple[int, Dict[str, Any]]] - Delegate supported extended POST routes to mxy.tasks when installed.
 
 ### chatx/lib/python/mxy/chatx/server/WorkspacePaths.py (143 lines, 6,032 bytes | Test: OK (chatx/tests/python/mxy/chatx/server/TestWorkspacePaths.py))
 

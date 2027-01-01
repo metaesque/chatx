@@ -18,26 +18,6 @@ from .ProcessRunner import ProcessRunner
 from .TodoPluginHook import TodoPluginHook
 from .WorkspacePaths import WorkspacePaths
 
-"""Cross-platform localhost HTTP bridge daemon (:8766) with zero todo dependency."""
-
-"""Cross-platform localhost HTTP bridge daemon (:8766) with zero todo dependency."""
-
-import json
-import mimetypes
-import re
-import shlex
-import sys
-import time
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path
-from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
-from urllib.parse import parse_qs, quote, urlparse
-
-from .PortableStager import PortableStager
-from .ProcessRunner import ProcessRunner
-from .TodoPluginHook import TodoPluginHook
-from .WorkspacePaths import WorkspacePaths
-
 _FILE_OPEN_RE = re.compile(r"^\[FILE:([^\s\]]+)(?:\s+PART=(\d+)/(\d+))?\]\s*$")
 _PATCH_OPEN_RE = re.compile(r"^\[PATCH:([^\s\]]+)\]\s*$")
 _SHELL_META_RE = re.compile(r"[|;&><`$]|\$\(")
@@ -742,6 +722,6 @@ class BridgeHandler(BaseHTTPRequestHandler):
         elif route == "/probe":
             st, pay = self.executeProbe(self.paths, self.runner, body)
         else:
-            ext = self.todo_hook.dispatchExtendedPost(route, body)
+            ext = self.todo_hook.dispatchExtendedPost(route, body, headers=self.headers)
             st, pay = ext if ext is not None else (404, {"ok": False, "error": f"Unknown endpoint: {route}"})
         self._sendJson(st, pay, origin)

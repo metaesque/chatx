@@ -416,6 +416,92 @@ class TestBridgeHandler(unittest.TestCase):
                 srv.shutdown()
                 srv.server_close()
 
+    def test_do_POST_idleQueuePolls(self) -> None:
+        """Verifies header dedup, zero mxy.tasks imports, and silent idle queue polls."""
+        import ast
+        import contextlib
+
+        src_path = _GEMX_LIB / "mxy" / "chatx" / "server" / "BridgeHandler.py"
+        tree = ast.parse(src_path.read_text(encoding="utf-8"))
+        top_docs = [
+            n for n in tree.body
+            if isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant) and isinstance(n.value.value, str)
+        ]
+        self.assertEqual(len(top_docs), 1)
+        seen_imports = []
+        for n in tree.body:
+            if isinstance(n, ast.Import):
+                for alias in n.names:
+                    self.assertFalse(alias.name.startswith("mxy.tasks"))
+                    seen_imports.append(alias.name)
+            elif isinstance(n, ast.ImportFrom):
+                mod_name = n.module or ""
+                self.assertFalse(mod_name.startswith("mxy.tasks"))
+                for alias in n.names:
+                    seen_imports.append(f"{n.level}.{mod_name}.{alias.name}")
+        self.assertEqual(len(seen_imports), len(set(seen_imports)))
+
+        events = []
+
+        class _FakeFmt:
+            @classmethod
+            @contextlib.contextmanager
+            def request_scope(cls, action: str, detail: str = "", emit_banners: bool = True, inherit_existing: bool = True):
+                ctx = {"action": action, "emit_banners": emit_banners, "status": ""}
+                yield ctx
+                events.append((action, emit_banners, ctx["status"]))
+
+        class _FakeTodoPaths:
+            def __init__(self, projects_root: Path, domain_project: str, scope_id: Any = None) -> None:
+                self.projects_root = projects_root
+
+        class _FakeSvc:
+            @classmethod
+            def execute_composer_queue_request(cls, paths: Any, body: Dict[str, Any], stdout: Any = None) -> Tuple[int, Dict[str, Any]]:
+                act = body.get("action")
+                if act == "peek":
+                    return 200, {"ok": True, "summary": {"pending_count": 0}}
+                if act == "claim":
+                    return 200, {"ok": True, "item": {"item_id": "cmp-1"} if body.get("hit") else None}
+                return 200, {"ok": True, "item": {"item_id": "cmp-2"}}
+
+            @classmethod
+            def execute_exec_queue_request(cls, paths: Any, body: Dict[str, Any], headers: Any = None) -> Tuple[int, Dict[str, Any]]:
+                act = body.get("action") or "peek"
+                if act == "peek":
+                    return 200, {"ok": True, "summary": {"pending_count": 0}}
+                return 200, {"ok": True, "item": {"selector": "#1"}}
+
+        mods = {
+            "mxy.tasks.HodoBridgeHandler": types.SimpleNamespace(HodoBridgeHandler=type("_H", (), {"BRIDGE_VERSION": "1.13.56"})),
+            "mxy.tasks.WorkspacePaths": types.SimpleNamespace(WorkspacePaths=_FakeTodoPaths),
+            "mxy.tasks.BridgeRequestLogFormatter": types.SimpleNamespace(BridgeRequestLogFormatter=_FakeFmt),
+            "mxy.tasks.BridgeComposerQueueService": types.SimpleNamespace(BridgeComposerQueueService=_FakeSvc),
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            wp = server.WorkspacePaths(projects_root=Path(tmp).resolve())
+            hook = server.TodoPluginHook(wp, module_loader=lambda n: mods.get(n))
+            srv = server.BridgeHandler.createServer(wp, host="127.0.0.1", port=0, todo_hook=hook)
+            port = srv.server_address[1]
+            thread = threading.Thread(target=srv.serve_forever, daemon=True)
+            thread.start()
+            try:
+                hdrs = {"X-Chelax-Client": "gemx-hud"}
+                base = f"http://127.0.0.1:{port}"
+                st1, _, _ = self._httpReq(f"{base}/composer-queue", "POST", {"action": "peek"}, hdrs)
+                st2, _, _ = self._httpReq(f"{base}/composer-queue", "POST", {"action": "claim"}, hdrs)
+                st3, _, _ = self._httpReq(f"{base}/exec-queue", "POST", {}, hdrs)
+                self.assertEqual((st1, st2, st3), (200, 200, 200))
+                self.assertEqual(events, [])
+
+                st4, _, _ = self._httpReq(f"{base}/composer-queue", "POST", {"action": "enqueue", "prompt": "hi"}, hdrs)
+                st5, _, _ = self._httpReq(f"{base}/composer-queue", "POST", {"action": "claim", "hit": True}, hdrs)
+                self.assertEqual((st4, st5), (200, 200))
+                self.assertEqual(events, [("POST /composer-queue", True, "200"), ("POST /composer-queue", True, "200")])
+            finally:
+                srv.shutdown()
+                srv.server_close()
+
 
 if __name__ == "__main__":
     unittest.main()

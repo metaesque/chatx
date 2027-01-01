@@ -2,6 +2,7 @@
 
 import importlib
 import inspect
+import io
 import re
 import sys
 from pathlib import Path
@@ -303,6 +304,77 @@ class TodoPluginHook:
             return fn(todo_paths, payload)
         return None
 
+    @classmethod
+    def _isIdleQueueRequest(
+        cls,
+        route: str,
+        body: Mapping[str, Any],
+        status_code: Optional[int] = None,
+        payload: Optional[Mapping[str, Any]] = None,
+        fmt_cls: Optional[Any] = None,
+    ) -> bool:
+        """Return True when a queue route request is an idle peek or empty claim."""
+        if fmt_cls is not None and callable(getattr(fmt_cls, "is_idle_queue_request", None)):
+            pay_arg = dict(payload) if isinstance(payload, Mapping) else None
+            return bool(fmt_cls.is_idle_queue_request(route, dict(body), status_code, pay_arg))
+        if route not in ("/composer-queue", "/exec-queue"):
+            return False
+        act = str(body.get("action") or ("peek" if route == "/exec-queue" else "")).strip().lower()
+        if act not in ("peek", "claim"):
+            return False
+        if status_code is not None and int(status_code) >= 400:
+            return False
+        if act == "claim" and isinstance(payload, Mapping) and payload.get("item") is not None:
+            return False
+        return True
+
+    def _dispatchQueuePost(
+        self,
+        norm_route: str,
+        handler_cls: Any,
+        todo_paths: Any,
+        payload: Dict[str, Any],
+        headers: Optional[Mapping[str, Any]] = None,
+    ) -> Tuple[int, Dict[str, Any]]:
+        """Dispatch /composer-queue or /exec-queue suppressing banners on idle polls."""
+        fmt_mod = self._loadModule("mxy.tasks.BridgeRequestLogFormatter")
+        fmt_cls = getattr(fmt_mod, "BridgeRequestLogFormatter", None) if fmt_mod else None
+        is_idle = self._isIdleQueueRequest(norm_route, payload, fmt_cls=fmt_cls)
+        q_buf = io.StringIO() if is_idle else None
+        candidates = self._POST_DISPATCH_MAP.get(norm_route, ())
+
+        def _invoke(out_stream: Optional[Any]) -> Tuple[int, Dict[str, Any]]:
+            mapped = self._invokeMappedMethod(handler_cls, todo_paths, candidates, payload)
+            if mapped is not None:
+                return mapped
+            svc_mod = self._loadModule("mxy.tasks.BridgeComposerQueueService")
+            svc_cls = getattr(svc_mod, "BridgeComposerQueueService", None) if svc_mod else None
+            if svc_cls is not None:
+                if norm_route == "/composer-queue":
+                    return svc_cls.execute_composer_queue_request(todo_paths, payload, stdout=out_stream)
+                return svc_cls.execute_exec_queue_request(todo_paths, payload, headers=headers)
+            return 501, {"ok": False, "error": f"Extended route {norm_route} is not wired for direct dispatch."}
+
+        if not is_idle and fmt_cls is not None:
+            with fmt_cls.request_scope(
+                f"POST {norm_route}", detail="scope=local", emit_banners=True, inherit_existing=False
+            ) as ctx:
+                res = _invoke(None)
+                ctx["status"] = str(res[0])
+                return res
+
+        res = _invoke(q_buf)
+        if is_idle and fmt_cls is not None and not self._isIdleQueueRequest(
+            norm_route, payload, res[0], res[1], fmt_cls=fmt_cls
+        ):
+            with fmt_cls.request_scope(
+                f"POST {norm_route}", detail="scope=local", emit_banners=True, inherit_existing=False
+            ) as ctx:
+                if q_buf is not None and q_buf.getvalue():
+                    sys.stdout.write(q_buf.getvalue())
+                ctx["status"] = str(res[0])
+        return res
+
     def dispatchExtendedGet(
         self,
         route: str,
@@ -356,6 +428,7 @@ class TodoPluginHook:
         self,
         route: str,
         body: Mapping[str, Any],
+        headers: Optional[Mapping[str, Any]] = None,
     ) -> Optional[Tuple[int, Dict[str, Any]]]:
         """Delegate supported extended POST routes to mxy.tasks when installed."""
         norm_route = str(route or "").rstrip("/") or "/"
@@ -371,6 +444,10 @@ class TodoPluginHook:
                     "skipped": True,
                     "error": f"Route {norm_route} requires optional project todo.",
                 },
+            )
+        if norm_route in ("/composer-queue", "/exec-queue"):
+            return self._dispatchQueuePost(
+                norm_route, handler_cls, todo_paths, dict(body), headers=headers
             )
         candidates = self._POST_DISPATCH_MAP.get(norm_route, ())
         res = self._invokeMappedMethod(handler_cls, todo_paths, candidates, dict(body))
