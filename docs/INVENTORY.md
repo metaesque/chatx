@@ -1,5 +1,5 @@
 # WORKSPACE INVENTORY: projects
-Scope: chatx | Listed Files: 334 (6.79M) | Collapsed Cache Dirs: 1 (32 files)
+Scope: chatx | Listed Files: 336 (6.80M) | Collapsed Cache Dirs: 1 (32 files)
 
 ## chatx (9 files, 16.3K)
 - .gitignore | 482B 36L
@@ -24,7 +24,7 @@ Scope: chatx | Listed Files: 334 (6.79M) | Collapsed Cache Dirs: 1 (32 files)
 - prompts_catalog.json | 129.8K 448L | json:dict(schema_version,catalog_sha12,prompts,+2)
 - [cache/archive] handoffs/ | 32 files, 463.5K (collapsed)
 
-## chatx/docs (9 files, 435.0K)
+## chatx/docs (9 files, 435.7K)
 - AGENTS.md | 4.3K 67L
 - CHANGELOG.md | 92.9K 1542L
 - CLI.md | 3.6K 79L
@@ -32,7 +32,7 @@ Scope: chatx | Listed Files: 334 (6.79M) | Collapsed Cache Dirs: 1 (32 files)
 - DESIGN.md | 3.4K 54L
 - IMPLEMENTATION.md | 2.2K 34L
 - INSTALL_FRIENDS.md | 3.2K 87L
-- INTERFACE.md | 317.3K 2708L
+- INTERFACE.md | 318.0K 2716L
 - ROADMAP.md | 1.4K 26L
 
 ## chatx/ext (5 files, 119.5K)
@@ -42,12 +42,12 @@ Scope: chatx | Listed Files: 334 (6.79M) | Collapsed Cache Dirs: 1 (32 files)
 - portal_grant.html | 1.4K 18L
 - portal_grant.js | 3.2K 79L | fn:initPortalGrantPage
 
-## chatx/lib/javascript/mxy/chatx (114 files, 2.67M)
+## chatx/lib/javascript/mxy/chatx (115 files, 2.68M)
 - ArchiveHudController.js | 17.9K 419L | ✓test; cls:ArchiveHudController(15m:getStyles,formatToggleLabel,formatHarvestLabel,mountRailControls,syncRailState,loadPersistentSetting,setArchiveEnabled,toggleArchiveEnabled,+7)
 - AttachCardController.js | 43.9K 736L | ✓test; cls:AttachCardController(19m:syncPathScope,hasAutoEvaluated,markEvaluated,setChainCount,resetChainCount,formatCompanionSummary,parseBlockAttachInfo,formatPrimaryButtonLabel,+11)
 - AttachmentMimeNormalizer.js | 5.7K 160L | ✓test; cls:AttachmentMimeNormalizer(7m:binaryMimeForPath,isBinaryPath,isTextPath,isBinarySpec,normalizeMimeType,normalizeSpec,normalizeFileSpecs)
 - AttachSubCardHelper.js | 22.9K 559L | ✓test; cls:AttachSubCardHelper(16m:normalizeAttachIndex,splitSubCardKey,formatSubCardKey,resolveCardKey,resolveRootBlockId,lookupCardState,formatCompanionSummary,parseBlockAttachInfo,+8)
-- BackgroundComposerRelay.js | 25.1K 651L | ✓test; cls:BackgroundComposerRelay(14m:isGeminiUrl,extractChatScope,bindChromeApi,recordTabActivity,recordTabTelemetry,handleRuntimeMessage,focusTab,collectOpenGeminiTabs,+6)
+- BackgroundComposerRelay.js | 24.6K 634L | ✓test; cls:BackgroundComposerRelay(14m:isGeminiUrl,extractChatScope,bindChromeApi,recordTabActivity,recordTabTelemetry,handleRuntimeMessage,focusTab,collectOpenGeminiTabs,+6)
 - BackgroundMediaHydrator.js | 19.0K 434L | ✓test; cls:BackgroundMediaHydrator(12m:clearProjectsRootCache,hasRawSource,isStrippedTextSpec,isSafeRelPath,extractRelPath,resolveWorkspaceLocalPath,stripNonSerializableFields,resolveBridge,+4)
 - BinaryMediaSpecHydrator.js | 16.6K 431L | ✓test; cls:BinaryMediaSpecHydrator(15m:bindHostCallable,inferMediaMimeType,isBinaryMediaPath,isStreamingBinarySpec,normalizeRawFileRoute,toLightweightDescriptor,sanitizeSpecsForIpc,bytesToBase64,+7)
 - BlockDispositionTracker.js | 24.2K 511L | ✓test; cls:BlockDispositionTracker(11m:isReceiptLine,stripBlockReceipts,syncPathScope,recordDisposition,getDisposition,toggleSkip,evaluatePreSend,showPreSendWarningModal,+3)
@@ -105,6 +105,7 @@ Scope: chatx | Listed Files: 334 (6.79M) | Collapsed Cache Dirs: 1 (32 files)
 - QuotaMonitorService.js | 29.8K 735L | ✓test; cls:QuotaMonitorService(16m:formatRolloverAlarmName,parseRolloverAlarmName,bindChromeApi,initialize,recordTabSlot,getSnapshot,getStatusPayload,loadCachedSnapshots,+8)
 - ReadCardController.js | 32.3K 707L | ✓test; cls:ReadCardController(16m:buildStagedPackKey,setActiveSprintScope,getStagedTurnSpecs,markStagedTurnSpecsCommitted,syncPathScope,hasAutoEvaluated,markEvaluated,parseBlockReadInfo,+8)
 - RefusalStrikeLedger.js | 14.1K 307L | ✓test; cls:RefusalStrikeLedger(16m:getRetryDelayMs,getStrike1Routing,computeJitteredBackoffMs,isRefusalText,isWipedH1Stub,isStage0Discovery,isCorpusContext,isRefusalTurn,+8)
+- RelayAttachMapper.js | 3.9K 96L | ✓test; cls:RelayAttachMapper(3m:isNewChatTarget,resolveWindowSpawn,buildAttachRequest)
 - ResponseActionBarController.js | 6.6K 168L | ✓test; cls:ResponseActionBarController(5m:shouldDecorateTurn,resolveBarHost,copyTurnAction,decorateTurn,decorateTurns)
 - RetryDraftFormatter.js | 7.1K 168L | ✓test; cls:RetryDraftFormatter(7m:isCannedErrorText,stripCannedErrorLines,hasUnclosedModeBTag,isShortWipedStub,formatFailureReason,formatPhaseTarget,buildRetryDraft)
 - RetryFileSpecRelay.js | 9.2K 245L | ✓test; cls:RetryFileSpecRelay(5m:normalizeFileSpecs,collectCandidateSpecs,buildAbortedRetryForwardOpts,resolveForController,forwardToStep)
@@ -219,7 +220,7 @@ Scope: chatx | Listed Files: 334 (6.79M) | Collapsed Cache Dirs: 1 (32 files)
 - TodoPluginHook.py | 19.2K 462L | ✓test; cls:TodoPluginHook(10m:isAvailable,loadTodoHandlerClass,buildTodoPaths,hasTodoChannels,supportsExtendedRoute,describe,extractIngestOpts,dispatchCaptureBlocks,+2)
 - WorkspacePaths.py | 5.9K 143L | ✓test; cls:WorkspacePaths(11m:sanitizeScopeId,withScope,normalizeRelPath,resolveSafePath,formatRel,serverDataDir,partialFilesDir,packsDir,+3)
 
-## chatx/tests/javascript/mxy/chatx (131 files, 2.29M)
+## chatx/tests/javascript/mxy/chatx (132 files, 2.30M)
 - GemxHudViewTestHarness.js | 4.3K 160L | fn:makeDomNode,collectNodes
 - SprintControllerTestHarness.js | 9.0K 261L | cls:MemSessionStorage; fn:unwrapCaptureFenceForMockBridge,makeTurnFromRawBlock,buildSampleManifest,+2
 - TestArchiveHudController.js | 18.8K 549L | cls:MiniRailEl
@@ -292,6 +293,7 @@ Scope: chatx | Listed Files: 334 (6.79M) | Collapsed Cache Dirs: 1 (32 files)
 - TestQuotaMonitorService.js | 24.8K 731L
 - TestReadCardController.js | 28.2K 743L | cls:MemSessionStore
 - TestRefusalStrikeLedger.js | 10.0K 227L
+- TestRelayAttachMapper.js | 6.2K 172L
 - TestResponseActionBarController.js | 3.6K 99L
 - TestRetryDraftFormatter.js | 7.1K 171L
 - TestRetryFileSpecRelay.js | 5.6K 137L

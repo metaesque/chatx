@@ -280,7 +280,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - static normalizeSpec(spec = null) - Return a normalized copy of one fileSpec with text/plain or binary MIME.
   - static normalizeFileSpecs(fileSpecs = []) - Normalize an array of outgoing fileSpecs while preserving filenames.
 
-### chatx/lib/javascript/mxy/chatx/BackgroundComposerRelay.js (651 lines, 25,669 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestBackgroundComposerRelay.js))
+### chatx/lib/javascript/mxy/chatx/BackgroundComposerRelay.js (634 lines, 25,230 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestBackgroundComposerRelay.js))
 
 - Summary: MV3 Service-Worker southbound composer queue poller, tab tracker, and focus router.
 - Class BackgroundComposerRelay - Polls hodo-serve every 1,500ms to stage or send queued composer items and post receipts.
@@ -1277,6 +1277,14 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - static buildVerdict(tracker, turn, snapshot = null) - Builds the classifyTurnFailure REFUSAL_STUB verdict for a zero-code refusal turn.
   - static resolveState(turn, verdict, outsidePreText, tracker = null, restOpts = {}) - Resolves refusal-strike routing metadata for resolveTurnRecoverySpec.
   - static formatRetryDraft(cleanPrompt = "", emitTargetSentence = "", opts = {}) - Formats a same-model refusal recovery prompt for discovery, corpus, or code turns.
+
+### chatx/lib/javascript/mxy/chatx/RelayAttachMapper.js (96 lines, 3,969 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestRelayAttachMapper.js))
+
+- Summary: Maps claimed /composer-queue items into EXECUTE_ATTACH_WORKFLOW requests.
+- Class RelayAttachMapper - Resolves window geometry, model, and tier routing for new-chat relay items.
+  - static isNewChatTarget(item = {}) - Returns true when a claimed queue item spawns a new tab or right-docked window.
+  - static resolveWindowSpawn(item = {}) - Computes target, spawnMode, and optional windowBounds for new-chat launches.
+  - static buildAttachRequest(item = {}, prepared = {}, opts = {}) - Builds an EXECUTE_ATTACH_WORKFLOW payload forwarding window, model, and tier fields.
 
 ### chatx/lib/javascript/mxy/chatx/ResponseActionBarController.js (168 lines, 6,767 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestResponseActionBarController.js))
 
