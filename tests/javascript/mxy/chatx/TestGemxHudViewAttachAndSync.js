@@ -415,39 +415,23 @@ test("test_setAutoAttachMode_andAttachCardStage", async () => {
 });
 
 test("test_decorateCaptureBlocks_multiAttachExec", async () => {
-  const docMock = {
-    body: makeDomNode("body"),
-    getElementById: () => null,
-    createElement: (tag) => makeDomNode(tag),
-  };
+  const docMock = { body: makeDomNode("body"), getElementById: () => null, createElement: (tag) => makeDomNode(tag) };
   const relayCalls = [], execCalls = [];
   let wrappedCalls = 0, tabSeq = 810;
   const customGuard = {
-    wrapRuntimeMessenger(fn) {
-      return async (msg) => { wrappedCalls += 1; return await fn(msg); };
-    },
+    wrapRuntimeMessenger(fn) { return async (msg) => { wrappedCalls += 1; return await fn(msg); }; },
     bindSprintController() {}, syncPathScope() {}, evaluateDomTurns() { return null; }, syncHudBanner() {}, applyDualKvBadge() {},
   };
   const hud = new GemxHudView({
-    doc: docMock,
-    win: { innerHeight: 900, location: { pathname: "/app/multi-attach" } },
-    compactionGuard: customGuard,
+    doc: docMock, win: { innerHeight: 900, location: { pathname: "/app/multi-attach" } }, compactionGuard: customGuard,
     bridge: {
       async getStatus() { return { ok: true, data: { active_version: 11 } }; },
       async listWorkspaceFiles() { return { ok: true, data: { files: [] } }; },
-      async packFiles(opts) {
-        return { ok: true, status: 200, data: { file_specs: [{ name: opts.packName || "p.txt", safeName: "p.txt", content: "x" }] } };
-      },
-      async execQueue(opts) {
-        execCalls.push(opts);
-        return { ok: true, data: { ok: true, exit_code: 0, output_bytes: 12, item: { selector: "#1", status: "COMPLETED" } } };
-      },
+      async packFiles(opts) { return { ok: true, status: 200, data: { file_specs: [{ name: opts.packName || "p.txt", safeName: "p.txt", content: "x" }] } }; },
+      async execQueue(opts) { execCalls.push(opts); return { ok: true, data: { ok: true, exit_code: 0, output_bytes: 12, item: { selector: "#1", status: "COMPLETED" } } }; },
     },
     injector: { uploadedRegistry: new Map(), workspaceFiles: [], recordUploadedFile() {} },
-    runtimeMessenger: async (msg) => {
-      relayCalls.push(msg);
-      return { ok: true, tabId: ++tabSeq, staged: true, sent: Boolean(msg.shouldSend), sprintDiscoverySeeded: Boolean(msg.startSprintDiscovery) };
-    },
+    runtimeMessenger: async (msg) => { relayCalls.push(msg); return { ok: true, tabId: ++tabSeq, staged: true, sent: Boolean(msg.shouldSend), sprintDiscoverySeeded: Boolean(msg.startSprintDiscovery) }; },
   });
   hud.bridgeOnline = true;
   hud.attachController.newTabAntiBurstMs = 0;
@@ -460,18 +444,16 @@ test("test_decorateCaptureBlocks_multiAttachExec", async () => {
   cbSingle.appendChild(preSingle);
   const singleRaw = '[ATTACH]\n{"target":"new","gear":"HIGH","auto_send":false,"files":["AGENTS.md"],"prompt":"[HIGH] Single"}\n[/ATTACH]';
   const singleMeta = GemxConfig.inspectCapturePayload(singleRaw);
-
   const cbMulti = makeDomNode("code-block"), preMulti = makeDomNode("pre");
   cbMulti.appendChild(preMulti);
   const multiRaw = [
     '[ATTACH]\n{"target":"new","pack_name":"p1.txt","gear":"MED","auto_send":true,"start_sprint_discovery":true,"sprint_id":"SP-M1","files":["AGENTS.md"],"prompt":"[MED] One"}\n[/ATTACH]',
-    '[ATTACH]\n{"target":"new","pack_name":"p2.txt","gear":"HIGH","auto_send":true,"start_sprint_discovery":true,"sprint_id":"SP-M2","files":["AGENTS.md","Makefile"],"prompt":"[HIGH] Two"}\n[/ATTACH]',
+    '[ATTACH]\n{"target":"new","pack_name":"p2.txt","gear":"HIGH","auto_send":true,"warmup_turn1":true,"start_sprint_discovery":true,"sprint_id":"SP-M2","files":["AGENTS.md","Makefile"],"prompt":"[HIGH] Two"}\n[/ATTACH]',
     "[EXEC]\ncwd: tasks\necho human_only_exec\n[/EXEC]",
   ].join("\n");
   const multiMeta = GemxConfig.inspectCapturePayload(multiRaw);
   const resp = makeDomNode("model-response");
-  resp.appendChild(cbSingle);
-  resp.appendChild(cbMulti);
+  resp.appendChild(cbSingle); resp.appendChild(cbMulti);
   hud.turns = [{
     turnNumber: 1, isStreaming: false, responseEl: resp, failureVerdict: { isFailed: false },
     captureBlocks: [
@@ -492,8 +474,11 @@ test("test_decorateCaptureBlocks_multiAttachExec", async () => {
   assert.equal(btnsBefore[0].textContent, "🚀 Open New Chat & Stage");
 
   const chkSingle = collectNodes(cbSingle, (n) => n.attrs?.["data-attach-autosend"] === "b-single")[0];
-  chkSingle.checked = true;
-  chkSingle.dispatch("change");
+  const wuSingle = collectNodes(cbSingle, (n) => n.attrs?.["data-attach-warmup"] === "b-single")[0];
+  assert.ok(wuSingle, "Expected Warm-up checkbox beside Auto-send");
+  assert.equal(wuSingle.checked, false, "Warm-up must default unchecked");
+  chkSingle.checked = true; chkSingle.dispatch("change");
+  wuSingle.checked = true; wuSingle.dispatch("change");
 
   const barAfter = cbSingle.querySelector('[data-gemx-bottom="b-single"]');
   const btnsAfter = collectNodes(barAfter, (n) => n.tagName === "BUTTON" && n.textContent.includes("Open New Chat"));
@@ -502,22 +487,23 @@ test("test_decorateCaptureBlocks_multiAttachExec", async () => {
   await btnsAfter[0].clickAsync();
   assert.equal(relayCalls.length, 1);
   assert.equal(relayCalls[0].shouldSend, true);
+  assert.equal(relayCalls[0].warmupTurn1, true);
   assert.equal(wrappedCalls, 1);
 
   const attachCardsMulti = collectNodes(cbMulti, (n) => Boolean(n.attrs?.["data-gemx-attach"]));
   assert.equal(attachCardsMulti.length, 2, "Expected one card per [ATTACH] directive");
   assert.ok(collectNodes(cbMulti, (n) => n.attrs?.["data-attach-primary"] === "b-multi::0")[0]);
   assert.ok(collectNodes(cbMulti, (n) => n.attrs?.["data-attach-primary"] === "b-multi::1")[0]);
+  assert.equal(collectNodes(cbMulti, (n) => n.attrs?.["data-attach-warmup"] === "b-multi::0")[0]?.checked, false);
+  assert.equal(collectNodes(cbMulti, (n) => n.attrs?.["data-attach-warmup"] === "b-multi::1")[0]?.checked, true);
 
   hud.autoAttachMode = "send";
   hud._checkLatestTurnAutoAttach();
   await new Promise((r) => setTimeout(r, 25));
   assert.equal(relayCalls.length, 3);
-  assert.deepEqual(
-    relayCalls.slice(1).map((m) => m.seedDiscoveryState?.seedManifest?.sprint_id),
-    ["SP-M1", "SP-M2"]
-  );
+  assert.deepEqual(relayCalls.slice(1).map((m) => m.seedDiscoveryState?.seedManifest?.sprint_id), ["SP-M1", "SP-M2"]);
   assert.deepEqual(relayCalls.slice(1).map((m) => m.packName), ["p1.txt", "p2.txt"]);
+  assert.deepEqual(relayCalls.slice(1).map((m) => m.warmupTurn1), [false, true]);
   assert.equal(collectNodes(cbMulti, (n) => n.className === "wmc-gemx-exec-card").length, 1);
 });
 

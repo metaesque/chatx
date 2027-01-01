@@ -208,8 +208,11 @@ test("test_setDraftWarmUp_toggle", () => {
   AttachSubCardHelper._setDraftWarmUp(map, "blk-w", true);
   assert.equal(st.draftWarmUp, true);
   assert.equal(AttachSubCardHelper._shouldRunWarmUp(st, {}, true), true);
-  assert.equal(AttachSubCardHelper._shouldRunWarmUp(st, { warmUp: false }, true), false);
+  assert.equal(AttachSubCardHelper._shouldRunWarmUp(st, { warmupTurn1: false }, true), false);
   assert.equal(AttachSubCardHelper._shouldRunWarmUp(st, {}, false), false);
+  const parsed = GemxConfig.parseAttachDirectiveJson(JSON.stringify({ target: "new", warmup_turn1: true, files: ["AGENTS.md"], prompt: "[MED] Go" }));
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.directive.warmup_turn1, true);
 });
 
 test("test_buildWarmUpRelayPayload_mint", () => {
@@ -233,7 +236,7 @@ test("test_buildWarmUpRelayPayload_mint", () => {
   const warm = AttachSubCardHelper._buildWarmUpRelayPayload(base);
   assert.deepEqual([warm.warmUpHandshake, warm.target, warm.model, warm.gear, warm.shouldSend], [true, "new", "4 Neon", "LOW", true]);
   assert.deepEqual([warm.fileSpecs, warm.packName, warm.claimId], [[], "", "claim-1"]);
-  assert.match(warm.prompt, /^\/neon low\n/);
+  assert.equal(warm.prompt, "/neon low\nReply ONLY with READY and zero other text.");
 
   const follow = AttachSubCardHelper._buildPostWarmUpSeedPayload(base, { ok: true, tabId: 905 });
   assert.deepEqual([follow.target, follow.tabId, follow.cleanSlate, follow.warmUpCompleted], ["current", 905, false, true]);
@@ -257,7 +260,8 @@ test("test_dispatchRelayWithWarmUp_abort", async () => {
     state: { draftWarmUp: true },
     isNewSpawn: true,
   });
-  assert.deepEqual([failed.ok, sent.length, sent[0].warmUpHandshake], [false, 1, true]);
+  assert.deepEqual([failed.ok, sent.length, sent[0].warmupTurn1], [false, 1, true]);
+  assert.equal(sent[0].fileSpecs.length, 1);
 
   const direct = [];
   const bypass = await AttachSubCardHelper._dispatchRelayWithWarmUp({
@@ -266,5 +270,5 @@ test("test_dispatchRelayWithWarmUp_abort", async () => {
     state: { draftWarmUp: false },
     isNewSpawn: true,
   });
-  assert.deepEqual([bypass.ok, direct.length, direct[0].warmUpHandshake], [true, 1, undefined]);
+  assert.deepEqual([bypass.ok, direct.length, direct[0].warmupTurn1], [true, 1, false]);
 });

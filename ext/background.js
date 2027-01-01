@@ -19,6 +19,7 @@ import { StagePayloadNormalizer } from "../lib/javascript/mxy/chatx/StagePayload
 import { StreamLockAutoPolicy } from "../lib/javascript/mxy/chatx/StreamLockAutoPolicy.js";
 import { TabPaceIpcGuard } from "../lib/javascript/mxy/chatx/TabPaceIpcGuard.js";
 import { TabPickerSeeder } from "../lib/javascript/mxy/chatx/TabPickerSeeder.js";
+import { WarmupHandshakeHelper } from "../lib/javascript/mxy/chatx/WarmupHandshakeHelper.js";
 import { WindowBoundsController } from "../lib/javascript/mxy/chatx/WindowBoundsController.js";
 import { GeminiPageRuntime } from "../lib/javascript/mxy/core/chromex/GeminiPageRuntime.js";
 import { SafeTabSpawner } from "../lib/javascript/mxy/core/chromex/SafeTabSpawner.js";
@@ -960,15 +961,16 @@ export async function executeAttachWorkflowRequest(msg, sender, chromeApi = glob
   }
   if (!preflight.ok) return { ok: false, sent: false, contextInvalidated: true, statusCode: preflight.statusCode, error: preflight.error };
   const heartbeats = opts.heartbeatRegistry || defaultHeartbeatRegistry, keepAwake = opts.tabKeepAwake || defaultTabKeepAwake, spawner = opts.safeTabSpawner || defaultSafeTabSpawner;
-  const pace = _resolvePaceGuard(msg, opts, keepAwake, chromeApi);
-  const fileSpecs = deduplicateStageFileSpecs(msg.fileSpecs), prompt = String(msg.prompt || ""), shouldSend = Boolean(msg.shouldSend && prompt.trim()), chainCount = Math.max(0, Number(msg.chainCount) || 0);
-  const editorWaitMs = Number.isFinite(Number(msg.editorReadyTimeoutMs)) ? Math.max(0, Number(msg.editorReadyTimeoutMs)) : 15000;
-  const rawSeedDiscovery = Boolean(msg.startSprintDiscovery || msg.start_sprint_discovery) && msg.seedDiscoveryState && typeof msg.seedDiscoveryState === "object" ? msg.seedDiscoveryState : null;
-  const isSprintDiscovery = Boolean(msg.startSprintDiscovery || msg.start_sprint_discovery || rawSeedDiscovery);
-  const discoverySprintId = String(rawSeedDiscovery?.seedManifest?.sprint_id || rawSeedDiscovery?.plan?.sprint_id || msg.sprintId || msg.sprint_id || "");
+  const wuPlan = target === "new" ? WarmupHandshakeHelper.buildWarmupLaunchPlan(msg) : null, effMsg = wuPlan?.shouldWarmup ? wuPlan.turn1Msg : msg, isWarmup = Boolean(wuPlan?.shouldWarmup);
+  const pace = _resolvePaceGuard(effMsg, opts, keepAwake, chromeApi);
+  const fileSpecs = deduplicateStageFileSpecs(effMsg.fileSpecs), prompt = String(effMsg.prompt || ""), shouldSend = Boolean(effMsg.shouldSend && prompt.trim()), chainCount = Math.max(0, Number(effMsg.chainCount) || 0);
+  const editorWaitMs = Number.isFinite(Number(effMsg.editorReadyTimeoutMs)) ? Math.max(0, Number(effMsg.editorReadyTimeoutMs)) : 15000;
+  const rawSeedDiscovery = isWarmup ? wuPlan.seedSprintState : (Boolean(effMsg.startSprintDiscovery || effMsg.start_sprint_discovery) && effMsg.seedDiscoveryState && typeof effMsg.seedDiscoveryState === "object" ? effMsg.seedDiscoveryState : null);
+  const isSprintDiscovery = Boolean(isWarmup || effMsg.startSprintDiscovery || effMsg.start_sprint_discovery || rawSeedDiscovery);
+  const discoverySprintId = String(rawSeedDiscovery?.seedManifest?.sprint_id || rawSeedDiscovery?.plan?.sprint_id || effMsg.sprintId || effMsg.sprint_id || "");
   const senderTabId = (sender && sender.tab && sender.tab.id) || msg.tabId || null, senderUrl = (sender && sender.tab && sender.tab.url) || msg.senderUrl || "";
   let targetTabId = senderTabId, openedNewTab = false, spawnedMeta = {}, expectedEmail = "", wasHeartbeatHeld = false, wasKeepAwakeHeld = false, keepDiscoveryAwake = false, sentOk = false, sprintDiscoverySeeded = false;
-  const surfaceNewTabError = async (errText) => { if (openedNewTab && targetTabId) await SprintTabKeepAwake.notifyStageErrorInTab(targetTabId, errText, { fileSpecs, msg, kind: "stage", chromeApi, sleepFn: sleepMs, opts }); };
+  const surfaceNewTabError = async (errText) => { if (openedNewTab && targetTabId) await SprintTabKeepAwake.notifyStageErrorInTab(targetTabId, errText, { fileSpecs, msg: effMsg, kind: "stage", chromeApi, sleepFn: sleepMs, opts }); };
   try {
     if (target === "new") {
       const resolvedAccount = await resolveVerifiedNewChatUrl({ senderTabId, senderUrl, explicitAccountEmail: msg.accountEmail || "", chromeApi });
@@ -991,20 +993,20 @@ export async function executeAttachWorkflowRequest(msg, sender, chromeApi = glob
     if (target === "new") await pace.dwell("cold_tab_ready");
     const { stageSpecs, slimSpecs } = await BackgroundMediaHydrator.prepareStageSpecs(fileSpecs, { ...opts, defaultSocketPool: defaultBridgeSocketPool });
     if (target === "new" && (slimSpecs.length > 0 || chainCount > 0)) await seedUploadRecordsInTab(targetTabId, slimSpecs, chainCount, chromeApi);
-    let prePicker = target === "new" && stageSpecs.length > 0 ? await TabPickerSeeder.syncTabPicker(targetTabId, msg, chromeApi.scripting, { seedState: rawSeedDiscovery }) : null;
+    let prePicker = target === "new" && stageSpecs.length > 0 ? await TabPickerSeeder.syncTabPicker(targetTabId, effMsg, chromeApi.scripting, { seedState: rawSeedDiscovery }) : null;
     if (prePicker) await pace.dwell("picker_sync");
-    const stagePayload = { ...StagePayloadNormalizer.buildStagePayload(msg, { flow: "attach", target, fileSpecs: stageSpecs, preserveHydratedBinary: true, prompt, shouldSend: false, intentToSend: shouldSend }), ...pace.stagePace };
+    const stagePayload = { ...StagePayloadNormalizer.buildStagePayload(effMsg, { flow: "attach", target, fileSpecs: stageSpecs, preserveHydratedBinary: true, prompt, shouldSend: false, intentToSend: shouldSend }), ...pace.stagePace };
     const stageRes = await SprintTabKeepAwake.stageWithColdEscalation(targetTabId, {
       runStageFn: () => GeminiPageRuntime.executeInMainWorld(targetTabId, attachAndPopulateOrSendInMainWorld, stagePayload, chromeApi.scripting),
       runReadyFn: (ms) => GeminiPageRuntime.executeInMainWorld(targetTabId, waitForEditorReadyInMainWorld, { maxWaitMs: ms, forUpload: true }, chromeApi.scripting),
-      fileSpecs: stageSpecs, prompt, isColdTab: target === "new", editorWaitMs, keepAwake, chromeApi, sleepFn: sleepMs, waitCompleteFn: waitForTabComplete, reloadOnEditorUnmount: Boolean(msg.reloadOnEditorUnmount || msg.isRetry || Number(msg.retryAttempt) > 0), onAfterReload: prePicker ? async () => { prePicker = await TabPickerSeeder.syncTabPicker(targetTabId, msg, chromeApi.scripting, { seedState: rawSeedDiscovery }); } : null, opts,
+      fileSpecs: stageSpecs, prompt, isColdTab: target === "new", editorWaitMs, keepAwake, chromeApi, sleepFn: sleepMs, waitCompleteFn: waitForTabComplete, reloadOnEditorUnmount: Boolean(effMsg.reloadOnEditorUnmount || effMsg.isRetry || Number(effMsg.retryAttempt) > 0), onAfterReload: prePicker ? async () => { prePicker = await TabPickerSeeder.syncTabPicker(targetTabId, effMsg, chromeApi.scripting, { seedState: rawSeedDiscovery }); } : null, opts,
     });
     if (!stageRes || !stageRes.ok) { const domErr = String((stageRes && stageRes.error) || "").trim(), errOut = domErr || "Failed to stage [ATTACH] payload in Gemini tab."; await surfaceNewTabError(errOut); return { ok: false, tabId: targetTabId, staged: false, stagedCount: 0, sent: false, statusCode: /still busy/i.test(domErr) ? GemxConfig.PICKER_STATUS.EDITOR_BUSY : GemxConfig.PICKER_STATUS.VERIFIED, quotaDowngraded: false, error: errOut }; }
     const accountParity = target === "new" && expectedEmail ? await verifyTargetTabAccountParity(targetTabId, expectedEmail, chromeApi) : { matched: true, actualEmail: "" };
     if (!prePicker && (shouldSend || target === "new")) await pace.dwell("picker_sync");
-    const { req: pickerReq, result: thinkRes } = prePicker || await TabPickerSeeder.syncTabPicker(targetTabId, msg, chromeApi.scripting, { seedState: rawSeedDiscovery });
-    const evalReq = target === "current" && !msg.model && !msg.targetModel && !msg.allowFamilySwitch && !msg.allow_family_switch ? { ...pickerReq, model: "", allowFamilySwitch: false } : pickerReq;
-    const pickerEval = thinkRes.verified ? null : InteractivePickerFailOpenPolicy.evaluateStageResult(evalReq, thinkRes, { ...msg, target });
+    const { req: pickerReq, result: thinkRes } = prePicker || await TabPickerSeeder.syncTabPicker(targetTabId, effMsg, chromeApi.scripting, { seedState: rawSeedDiscovery });
+    const evalReq = target === "current" && !effMsg.model && !effMsg.targetModel && !effMsg.allowFamilySwitch && !effMsg.allow_family_switch ? { ...pickerReq, model: "", allowFamilySwitch: false } : pickerReq;
+    const pickerEval = thinkRes.verified ? null : InteractivePickerFailOpenPolicy.evaluateStageResult(evalReq, thinkRes, { ...effMsg, target });
     if (target === "current" && thinkRes.statusCode === GemxConfig.PICKER_STATUS.EDITOR_BUSY) return { ok: false, tabId: targetTabId, staged: true, stagedCount: stageSpecs.length, sent: false, statusCode: pickerEval.statusCode, pageState: pickerEval.pageState, quotaDowngraded: false, activeSummary: pickerEval.activeSummary, pillText: pickerEval.pillText, pillMounted: pickerEval.pillMounted, menuFound: pickerEval.menuFound, activeSlot: pickerEval.activeSlot, logMsg: pickerEval.logMsg, error: pickerEval.error };
     const baseline = rawSeedDiscovery ? await GeminiPageRuntime.executeInMainWorld(targetTabId, captureTurnBaselineInMainWorld, {}, chromeApi.scripting, { ipcBreaker: pace.guard.breaker }).catch(() => ({ userCount: 0, modelCount: 0, lastTurnFp: { count: 0, tail: "" }, ts: Date.now() })) : null;
     if (shouldSend && (thinkRes.verified || pickerEval?.failOpen) && accountParity.matched) {
@@ -1022,11 +1024,9 @@ export async function executeAttachWorkflowRequest(msg, sender, chromeApi = glob
     if (!accountParity.matched) return { ok: false, tabId: targetTabId, ...spawnedMeta, staged: true, stagedCount: stageSpecs.length, sent: false, sprintDiscoverySeeded, accountMismatch: true, expectedEmail, actualEmail: accountParity.actualEmail, statusCode: thinkRes.statusCode, pageState: thinkRes.pageState, quotaDowngraded: false, error: `Account mismatch in new Gemini tab: expected ${expectedEmail}, found ${accountParity.actualEmail}. Prompt staged unsent.` };
     if (pickerEval && !pickerEval.failOpen) return { ok: false, tabId: targetTabId, ...spawnedMeta, staged: true, stagedCount: stageSpecs.length, sent: false, sprintDiscoverySeeded, statusCode: pickerEval.statusCode, pageState: pickerEval.pageState, quotaDowngraded: pickerEval.quotaDowngraded, activeSummary: pickerEval.activeSummary, pillText: pickerEval.pillText, pillMounted: pickerEval.pillMounted, menuFound: pickerEval.menuFound, activeSlot: pickerEval.activeSlot, logMsg: pickerEval.logMsg, error: pickerEval.error };
     const foMeta = pickerEval?.failOpen ? { failOpenUnverified: true, pickerWarning: pickerEval.warning, warning: pickerEval.warning, pillText: pickerEval.pillText, pillMounted: pickerEval.pillMounted, menuFound: pickerEval.menuFound, activeSlot: pickerEval.activeSlot } : {};
-    return { ok: true, tabId: targetTabId, ...spawnedMeta, staged: true, stagedCount: stageSpecs.length, sent: sentOk, sprintDiscoverySeeded, expectedEmail: expectedEmail || null, statusCode: pickerEval?.failOpen ? thinkRes.statusCode : GemxConfig.PICKER_STATUS.VERIFIED, pageState: thinkRes.pageState, quotaDowngraded: false, activeSummary: thinkRes.activeSummary, ...foMeta };
+    return { ok: true, tabId: targetTabId, ...spawnedMeta, staged: true, stagedCount: stageSpecs.length, sent: sentOk, sprintDiscoverySeeded, ...(isWarmup ? { warmUpPerformed: sentOk, warmupTurn1: true } : {}), expectedEmail: expectedEmail || null, statusCode: pickerEval?.failOpen ? thinkRes.statusCode : GemxConfig.PICKER_STATUS.VERIFIED, pageState: thinkRes.pageState, quotaDowngraded: false, activeSummary: thinkRes.activeSummary, ...foMeta };
   } catch (err) {
-    const norm = normalizeStageRuntimeFailure(err, targetTabId);
-    if (!norm.wafBlocked) await surfaceNewTabError(norm.error || "Unexpected new-tab stage error.");
-    return norm;
+    const norm = normalizeStageRuntimeFailure(err, targetTabId); if (!norm.wafBlocked) await surfaceNewTabError(norm.error || "Unexpected new-tab stage error."); return norm;
   } finally {
     if (targetTabId && isSprintDiscovery && !keepDiscoveryAwake && !wasHeartbeatHeld) heartbeats?.unregister?.(targetTabId);
     if (targetTabId && !sentOk && !keepDiscoveryAwake && !Boolean(heartbeats?.has?.(targetTabId)) && !wasKeepAwakeHeld) await keepAwake?.release?.(targetTabId, "attach_stage_only", { chromeApi });

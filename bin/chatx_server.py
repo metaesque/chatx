@@ -138,9 +138,13 @@ def _runOptionalTodoSelfCheck(root: Path, domain_project: str) -> Optional[dict]
     todo_lib = DEFAULT_PROJECTS_ROOT / "tasks" / "lib" / "python"
     if todo_lib.is_dir() and str(todo_lib) not in sys.path:
         sys.path.insert(0, str(todo_lib))
-    from mxy.tasks.WorkspacePaths import WorkspacePaths as TodoWorkspacePaths
-
-    todo_paths = TodoWorkspacePaths(projects_root=root, domain_project=domain_project)
+    hook = server.TodoPluginHook(
+        server.WorkspacePaths(projects_root=root),
+        domain_project=domain_project,
+    )
+    todo_paths = hook.buildTodoPaths()
+    if todo_paths is None:
+        return None
     rc, pay = bridge_mod.run_self_check(todo_paths)
     return {"rc": int(rc), "payload": dict(pay)}
 

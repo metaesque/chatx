@@ -132,7 +132,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
 
 ## 3. JavaScript Extension & Library Modules
 
-### chatx/ext/background.js (1294 lines, 92,940 bytes | Frozen Monolith: 0 net growth (ratchet <= 1365L))
+### chatx/ext/background.js (1294 lines, 93,427 bytes | Frozen Monolith: 0 net growth (ratchet <= 1365L))
 
 - Summary: MV3 Service Worker ("type": "module") for gemx (v1.8.0).
 - Class SprintHeartbeatRegistry - Drives unthrottled periodic wake ticks from the MV3 service worker into registered sprint tabs.
@@ -222,7 +222,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - async runHarvestChat(opts = {}) - Starts an unconditional deep Harvest pass, or cancels immediately when already active.
   - async observeLiveTurns() - Runs a non-overlapping passive live/aborted turn check when Archive: ON is enabled.
 
-### chatx/lib/javascript/mxy/chatx/AttachCardController.js (735 lines, 44,880 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestAttachCardController.js))
+### chatx/lib/javascript/mxy/chatx/AttachCardController.js (736 lines, 44,925 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestAttachCardController.js))
 
 - Summary: State model, [FILE:...]-before-[ATTACH] coordinator, and new/current-tab
 - Class AttachCardController - Coordinates Mode B [ATTACH] cards, companion file ingests, and new/current-tab staging.
@@ -247,7 +247,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - async executeAttach(block, opts = {}, onNotify = null) - Apply companion writes, guard duplicates, pack files, and relay ATTACH.
   - async evaluateAutoAttach(block, opts = {}, onNotify = null) - Evaluate an eligible [ATTACH] block under autoAttachMode.
 
-### chatx/lib/javascript/mxy/chatx/AttachSubCardHelper.js (606 lines, 25,607 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestAttachSubCardHelper.js))
+### chatx/lib/javascript/mxy/chatx/AttachSubCardHelper.js (559 lines, 23,433 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestAttachSubCardHelper.js))
 
 - Summary: Sub-card identity, indexed [ATTACH] payload parser, and sibling sub-block
 - Class AttachSubCardHelper - Resolves blockId::attachIndex sub-card keys and expands multi-ATTACH fences.
@@ -630,7 +630,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - clear(chatId = null) - Clear cached harvest state for one chatId or all cached chats.
   - async prepareIncrementalWalk(chatId, opts = {}) - Seed cached prefix 1..N-1 and seek minimally to the tail boundary.
 
-### chatx/lib/javascript/mxy/chatx/GemxConfig.js (718 lines, 45,164 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestGemxConfig.js) | Frozen Monolith: 0 net growth (ratchet <= 840L))
+### chatx/lib/javascript/mxy/chatx/GemxConfig.js (721 lines, 45,504 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestGemxConfig.js) | Frozen Monolith: 0 net growth (ratchet <= 840L))
 
 - Class GemxConfig - Central configuration, protocol constants, and pure capture/telemetry parsers for gemx.
   - static get VERSION() - Returns the runtime Chrome manifest version when available, else FALLBACK_VERSION.
@@ -654,7 +654,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - static hasUnclosedCodeFence(rawMarkdownText = "") - Returns true if rawMarkdownText leaves an outer 3-to-6 backtick code fence unclosed.
   - static fnv1aHex(str = "") - Computes a deterministic 8-hex-character 32-bit FNV-1a hash of str.
 
-### chatx/lib/javascript/mxy/chatx/GemxHudView.js (2924 lines, 168,632 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestGemxHudView.js) | Frozen Monolith: 0 net growth (ratchet <= 3115L))
+### chatx/lib/javascript/mxy/chatx/GemxHudView.js (2924 lines, 168,877 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestGemxHudView.js) | Frozen Monolith: 0 net growth (ratchet <= 3115L))
 
 - Summary: Isolated Shadow-DOM HUD controller for gemx (v1.12.2) inside gemini.google.com:
 - Class GemxHudView - Coordinates Shadow-DOM HUD rail, drawers, override toasts, and in-page Mode B cards.
@@ -1462,7 +1462,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - static formatHandoffPackName(sprintId = "sprint", batchId = "next") - Formats a deterministic <= 20-char safe handoff pack_name strictly from sprintId and batchId.
   - static async spawnFreshChatAndContinue(ctrl) - Packs pruned active-batch sprint context (<=240 KB, >300 KB guarded) and spawns a fresh tab.
 
-### chatx/lib/javascript/mxy/chatx/SprintController.js (3444 lines, 212,338 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestSprintController.js) | Frozen Monolith: 0 net growth (ratchet <= 3765L))
+### chatx/lib/javascript/mxy/chatx/SprintController.js (3431 lines, 213,479 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestSprintController.js) | Frozen Monolith: 0 net growth (ratchet <= 3765L))
 
 - Summary: Autonomous full-lifecycle [SPRINT], [READ], & [SPRINT_UPDATE] state machine (gemx v1.8.0).
 - Class SprintController - Orchestrates autonomous Stage-0 discovery, safe-branch batch execution, and disk reconciliation.
@@ -1624,7 +1624,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - static evaluateThinkingStall(poll = {}, tracker = {}, opts = {}) - Evaluate > 600s zero-output thinking stalls including vanished Stop buttons.
   - static async recoverThinkingStall(ctrl, stallInfo = {}, outboundCtx = null, opts = {}) - Auto-recover a > 600s thinking stall or passive stuck-stop turn without clicking Stop.
 
-### chatx/lib/javascript/mxy/chatx/SprintHudRenderer.js (557 lines, 34,191 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestSprintHudRenderer.js) | Frozen Monolith: 0 net growth (ratchet <= 1937L))
+### chatx/lib/javascript/mxy/chatx/SprintHudRenderer.js (557 lines, 34,257 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestSprintHudRenderer.js) | Frozen Monolith: 0 net growth (ratchet <= 1937L))
 
 - Summary: Modular UI renderer for [SPRINT], Stage-0 [SPRINT] seeds, & [SPRINT_UPDATE] (gemx v1.8.0).
 - Class SprintHudRenderer - Renders Shadow-DOM Sprint HUD controls, in-page Plan/Seed Cards, and Sprint Drawer.
@@ -2103,6 +2103,20 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - markFirstChunk(ctx = {}) - Records monotonic first_chunk_at_ms (>= sent_at_ms) on initial stream delta.
   - settleTurn(ctx = {}) - Finalizes completed_at_ms, scrapes live picker model/gear, and caches by chat/turn.
   - getTurnTelemetry(chatId = "", turnIndex = 1) - Retrieves cached settled turn telemetry for (chatId, turnIndex) or null when absent.
+
+### chatx/lib/javascript/mxy/chatx/WarmupHandshakeHelper.js (369 lines, 16,148 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestWarmupHandshakeHelper.js))
+
+- Summary: Opt-in Turn-1 '/neon low' READY warm-up handshake helper for Autonomous
+- Class WarmupHandshakeHelper - Coordinates opt-in Turn-1 warm-up checkbox UI, launch plans, and WARMING_TAB promotion.
+  - static resolveWarmupFlag(source = null, opts = {}, isNewSpawn = undefined) - Resolve opt-in warmupTurn1 boolean (default false; always false when not new-chat).
+  - static mountWarmupCheckbox(doc, block, state, onChange = null, opts = {}) - Render an unchecked-by-default Warm-up checkbox (data-attach-warmup) beside Auto-send.
+  - static extractKvPadTrailer(promptText = "") - Extract any trailing Turn-1 WMC-KV-PAD (and optional WMC-KV t=1) lines from promptText.
+  - static stripKvPadTrailer(promptText = "") - Strip a trailing Turn-1 WMC-KV-PAD trailer so Turn 2 stamps its own Turn-2 challenge.
+  - static buildWarmupTurn1Prompt(opts = {}) - Build zero-attachment '/neon low' Turn-1 READY prompt preserving Turn-1 WMC-KV-PAD.
+  - static buildWarmupLaunchPlan(msg = {}, opts = {}) - Build a 0-attachment Turn-1 launch plus WARMING_TAB seed carrying deferred Turn-2 payload.
+  - static isChatIdMounted(urlOrPath = "") - Return true when urlOrPath has promoted from root /app to a mounted /app/<chat_id> URL.
+  - static initWarmingTabState(ctrl, seedPayload = {}, opts = {}) - Initialize SprintController into WARMING_TAB without decrementing maxDiscoveryTurns.
+  - static async handleWarmingTabSettledTurn(ctrl, poll = null, opts = {}) - Handle Turn-1 READY settlement in WARMING_TAB and dispatch deferred Turn-2 files + prompt.
 
 ### chatx/lib/javascript/mxy/chatx/WindowBoundsController.js (381 lines, 16,018 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestWindowBoundsController.js))
 

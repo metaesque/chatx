@@ -617,3 +617,62 @@ test("test_executeStageAndSend_coldSyncReload", async () => {
   assert.equal(stageRes.ok && stageRes.sent, true);
   assert.deepEqual(stageRetry.order, ["ready:1", "picker", "stage:1", "tabs.reload:404", "ready:2", "picker", "stage:2", "send"]);
 });
+
+test("test_executeAttachWorkflowRequest_warmupTurn1", async () => {
+  let nextId = 940;
+  const staged = [], pickerReqs = [], seeded = [];
+  const chromeApi = {
+    runtime: { id: "gemx-warmup-test", lastError: null },
+    tabs: {
+      async create({ url }) { return { id: ++nextId, url, status: "complete" }; },
+      async get(tabId) { return { id: tabId, status: "complete", url: "https://gemini.google.com/app" }; },
+      sendMessage(_tabId, msg, cb) { if (msg?.type === GemxConfig.MSG.SEED_SPRINT_STATE) seeded.push(msg.seedSprintState); cb?.({ ok: true }); },
+    },
+    scripting: {
+      async executeScript({ func, args }) {
+        const fnName = String(func?.name || ""), src = String(func);
+        if (!Array.isArray(args) || args.length === 0) return [{ result: "1.5.0" }];
+        if (fnName === "waitForEditorReadyInMainWorld") return [{ result: { ok: true } }];
+        if (fnName === "attachAndPopulateOrSendInMainWorld" || src.includes("Failed staging payload in MAIN world")) {
+          staged.push(args[0]);
+          return [{ result: { ok: true, staged: true, stagedCount: (args[0].fileSpecs || []).length, sent: false } }];
+        }
+        if (fnName === "ensureThinkingInMainWorld") {
+          pickerReqs.push(args[0]);
+          return [{ result: { verified: true, statusCode: "VERIFIED", pageState: "IDLE" } }];
+        }
+        if (fnName === "captureTurnBaselineInMainWorld") return [{ result: { userCount: 0, modelCount: 0, ts: 1 } }];
+        return [{ result: { ok: true, sent: true } }];
+      },
+    },
+  };
+  const spawner = {
+    async openGeminiTab() { return { ok: true, tabId: ++nextId }; },
+    async inspectTabForWaf() { return { wafBlocked: false }; },
+  };
+  const kvPad = "[WMC-KV-PAD v1 chat=root_app: 01=0f74e2 02=bdd565]";
+  const basePayload = {
+    target: "new", gear: "MED", model: "4 Neon", shouldSend: true, startSprintDiscovery: true,
+    packName: "mvip.txt", fileSpecs: [{ name: "mvip.txt", content: "# mvip\n" }],
+    prompt: "[MED]\nRun Turn-1 Recon.\n\n" + kvPad,
+    seedDiscoveryState: { seedManifest: { sprint_id: "CHELAX-WARMUP-T1", title: "Warmup", target_projects: ["chatx"], max_discovery_turns: 2, objective: "Test" }, autonomyMode: "yolo" },
+  };
+
+  const directRes = await executeAttachWorkflowRequest({ ...basePayload, warmupTurn1: false }, { tab: { id: 10, url: "https://gemini.google.com/app" } }, chromeApi, { safeTabSpawner: spawner, skipHumanPace: true });
+  assert.equal(directRes.ok && directRes.sent, true);
+  assert.equal(staged[0].fileSpecs.length, 1);
+  assert.equal(staged[0].prompt.includes("Run Turn-1 Recon."), true);
+  assert.equal(seeded[0].status, undefined);
+
+  const warmRes = await executeAttachWorkflowRequest({ ...basePayload, warmupTurn1: true }, { tab: { id: 10, url: "https://gemini.google.com/app" } }, chromeApi, { safeTabSpawner: spawner, skipHumanPace: true });
+  assert.deepEqual([warmRes.ok, warmRes.sent, warmRes.warmUpPerformed, warmRes.warmupTurn1], [true, true, true, true]);
+  assert.deepEqual(staged[1].fileSpecs, []);
+  assert.equal(staged[1].prompt.startsWith("/neon low\nReply ONLY with READY and zero other text."), true);
+  assert.equal(staged[1].prompt.includes(kvPad), true);
+  assert.deepEqual([pickerReqs[1].targetModel, pickerReqs[1].targetLevel], ["4 Neon", "LOW"]);
+  assert.equal(seeded[1].status, "WARMING_TAB");
+  assert.equal(seeded[1].discoveryTurnCount, 0);
+  assert.equal(seeded[1].maxDiscoveryTurns, 2);
+  assert.equal(seeded[1].warmupPending.fileSpecs.length, 1);
+  assert.equal(seeded[1].warmupPending.prompt, "[MED]\nRun Turn-1 Recon.");
+});

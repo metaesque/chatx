@@ -662,41 +662,19 @@ test("test_resolveOutboundTierRouting_neon2Strike", async () => {
 });
 
 test("test_seedDiscoveryFromLaunch_sprintLock", async () => {
-  const lockedDesc = SprintController.buildSeedTaskDescription({
-    sprint_id: "HOSTMON-INIT",
-    title: "Host Monitor Init",
-    target_projects: ["qs"],
-    objective: "Build host monitor.",
-  });
+  const lockedDesc = SprintController.buildSeedTaskDescription({ sprint_id: "HOSTMON-INIT", title: "Host Monitor Init", target_projects: ["qs"], objective: "Build host monitor." });
   assert.match(lockedDesc, /^Authoritative sprint_id: HOSTMON-INIT /);
-  const autoDesc = SprintController.buildSeedTaskDescription({
-    sprint_id: "attach-seed-deadbeef",
-    title: "Auto Seed",
-    target_projects: ["qs"],
-    objective: "Unnamed seed.",
-  });
+  const autoDesc = SprintController.buildSeedTaskDescription({ sprint_id: "attach-seed-deadbeef", title: "Auto Seed", target_projects: ["qs"], objective: "Unnamed seed." });
   assert.equal(autoDesc.includes("Authoritative sprint_id:"), false);
-
-  const ledgerOps = [];
-  const completeCalls = [];
+  const ledgerOps = [], completeCalls = [];
   const harness = createScriptedHarness(async (_msg, nextTurnNum, sendIdx) => {
-    if (sendIdx === 1) {
-      return { turn: makeTurnFromRawBlock(nextTurnNum, "[READ]\nMakefile\n[/READ]") };
-    }
+    if (sendIdx === 1) return { turn: makeTurnFromRawBlock(nextTurnNum, "[READ]\nMakefile\n[/READ]") };
     if (sendIdx === 2) {
-      const renamedManifest = {
-        sprint_id: "HOSTMON-BOOT",
-        title: "Host Monitor Boot",
-        target_projects: ["qs"],
-        batches: [{ id: "b1", title: "Init", gear: "MED", expected_files: ["qs/lib/HostMon.py"], prompt: "Build HostMon" }],
-      };
+      const renamedManifest = { sprint_id: "HOSTMON-BOOT", title: "Host Monitor Boot", target_projects: ["qs"], batches: [{ id: "b1", title: "Init", gear: "MED", expected_files: ["qs/lib/HostMon.py"], prompt: "Build HostMon" }] };
       return { turn: makeTurnFromRawBlock(nextTurnNum, `[SPRINT]\n${JSON.stringify(renamedManifest)}\n[/SPRINT]`) };
     }
-    return {
-      turn: makeTurnFromRawBlock(nextTurnNum, "[FILE:qs/lib/HostMon.py]\nclass HostMon:\n    pass\n[/FILE:qs/lib/HostMon.py]"),
-    };
+    return { turn: makeTurnFromRawBlock(nextTurnNum, "[FILE:qs/lib/HostMon.py]\nclass HostMon:\n    pass\n[/FILE:qs/lib/HostMon.py]") };
   });
-
   const bridge = {
     async getPrompts() { return { ok: true, data: { prompts: {} } }; },
     async sprintLedger(p) { ledgerOps.push(p); return { ok: true, status: 200, data: { ok: true } }; },
@@ -708,39 +686,39 @@ test("test_seedDiscoveryFromLaunch_sprintLock", async () => {
     async runTests() { return { ok: true, status: 200, data: { test_result: { ran: true, ok: true, projects: ["qs"] } } }; },
     async completeSprint(p) { completeCalls.push(p); return { ok: true, status: 200, data: { rel_path: "tasks/data/LAST_SPRINT_ACTIONS.md", action_count: 0 } }; },
   };
-  const ctrl = new SprintController({
-    bridge,
-    injector: new PromptAttachmentInjector({ bridge, sessionStore: null }),
-    runtimeMessenger: harness.runtimeMessenger,
-    sessionStore: null,
-    getTurns: () => harness.turns,
-    getLedger: harness.getLedger,
-    sleepFn: async () => {},
-  });
-
-  await ctrl.startSeedDiscovery({
-    sprint_id: "HOSTMON-INIT",
-    title: "Host Monitor Init",
-    target_projects: ["qs"],
-    objective: "Inspect Makefile and build HostMon.",
-    autonomy_mode: "yolo",
-    max_discovery_turns: 2,
-  });
-
+  const ctrl = new SprintController({ bridge, injector: new PromptAttachmentInjector({ bridge, sessionStore: null }), runtimeMessenger: harness.runtimeMessenger, sessionStore: null, getTurns: () => harness.turns, getLedger: harness.getLedger, sleepFn: async () => {} });
+  await ctrl.startSeedDiscovery({ sprint_id: "HOSTMON-INIT", title: "Host Monitor Init", target_projects: ["qs"], objective: "Inspect Makefile and build HostMon.", autonomy_mode: "yolo", max_discovery_turns: 2 });
   assert.equal(ctrl.state.status, SprintController.STATUS.COMPLETED);
   assert.match(harness.sentMessages[1].prompt, /^\[HIGH\]\n# HOSTMON-INIT\nAuthoritative sprint_id: HOSTMON-INIT /);
-  assert.equal(ctrl.state.plan.sprint_id, "HOSTMON-INIT");
-  assert.equal(ctrl.state.plan.sprintId, "HOSTMON-INIT");
+  assert.deepEqual([ctrl.state.plan.sprint_id, ctrl.state.plan.sprintId, completeCalls[0]?.sprintId], ["HOSTMON-INIT", "HOSTMON-INIT", "HOSTMON-INIT"]);
   const regOp = ledgerOps.find((op) => op.op === "register");
-  assert.equal(regOp?.sprintId, "HOSTMON-INIT");
-  assert.equal(regOp?.manifest?.sprint_id, "HOSTMON-INIT");
-  assert.equal(completeCalls[0]?.sprintId, "HOSTMON-INIT");
-
-  await ctrl.startSprintFromManifest({
-    sprint_id: "NEXT-STANDALONE",
-    title: "Next Standalone",
-    target_projects: ["qs"],
-    batches: [{ id: "b1", title: "Next", gear: "MED", expected_files: ["qs/lib/HostMon.py"], prompt: "Update" }],
-  });
+  assert.deepEqual([regOp?.sprintId, regOp?.manifest?.sprint_id], ["HOSTMON-INIT", "HOSTMON-INIT"]);
+  await ctrl.startSprintFromManifest({ sprint_id: "NEXT-STANDALONE", title: "Next Standalone", target_projects: ["qs"], batches: [{ id: "b1", title: "Next", gear: "MED", expected_files: ["qs/lib/HostMon.py"], prompt: "Update" }] });
   assert.equal(ctrl.state.plan.sprint_id, "NEXT-STANDALONE");
+});
+
+test("test_seedStateFromHandoff_warmingTab", async () => {
+  assert.equal(SprintController.STATUS.WARMING_TAB, "WARMING_TAB");
+  assert.equal(SprintController.isBusyStatus("WARMING_TAB"), true);
+  let activeScope = "/u/0/app/chat_wu_99";
+  const ctrl = new SprintController({
+    sessionStore: null,
+    getPathScope: () => activeScope,
+    getTurns: () => [{ turnNumber: 1, rawVisibleText: "READY", captureBlocks: [] }],
+    sleepFn: async () => {},
+  });
+  let launchedStep = null;
+  ctrl._launchDriver = async (step) => { launchedStep = step; };
+  const ok = await ctrl.seedStateFromHandoff({
+    status: "WARMING_TAB", sent: true,
+    warmupPending: {
+      prompt: "[MED]\nRun Turn-2 Recon.", fileSpecs: [{ name: "mvip.txt", content: "# pack\n" }],
+      packName: "mvip.txt", gear: "MED", model: "4 Neon", tier: "mechanical", shouldSend: true, startSprintDiscovery: true,
+      seedDiscoveryState: { seedManifest: { sprint_id: "WU-TEST", title: "Warmup", target_projects: ["chatx"], max_discovery_turns: 2, objective: "Test" }, autonomyMode: "yolo" },
+    },
+  });
+  assert.deepEqual([ok, ctrl.state.status, ctrl.state.discoveryTurnCount, ctrl.state.maxDiscoveryTurns, launchedStep?.type], [true, "WARMING_TAB", 0, 2, "WAIT_STREAM"]);
+  const nextStep = await ctrl._evaluateSettledTurn({ pageState: "IDLE", modelCount: 1 }, launchedStep.outboundCtx);
+  assert.deepEqual([ctrl.state.status, ctrl.state.warmupPending, ctrl.state.discoveryTurnCount, ctrl.state.maxDiscoveryTurns], ["DISCOVERING", null, 0, 2]);
+  assert.deepEqual([nextStep.type, nextStep.prompt, nextStep.fileSpecs.length, nextStep.gear], ["SEND_OUTBOUND", "[MED]\nRun Turn-2 Recon.", 1, "MED"]);
 });

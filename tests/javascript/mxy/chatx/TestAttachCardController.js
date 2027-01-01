@@ -79,13 +79,11 @@ test("AttachCardController v1.11.0 forwards startSprintDiscovery and validated s
   assert.deepEqual([relayed[1].tier, relayed[1].model, relayed[1].gear], ["mechanical", "4 Neon", "MED"]);
   assert.deepEqual([relayed[1].seedDiscoveryState.tier, relayed[1].seedDiscoveryState.gear, relayed[1].seedDiscoveryState.seedManifest.max_discovery_turns], ["mechanical", "MED", 1]);
 
+  assert.equal(relayed[1].warmupTurn1, false);
   ctrl._setDraftWarmUp(defBlk, true);
   const warmRes = await ctrl.executeAttach(defBlk, { shouldSend: true, bridgeOnline: true });
-  assert.deepEqual([warmRes.ok, warmRes.warmUpPerformed, relayed.length], [true, true, 4]);
-  assert.deepEqual([relayed[2].warmUpHandshake, relayed[2].model, relayed[2].gear, relayed[2].fileSpecs], [true, "4 Neon", "LOW", []]);
-  assert.match(relayed[2].prompt, /^\/neon low\n/);
-  assert.deepEqual([relayed[3].warmUpCompleted, relayed[3].target, relayed[3].tabId, relayed[3].gear], [true, "current", 813, "MED"]);
-  assert.equal(relayed[3].fileSpecs.length, 2);
+  assert.deepEqual([warmRes.ok, relayed.length, relayed[2].warmupTurn1, relayed[2].target, relayed[2].gear], [true, 3, true, "new", "MED"]);
+  assert.equal(relayed[2].fileSpecs.length, 2);
 
   const designSeed = AttachCardController.buildDiscoverySeedState({ target: "new", kind: "design", files: ["AGENTS.md"], prompt: "Audit architecture" }, "Audit architecture");
   const auditSeed = AttachCardController.buildDiscoverySeedState({ target: "new", kind: "audit", files: ["AGENTS.md"], prompt: "Audit sprint" }, "Audit sprint");
@@ -1094,21 +1092,16 @@ test("test_buildDiscoverySeedState_sprintLock", async () => {
   assert.deepEqual([locked.authoritativeSprintId, locked.seedManifest.sprint_id, locked.seedManifest.authoritativeSprintId], ["HOSTMON-INIT", "HOSTMON-INIT", "HOSTMON-INIT"]);
   assert.equal(GemxConfig.parsePromptGearTag(locked.seedPrompt), "HIGH");
   assert.match(locked.seedPrompt, /^\[HIGH\]\n# HOSTMON-INIT\nAuthoritative sprint_id: HOSTMON-INIT /);
-
   const medSeed = AttachCardController.buildDiscoverySeedState(
-    { target: "new", gear: "MED", start_sprint_discovery: true, sprint_id: "RECON-MED", files: ["AGENTS.md"], prompt: "[MED]\nFast recon." },
-    "[MED]\nFast recon.", "MED"
+    { target: "new", gear: "MED", start_sprint_discovery: true, sprint_id: "RECON-MED", files: ["AGENTS.md"], prompt: "[MED]\nFast recon." }, "[MED]\nFast recon.", "MED"
   );
   assert.deepEqual([medSeed.tier, medSeed.model, medSeed.gear], ["mechanical", "4 Neon", "MED"]);
   assert.match(medSeed.seedPrompt, /^\[MED\]\n# RECON-MED\nAuthoritative sprint_id: RECON-MED /);
-
   const unlocked = AttachCardController.buildDiscoverySeedState(
-    { target: "new", start_sprint_discovery: true, files: ["AGENTS.md"], prompt: "[HIGH]\nUnnamed discovery seed." },
-    "[HIGH]\nUnnamed discovery seed.", "HIGH"
+    { target: "new", start_sprint_discovery: true, files: ["AGENTS.md"], prompt: "[HIGH]\nUnnamed discovery seed." }, "[HIGH]\nUnnamed discovery seed.", "HIGH"
   );
   assert.match(unlocked.seedManifest.sprint_id, /^attach-seed-/);
   assert.deepEqual([unlocked.authoritativeSprintId, unlocked.seedPrompt], [undefined, "[HIGH]\nUnnamed discovery seed."]);
-
   const relayed = [];
   const ctrl = new AttachCardController({
     bridge: { async packFiles() { return { ok: true, data: { file_specs: [{ name: "seed.txt", content: "ok", bytes: 2 }] } }; } },
@@ -1117,11 +1110,15 @@ test("test_buildDiscoverySeedState_sprintLock", async () => {
   });
   const block = {
     blockId: "t1-b1-lock", turnNumber: 1, hasAttachBlock: true,
-    rawText: "[ATTACH]\n" + JSON.stringify({ target: "new", gear: "HIGH", start_sprint_discovery: true, sprint_id: "HOSTMON-INIT", files: ["AGENTS.md"], prompt: "[HIGH]\nScope HOSTMON-INIT." }) + "\n[/ATTACH]",
+    rawText: "[ATTACH]\n" + JSON.stringify({ target: "new", gear: "HIGH", warmup_turn1: true, start_sprint_discovery: true, sprint_id: "HOSTMON-INIT", files: ["AGENTS.md"], prompt: "[HIGH]\nScope HOSTMON-INIT." }) + "\n[/ATTACH]",
   };
+  assert.equal(ctrl.ensureCardState(block).draftWarmUp, true);
   const res = await ctrl.executeAttach(block, { shouldSend: true });
-  assert.deepEqual([res.ok, relayed.length, relayed[0].startSprintDiscovery, relayed[0].seedDiscoveryState.authoritativeSprintId], [true, 1, true, "HOSTMON-INIT"]);
+  assert.deepEqual([res.ok, relayed.length, relayed[0].warmupTurn1, relayed[0].startSprintDiscovery, relayed[0].seedDiscoveryState.authoritativeSprintId], [true, 1, true, true, "HOSTMON-INIT"]);
   assert.match(relayed[0].prompt, /^\[HIGH\]\n# HOSTMON-INIT\nAuthoritative sprint_id: HOSTMON-INIT /);
+  ctrl.setDraftTarget(block, "current");
+  await ctrl.executeAttach(block, { shouldSend: false });
+  assert.deepEqual([relayed[1].target, relayed[1].warmupTurn1], ["current", false]);
 });
 
 test("test_executeAttach_dupSprintGuard", async () => {
