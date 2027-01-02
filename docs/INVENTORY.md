@@ -18,10 +18,10 @@ Scope: chatx | Listed Files: 340 (6.87M) | Collapsed Cache Dirs: 1 (32 files)
 - check_chatx.js | 28.6K 912L | fn:collectJsFiles,validateManifest,checkServiceWorkerImports,+4
 - dom_audit.js | 3.3K 89L | fn:parseArgs,runDomAudit,formatReport,+1
 
-## chatx/data (3 files, 136.5K)
+## chatx/data (3 files, 136.6K)
 - dom_canary_goldens.json | 5.9K 79L | json:dict(schema_version,updated_at,surfaces)
 - gemx_defaults.json | 799B 28L | json:dict(schemaVersion,version,bridgeBaseUrl,+14)
-- prompts_catalog.json | 129.8K 448L | json:dict(schema_version,catalog_sha12,prompts,+2)
+- prompts_catalog.json | 129.9K 448L | json:dict(schema_version,catalog_sha12,prompts,+2)
 - [cache/archive] handoffs/ | 32 files, 463.5K (collapsed)
 
 ## chatx/docs (9 files, 440.6K)
