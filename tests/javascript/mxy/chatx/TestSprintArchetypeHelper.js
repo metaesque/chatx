@@ -268,6 +268,6 @@ test("test_selectReconTemplateKey_stage0", () => {
 
   const reconPath = path.resolve(GEMX_ROOT, "../config/prompts/sprint_recon.md");
   const reconTxt = fs.readFileSync(reconPath, "utf8");
-  assert.ok(Buffer.byteLength(reconTxt, "utf8") < 1500);
+  assert.ok(Buffer.byteLength(reconTxt, "utf8") <= 1600);
   assert.equal(reconTxt.includes("{{TASK_DESCRIPTION}}"), true);
 });

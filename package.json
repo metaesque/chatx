@@ -1,6 +1,6 @@
 {
   "name": "@mxy/chatx",
-  "version": "1.13.90",
+  "version": "1.13.91",
   "private": true,
   "type": "module",
   "description": "Always-on Chrome MV3 HUD, SprintStateLedger safe-branch automation, live & retroactive Gemini conversation archiver, persistent MV3 keepalive port, and gemclaw bridge client for gemini.google.com."

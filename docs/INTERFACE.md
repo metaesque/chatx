@@ -242,7 +242,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - async runHarvestChat(opts = {}) - Starts an unconditional deep Harvest pass, or cancels immediately when already active.
   - async observeLiveTurns() - Runs a non-overlapping passive live/aborted turn check when Archive: ON is enabled.
 
-### chatx/lib/javascript/mxy/chatx/AttachCardController.js (749 lines, 47,105 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestAttachCardController.js))
+### chatx/lib/javascript/mxy/chatx/AttachCardController.js (750 lines, 47,506 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestAttachCardController.js))
 
 - Summary: State model, [FILE:...]-before-[ATTACH] coordinator, and new/current-tab
 - Class AttachCardController - Coordinates Mode B [ATTACH] cards, companion file ingests, and new/current-tab staging.
@@ -1020,7 +1020,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - static restoreDunderIdentifiers(markdown = "") - Restores bold-corrupted Python dunders (**init** -> __init__) outside fences and inline code.
   - static sanitizeResponseMarkdown(markdown = "", opts = {}) - Runs attachment-chip line stripping and Python dunder restoration on serialized Markdown.
 
-### chatx/lib/javascript/mxy/chatx/ModelTierExecutionHelper.js (746 lines, 41,221 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestModelTierExecutionHelper.js))
+### chatx/lib/javascript/mxy/chatx/ModelTierExecutionHelper.js (746 lines, 41,288 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestModelTierExecutionHelper.js))
 
 - Class ModelTierExecutionHelper - Resolves 4-tier routing, KV affinity, escalation, quota fallback, and drift.
   - static slugifyModel(rawModel = "") - Normalizes a model label or ID into a canonical lowercase slug.
@@ -1503,7 +1503,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - static formatHandoffPackName(sprintId = "sprint", batchId = "next") - Formats a deterministic <= 20-char safe handoff pack_name strictly from sprintId and batchId.
   - static async spawnFreshChatAndContinue(ctrl) - Packs pruned active-batch sprint context (<=240 KB, >300 KB guarded) and spawns a fresh tab.
 
-### chatx/lib/javascript/mxy/chatx/SprintController.js (3447 lines, 217,169 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestSprintController.js) | Frozen Monolith: 0 net growth (ratchet <= 3765L))
+### chatx/lib/javascript/mxy/chatx/SprintController.js (3447 lines, 217,327 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestSprintController.js) | Frozen Monolith: 0 net growth (ratchet <= 3765L))
 
 - Summary: Autonomous full-lifecycle [SPRINT], [READ], & [SPRINT_UPDATE] state machine (gemx v1.8.0).
 - Class SprintController - Orchestrates autonomous Stage-0 discovery, safe-branch batch execution, and disk reconciliation.
@@ -1576,7 +1576,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - static buildSeedSprintState(manifest, { plan = null, prompt = "", gear = "", packName = "", fileSpecs = [], shouldSend = true } = {}) - Builds seedSprintState for direct EXECUTE_SPRINT_HANDOFF launch.
   - static async prepareRelayQueueItem(item = {}, bridge = null, opts = {}) - Normalizes and hydrates a claimed /composer-queue sprint item.
 
-### chatx/lib/javascript/mxy/chatx/SprintDiscoveryCoalescer.js (718 lines, 31,303 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestSprintDiscoveryCoalescer.js))
+### chatx/lib/javascript/mxy/chatx/SprintDiscoveryCoalescer.js (718 lines, 31,362 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestSprintDiscoveryCoalescer.js))
 
 - Class SprintDiscoveryCoalescer - Coalesces SprintController READ and PROBE discovery turns into single-pack POST /probe calls.
   - static clampTurnNumber(rawTurn, fallback = 1) - Clamps rawTurn to a positive integer >= 1 using fallback when invalid.

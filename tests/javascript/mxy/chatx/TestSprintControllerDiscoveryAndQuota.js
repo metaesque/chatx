@@ -381,8 +381,8 @@ test("test_startSeedDiscovery_readProbeAndComplete", async () => {
   assert.equal(ctrl.state.seedManifest, null);
   assert.equal(ctrl.state.baselineModel, "4 Neon");
   assert.equal(ctrl.state.activeModel, "4 Neon");
-  assert.deepEqual([harness.sentMessages[0].model, harness.sentMessages[0].gear, harness.sentMessages[0].allowFamilySwitch], ["4 Carbon", "MED", true]);
-  assert.match(harness.sentMessages[0].prompt, /^\/carbon med\n/);
+  assert.deepEqual([harness.sentMessages[0].model, harness.sentMessages[0].gear, harness.sentMessages[0].allowFamilySwitch], ["4 Carbon", "HIGH", true]);
+  assert.match(harness.sentMessages[0].prompt, /^\/carbon high\n/);
   assert.deepEqual([harness.sentMessages[1].model, harness.sentMessages[1].gear, harness.sentMessages[1].tier, harness.sentMessages[1].allowFamilySwitch], ["4 Neon", "HIGH", "standard", true]);
   assert.match(harness.sentMessages[1].prompt, /^\/neon high\n/);
   assert.deepEqual([harness.sentMessages[2].model, harness.sentMessages[2].gear, harness.sentMessages[2].tier], ["4 Neon", "MED", "mechanical"]);
@@ -571,14 +571,14 @@ test("test_resolveOutboundTierRouting_neon2Strike", async () => {
     title: "Routine Impl Seed",
     kind: "impl",
     target_projects: ["chatx"],
-    objective: "Recon on Carbon MED, Blueprint on Neon HIGH",
+    objective: "Recon on Carbon HIGH, Blueprint on Neon HIGH",
   };
   const reconRoute = ctrl._resolveOutboundTierRouting({
     prompt: "[MED]\nRun Turn-1 Recon",
     outboundKind: "seed_plan",
   });
-  assert.deepEqual([reconRoute.tier, reconRoute.model, reconRoute.gear, reconRoute.allowFamilySwitch], ["mechanical", "4 Carbon", "MED", true]);
-  assert.match(reconRoute.prompt, /^\/carbon med\n/);
+  assert.deepEqual([reconRoute.tier, reconRoute.model, reconRoute.gear, reconRoute.allowFamilySwitch], ["mechanical", "4 Carbon", "HIGH", true]);
+  assert.match(reconRoute.prompt, /^\/carbon high\n/);
 
   ctrl.state.activeModel = "4 Carbon";
   const bpRoute = ctrl._resolveOutboundTierRouting({
@@ -650,6 +650,38 @@ test("test_resolveOutboundTierRouting_neon2Strike", async () => {
     outboundKind: "batch_step",
   });
   assert.deepEqual([quotaLocked.tier, quotaLocked.model, quotaLocked.gear], ["frontier", "4 Carbon", "HIGH"]);
+});
+
+test("test_seedDiscoveryFromLaunch_carbonHighNeonGuard", async () => {
+  const ctrl = new SprintController({
+    bridge: { lastStatusData: null },
+    injector: null,
+    sessionStore: null,
+    getTurns: () => [],
+    getLedger: () => null,
+    sleepFn: async () => {},
+    runtimeMessenger: async () => ({ ok: true }),
+  });
+  await ctrl.seedDiscoveryFromLaunch({
+    sent: false,
+    staged: true,
+    model: "4 Carbon",
+    gear: "HIGH",
+    seedManifest: { sprint_id: "CB-GUARD", title: "Carbon High T1", kind: "impl", model: "4 Carbon", gear: "HIGH", target_projects: ["chatx"], objective: "Guard Neon T2+" },
+  });
+  assert.equal(ctrl.state.baselineModel, "4 Neon");
+  ctrl.state.activeModel = "4 Carbon";
+  const bp = ctrl._resolveOutboundTierRouting({ prompt: "/carbon high\nDiscovery pack", outboundKind: "discovery_followup" });
+  assert.deepEqual([bp.tier, bp.model, bp.gear, bp.allowFamilySwitch, ctrl.state.baselineModel], ["standard", "4 Neon", "HIGH", true, "4 Neon"]);
+  assert.match(bp.prompt, /^\/neon high\n/);
+  ctrl.state.seedManifest = null;
+  ctrl.state.plan = {
+    sprint_id: "CB-GUARD", title: "Carbon High T1", kind: "impl", target_projects: ["chatx"], currentBatchIndex: 0,
+    batches: [{ id: "B1", title: "Routine batch", gear: "MED", expected_files: ["chatx/lib/A.js"], prompt: "Implement A" }],
+  };
+  const b1 = ctrl._resolveOutboundTierRouting({ gear: "MED", prompt: "[MED]\nImplement A", outboundKind: "batch_step" });
+  assert.deepEqual([b1.tier, b1.model, b1.gear, b1.allowFamilySwitch], ["mechanical", "4 Neon", "MED", true]);
+  assert.match(b1.prompt, /^\/neon med\n/);
 });
 
 test("test_seedDiscoveryFromLaunch_sprintLock", async () => {

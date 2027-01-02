@@ -67,8 +67,8 @@ test("AttachCardController v1.11.0 forwards startSprintDiscovery and validated s
   });
   const res = await ctrl.executeAttach(hiBlk, { shouldSend: true, bridgeOnline: true });
   assert.deepEqual([res.ok, res.sent, res.sprintDiscoverySeeded, relayed.length], [true, true, true, 1]);
-  assert.deepEqual([relayed[0].tier, relayed[0].model, relayed[0].gear], ["standard", "4 Neon", "HIGH"]);
-  assert.deepEqual([relayed[0].seedDiscoveryState.tier, relayed[0].seedDiscoveryState.model, relayed[0].seedDiscoveryState.yoloAutoStart], ["standard", "4 Neon", true]);
+  assert.deepEqual([relayed[0].tier, relayed[0].model, relayed[0].gear], ["mechanical", "4 Carbon", "HIGH"]);
+  assert.deepEqual([relayed[0].seedDiscoveryState.tier, relayed[0].seedDiscoveryState.model, relayed[0].seedDiscoveryState.baselineModel, relayed[0].seedDiscoveryState.yoloAutoStart], ["mechanical", "4 Carbon", "4 Neon", true]);
   assert.deepEqual([relayed[0].seedDiscoveryState.seedManifest.sprint_id, relayed[0].seedDiscoveryState.seedManifest.target_projects, relayed[0].seedDiscoveryState.seedManifest.context_files], ["sprint-3a-master-bom", ["hcip", "mail"], ["AGENTS.md"]]);
 
   const defBlk = mkBlk("blk-recon-med", { target: "new", start_sprint_discovery: true, sprint_id: "RECON-DEF", files: ["AGENTS.md", "tasks/docs/AGENTS.md"], prompt: "Localize target slices." });
@@ -76,13 +76,13 @@ test("AttachCardController v1.11.0 forwards startSprintDiscovery and validated s
   assert.equal(defSt.draftWarmUp, false);
   const medRes = await ctrl.executeAttach(defBlk, { shouldSend: true, bridgeOnline: true });
   assert.equal(medRes.ok, true);
-  assert.deepEqual([relayed[1].tier, relayed[1].model, relayed[1].gear], ["mechanical", "4 Carbon", "MED"]);
-  assert.deepEqual([relayed[1].seedDiscoveryState.tier, relayed[1].seedDiscoveryState.gear, relayed[1].seedDiscoveryState.seedManifest.max_discovery_turns], ["mechanical", "MED", 1]);
+  assert.deepEqual([relayed[1].tier, relayed[1].model, relayed[1].gear], ["mechanical", "4 Carbon", "HIGH"]);
+  assert.deepEqual([relayed[1].seedDiscoveryState.tier, relayed[1].seedDiscoveryState.gear, relayed[1].seedDiscoveryState.baselineModel, relayed[1].seedDiscoveryState.seedManifest.max_discovery_turns], ["mechanical", "HIGH", "4 Neon", 1]);
 
   assert.equal(relayed[1].warmupTurn1, false);
   ctrl._setDraftWarmUp(defBlk, true);
   const warmRes = await ctrl.executeAttach(defBlk, { shouldSend: true, bridgeOnline: true });
-  assert.deepEqual([warmRes.ok, relayed.length, relayed[2].warmupTurn1, relayed[2].target, relayed[2].gear], [true, 3, true, "new", "MED"]);
+  assert.deepEqual([warmRes.ok, relayed.length, relayed[2].warmupTurn1, relayed[2].target, relayed[2].gear], [true, 3, true, "new", "HIGH"]);
   assert.equal(relayed[2].fileSpecs.length, 2);
 
   const designSeed = AttachCardController.buildDiscoverySeedState({ target: "new", kind: "design", files: ["AGENTS.md"], prompt: "Audit architecture" }, "Audit architecture");
@@ -90,7 +90,7 @@ test("AttachCardController v1.11.0 forwards startSprintDiscovery and validated s
   const frontierSeed = AttachCardController.buildDiscoverySeedState({ target: "new", kind: "impl", tier: "frontier", files: ["AGENTS.md"], prompt: "[HIGH]\nProof" }, "[HIGH]\nProof", "HIGH");
   const carbonSeed = AttachCardController.buildDiscoverySeedState({ target: "new", kind: "impl", model: "4 Carbon", files: ["AGENTS.md"], prompt: "[HIGH]\nCarbon" }, "[HIGH]\nCarbon", "HIGH");
   assert.deepEqual([designSeed.tier, designSeed.gear, auditSeed.tier, auditSeed.gear], ["standard", "HIGH", "standard", "HIGH"]);
-  assert.deepEqual([frontierSeed.tier, frontierSeed.model, carbonSeed.seedManifest.tier, carbonSeed.seedManifest.model], ["frontier", "4 Carbon", "frontier", "4 Carbon"]);
+  assert.deepEqual([frontierSeed.tier, frontierSeed.model, frontierSeed.baselineModel, carbonSeed.tier, carbonSeed.model, carbonSeed.gear, carbonSeed.baselineModel], ["frontier", "4 Carbon", undefined, "mechanical", "4 Carbon", "HIGH", "4 Neon"]);
 });
 
 test("Sprint 2C-R8A: buildDiscoverySeedState honors top-level directive fields without sprint_seed and preserves retry seedFileSpecs", async () => {
@@ -1019,8 +1019,8 @@ test("test_buildDiscoverySeedState_sprintLock", async () => {
   const medSeed = AttachCardController.buildDiscoverySeedState(
     { target: "new", gear: "MED", start_sprint_discovery: true, sprint_id: "RECON-MED", files: ["AGENTS.md"], prompt: "[MED]\nFast recon." }, "[MED]\nFast recon.", "MED"
   );
-  assert.deepEqual([medSeed.tier, medSeed.model, medSeed.gear], ["mechanical", "4 Carbon", "MED"]);
-  assert.match(medSeed.seedPrompt, /^\[MED\]\n# RECON-MED\nAuthoritative sprint_id: RECON-MED /);
+  assert.deepEqual([medSeed.tier, medSeed.model, medSeed.gear], ["mechanical", "4 Carbon", "HIGH"]);
+  assert.match(medSeed.seedPrompt, /^\[HIGH\]\n# RECON-MED\nAuthoritative sprint_id: RECON-MED /);
   const unlocked = AttachCardController.buildDiscoverySeedState(
     { target: "new", start_sprint_discovery: true, files: ["AGENTS.md"], prompt: "[HIGH]\nUnnamed discovery seed." }, "[HIGH]\nUnnamed discovery seed.", "HIGH"
   );

@@ -126,7 +126,7 @@ test("test_resolveBatchRouting_explicitOverrides", () => {
   const routineRecon = ModelTierExecutionHelper.resolveBatchRouting({ kind: "impl", role: "recon" });
   assert.deepEqual(
     [routineRecon.tier, routineRecon.model, routineRecon.gear, routineRecon.slashHeader, routineRecon.allowFamilySwitch, routineRecon.baselineModel],
-    ["mechanical", "4 Carbon", "MED", "/carbon med", true, "4 Neon"]
+    ["mechanical", "4 Carbon", "HIGH", "/carbon high", true, "4 Neon"]
   );
 
   const routineBlueprint = ModelTierExecutionHelper.resolveBatchRouting(
@@ -718,8 +718,11 @@ test("test_resolveBatchRouting_fresh", () => {
     { kind: "impl", role: "recon", prompt: "[MED]\nLocalize target files" },
     { activeModel: "4 Neon" }
   );
-  assert.deepEqual([recon.tier, recon.model, recon.gear, recon.allowFamilySwitch, recon.baselineModel], ["mechanical", "4 Carbon", "MED", true, "4 Neon"]);
-  assert.equal(recon.prompt, "/carbon med\nLocalize target files");
+  assert.deepEqual([recon.tier, recon.model, recon.gear, recon.allowFamilySwitch, recon.baselineModel], ["mechanical", "4 Carbon", "HIGH", true, "4 Neon"]);
+  assert.equal(recon.prompt, "/carbon high\nLocalize target files");
+
+  const reconHigh = ModelTierExecutionHelper.resolveBatchRouting({ kind: "impl", role: "recon", gear: "HIGH" });
+  assert.deepEqual([reconHigh.tier, reconHigh.model, reconHigh.gear, reconHigh.slashHeader, reconHigh.baselineModel], ["mechanical", "4 Carbon", "HIGH", "/carbon high", "4 Neon"]);
 
   const blueprint = ModelTierExecutionHelper.resolveBatchRouting(
     { outboundKind: "discovery_followup", gear: "MED", prompt: "[MED]\nDraft blueprint" },

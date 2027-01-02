@@ -534,13 +534,13 @@ test("test_executeCoalescedProbe_filePadId", async () => {
 
 test("test_resolveBlueprintFollowupRouting_neonSwitch", () => {
   assert.equal(
-    SprintDiscoveryCoalescer.stripLeadingGearHeader("/carbon med\n### [PROBE] Results"),
+    SprintDiscoveryCoalescer.stripLeadingGearHeader("/carbon high\n### [PROBE] Results"),
     "### [PROBE] Results"
   );
 
   const fromCarbonRecon = SprintDiscoveryCoalescer.resolveBlueprintFollowupRouting(
-    { sprint_id: "MC-1", kind: "impl", tier: "mechanical", model: "4 Carbon", gear: "MED" },
-    { activeModel: "4 Carbon", prompt: "[MED]\n### SPRINT TURN-0 DISCOVERY RESULTS" }
+    { sprint_id: "MC-1", kind: "impl", tier: "mechanical", model: "4 Carbon", gear: "HIGH" },
+    { activeModel: "4 Carbon", prompt: "/carbon high\n### SPRINT TURN-0 DISCOVERY RESULTS" }
   );
   assert.deepEqual(
     [
@@ -556,8 +556,34 @@ test("test_resolveBlueprintFollowupRouting_neonSwitch", () => {
   );
   assert.equal(fromCarbonRecon.prompt, "/neon high\n### SPRINT TURN-0 DISCOVERY RESULTS");
 
+  const fromExplicitCarbonAttach = SprintDiscoveryCoalescer.resolveBlueprintFollowupRouting(
+    { sprint_id: "MC-2", kind: "impl", model: "4 Carbon", gear: "HIGH" },
+    { activeModel: "4 Carbon", prompt: "[HIGH]\n### SPRINT TURN-0 DISCOVERY RESULTS" }
+  );
+  assert.deepEqual(
+    [
+      fromExplicitCarbonAttach.tier,
+      fromExplicitCarbonAttach.model,
+      fromExplicitCarbonAttach.gear,
+      fromExplicitCarbonAttach.slashHeader,
+      fromExplicitCarbonAttach.allowFamilySwitch,
+      fromExplicitCarbonAttach.baselineModel,
+    ],
+    ["standard", "4 Neon", "HIGH", "/neon high", true, "4 Neon"]
+  );
+  assert.equal(fromExplicitCarbonAttach.prompt, "/neon high\n### SPRINT TURN-0 DISCOVERY RESULTS");
+
+  const fromCarbonOmittedGear = SprintDiscoveryCoalescer.resolveBlueprintFollowupRouting(
+    { sprint_id: "MC-3", kind: "impl", model: "4 Carbon" },
+    { activeModel: "4 Carbon", prompt: "### SPRINT TURN-0 DISCOVERY RESULTS" }
+  );
+  assert.deepEqual(
+    [fromCarbonOmittedGear.model, fromCarbonOmittedGear.gear, fromCarbonOmittedGear.allowFamilySwitch, fromCarbonOmittedGear.baselineModel],
+    ["4 Neon", "HIGH", true, "4 Neon"]
+  );
+
   const reentrantNeonSlash = SprintDiscoveryCoalescer.resolveBlueprintFollowupRouting(
-    { sprint_id: "MC-1", kind: "impl", tier: "mechanical", model: "4 Carbon", gear: "MED" },
+    { sprint_id: "MC-1", kind: "impl", tier: "mechanical", model: "4 Carbon", gear: "HIGH" },
     { activeModel: "4 Neon", prompt: fromCarbonRecon.prompt }
   );
   assert.deepEqual(
@@ -566,8 +592,8 @@ test("test_resolveBlueprintFollowupRouting_neonSwitch", () => {
   );
 
   const quotaFallback = SprintDiscoveryCoalescer.resolveBlueprintFollowupRouting(
-    { sprint_id: "MC-Q", kind: "impl", tier: "mechanical", model: "4 Carbon", gear: "MED" },
-    { activeModel: "4 Carbon", neonQuotaExhausted: true, prompt: "[MED]\nResults" }
+    { sprint_id: "MC-Q", kind: "impl", tier: "mechanical", model: "4 Carbon", gear: "HIGH" },
+    { activeModel: "4 Carbon", neonQuotaExhausted: true, prompt: "[HIGH]\nResults" }
   );
   assert.deepEqual(
     [quotaFallback.tier, quotaFallback.model, quotaFallback.gear, quotaFallback.baselineModel],

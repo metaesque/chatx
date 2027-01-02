@@ -1555,3 +1555,15 @@
   true, baselineModel 4 Neon), and dispatched Turns 3..N mechanical batches on
   /neon med (4 Neon MED) while preserving Neon quota fallback and 2-strike
   Carbon HIGH repair escalation.
+
+## Sprint CLI-SHADOW-ROUTE - 2027-01-02
+
+- **Carbon-HIGH Turn-1 Recon & Neon Turn-2+ Guard (ModelTierExecutionHelper,
+  AttachCardController, SprintDiscoveryCoalescer, SprintController):** Updated
+  ModelTierExecutionHelper.RECON_ROUTING and AttachCardController discovery
+  seeds to 4 Carbon HIGH (/carbon high) while keeping baselineModel 4 Neon
+  unless tier is frontier, and hardened SprintDiscoveryCoalescer and
+  SprintController so Turn-2 Blueprint switches to /neon high (4 Neon HIGH,
+  allowFamilySwitch true) and Turns 3..N mechanical batches switch to /neon med
+  (4 Neon MED) even when an ATTACH discovery card explicitly passed model 4
+  Carbon on Turn 1.
