@@ -58,7 +58,7 @@ test("test_resolveWindowSpawn_same", () => {
 
 test("test_buildAttachRequest_recon", () => {
   const seedState = {
-    seedManifest: { sprint_id: "FAST-1", tier: "mechanical", model: "4 Neon" },
+    seedManifest: { sprint_id: "FAST-1", tier: "mechanical", model: "4 Carbon" },
     autonomyMode: "yolo",
     maxDiscoveryTurns: 1,
     gear: "MED",
@@ -68,10 +68,9 @@ test("test_buildAttachRequest_recon", () => {
       target: "window",
       spawn_mode: "right_docked_window",
       tier: "mechanical",
-      model: "4 Neon",
-      model_slug: "neon",
+      model: "4 Carbon",
+      model_slug: "4-carbon",
       allow_family_switch: true,
-      warmup_turn1: true,
       start_sprint_discovery: true,
       seed_discovery_state: seedState,
       focus_browser: false,
@@ -81,7 +80,7 @@ test("test_buildAttachRequest_recon", () => {
       shouldSend: true,
       fileSpecs: [{ name: "fast_1.txt", content: "# Pack" }],
       packName: "fast_1.txt",
-      prompt: "[MED]\nRecon prompt",
+      prompt: "/carbon med\nRecon prompt",
       sprintId: "FAST-1",
     }
   );
@@ -90,18 +89,24 @@ test("test_buildAttachRequest_recon", () => {
   assert.equal(msg.spawnMode, "right_docked_window");
   assert.equal(msg.gear, "MED");
   assert.equal(msg.tier, "mechanical");
-  assert.equal(msg.model, "4 Neon");
-  assert.equal(msg.modelSlug, "neon");
+  assert.equal(msg.model, "4 Carbon");
+  assert.equal(msg.modelSlug, "4-carbon");
   assert.equal(msg.allowFamilySwitch, true);
-  assert.equal(msg.warmupTurn1, true);
+  assert.equal(msg.warmupTurn1, false);
   assert.equal(msg.startSprintDiscovery, true);
   assert.equal(msg.sprintId, "FAST-1");
 
-  const msgOff = RelayAttachMapper.buildAttachRequest(
-    { target: "new", warmupTurn1: false },
+  const msgOptIn = RelayAttachMapper.buildAttachRequest(
+    { target: "new", warmup_turn1: true },
+    { gear: "MED", shouldSend: true, fileSpecs: [], packName: "p.txt", prompt: "Hi" }
+  );
+  assert.equal(msgOptIn.warmupTurn1, true);
+
+  const msgNonBool = RelayAttachMapper.buildAttachRequest(
+    { target: "new", warmup_turn1: "true" },
     { gear: "MED", shouldSend: false, fileSpecs: [], packName: "p.txt", prompt: "Hi" }
   );
-  assert.equal(msgOff.warmupTurn1, false);
+  assert.equal(msgNonBool.warmupTurn1, false);
 });
 
 test("test_flow_relayRightWindow", async () => {
@@ -132,14 +137,13 @@ test("test_flow_relayRightWindow", async () => {
                 spawn_mode: "right_docked_window",
                 gear: "MED",
                 tier: "mechanical",
-                model: "4 Neon",
-                model_slug: "neon",
+                model: "4 Carbon",
+                model_slug: "4-carbon",
                 allow_family_switch: true,
-                warmup_turn1: true,
                 sprint_id: "P26-WIN",
                 start_sprint_discovery: true,
                 pack_name: "p26_win.txt",
-                prompt: "[MED]\nFast Turn-1 Recon",
+                prompt: "/carbon med\nFast Turn-1 Recon",
                 file_specs: [],
               },
             },
@@ -161,9 +165,9 @@ test("test_flow_relayRightWindow", async () => {
   assert.equal(attachCalls[0].target, "window");
   assert.equal(attachCalls[0].spawnMode, "right_docked_window");
   assert.equal(attachCalls[0].tier, "mechanical");
-  assert.equal(attachCalls[0].model, "4 Neon");
+  assert.equal(attachCalls[0].model, "4 Carbon");
   assert.equal(attachCalls[0].allowFamilySwitch, true);
-  assert.equal(attachCalls[0].warmupTurn1, true);
+  assert.equal(attachCalls[0].warmupTurn1, false);
   assert.equal(receipts.length, 1);
   assert.equal(receipts[0].tabId, 99);
   assert.equal(receipts[0].sent, true);

@@ -1020,7 +1020,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - static restoreDunderIdentifiers(markdown = "") - Restores bold-corrupted Python dunders (**init** -> __init__) outside fences and inline code.
   - static sanitizeResponseMarkdown(markdown = "", opts = {}) - Runs attachment-chip line stripping and Python dunder restoration on serialized Markdown.
 
-### chatx/lib/javascript/mxy/chatx/ModelTierExecutionHelper.js (739 lines, 38,162 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestModelTierExecutionHelper.js))
+### chatx/lib/javascript/mxy/chatx/ModelTierExecutionHelper.js (746 lines, 41,221 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestModelTierExecutionHelper.js))
 
 - Class ModelTierExecutionHelper - Resolves 4-tier routing, KV affinity, escalation, quota fallback, and drift.
   - static slugifyModel(rawModel = "") - Normalizes a model label or ID into a canonical lowercase slug.
@@ -1311,7 +1311,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - static resolveState(turn, verdict, outsidePreText, tracker = null, restOpts = {}) - Resolves refusal-strike routing metadata for resolveTurnRecoverySpec.
   - static formatRetryDraft(cleanPrompt = "", emitTargetSentence = "", opts = {}) - Formats a same-model refusal recovery prompt for discovery, corpus, or code turns.
 
-### chatx/lib/javascript/mxy/chatx/RelayAttachMapper.js (100 lines, 4,199 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestRelayAttachMapper.js))
+### chatx/lib/javascript/mxy/chatx/RelayAttachMapper.js (100 lines, 4,144 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestRelayAttachMapper.js))
 
 - Summary: Maps claimed /composer-queue items into EXECUTE_ATTACH_WORKFLOW requests.
 - Class RelayAttachMapper - Resolves window geometry, model, and tier routing for new-chat relay items.
@@ -1503,7 +1503,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - static formatHandoffPackName(sprintId = "sprint", batchId = "next") - Formats a deterministic <= 20-char safe handoff pack_name strictly from sprintId and batchId.
   - static async spawnFreshChatAndContinue(ctrl) - Packs pruned active-batch sprint context (<=240 KB, >300 KB guarded) and spawns a fresh tab.
 
-### chatx/lib/javascript/mxy/chatx/SprintController.js (3431 lines, 213,479 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestSprintController.js) | Frozen Monolith: 0 net growth (ratchet <= 3765L))
+### chatx/lib/javascript/mxy/chatx/SprintController.js (3447 lines, 217,169 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestSprintController.js) | Frozen Monolith: 0 net growth (ratchet <= 3765L))
 
 - Summary: Autonomous full-lifecycle [SPRINT], [READ], & [SPRINT_UPDATE] state machine (gemx v1.8.0).
 - Class SprintController - Orchestrates autonomous Stage-0 discovery, safe-branch batch execution, and disk reconciliation.
@@ -1576,12 +1576,13 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - static buildSeedSprintState(manifest, { plan = null, prompt = "", gear = "", packName = "", fileSpecs = [], shouldSend = true } = {}) - Builds seedSprintState for direct EXECUTE_SPRINT_HANDOFF launch.
   - static async prepareRelayQueueItem(item = {}, bridge = null, opts = {}) - Normalizes and hydrates a claimed /composer-queue sprint item.
 
-### chatx/lib/javascript/mxy/chatx/SprintDiscoveryCoalescer.js (653 lines, 27,923 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestSprintDiscoveryCoalescer.js))
+### chatx/lib/javascript/mxy/chatx/SprintDiscoveryCoalescer.js (718 lines, 31,303 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestSprintDiscoveryCoalescer.js))
 
 - Class SprintDiscoveryCoalescer - Coalesces SprintController READ and PROBE discovery turns into single-pack POST /probe calls.
   - static clampTurnNumber(rawTurn, fallback = 1) - Clamps rawTurn to a positive integer >= 1 using fallback when invalid.
   - static resolveTurnNumber(blocks = [], turns = [], fallback = 1) - Resolves a positive 1-indexed turn number across capture blocks, turns, or fallback.
-  - static stripLeadingGearHeader(rawReply = "") - Strips a leading [HIGH|MED|LOW|NONE] gear line from formatted reply text.
+  - static stripLeadingGearHeader(rawReply = "") - Strips a leading slash model header or [XHIGH|HIGH|MED|LOW|NONE] gear line from reply text.
+  - static resolveBlueprintFollowupRouting(seed = {}, opts = {}) - Resolves Turn-2 Blueprint discovery follow-up routing switching Carbon-T1 Recon to 4 Neon HIGH.
   - static resolveNextFilePadId(guardOrLedger = null) - Resolves next monotonic F{n} file-pad ID from compactionGuard or ledger, defaulting to F1.
   - static ownsYoloTab(ctrl, turns = null) - Returns true when ctrl owns an active or Turn-0 YOLO sprint plan or Stage-0 seed on the tab.
   - static countConsecutiveReadTurns(turns = [], currentBlocks = null) - Counts contiguous trailing pure discovery READ turns across turns and optional currentBlocks.
@@ -2063,7 +2064,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - async executeScript(tabId, injectSpec, opts = {}) - Dispatches a 1-in-flight 4s timeout-guarded chrome.scripting.executeScript call on tabId.
   - async tickHeartbeatTab(tabId, payload, opts = {}) - Dispatches a heartbeat tick unless tabId is in-flight or hung, classifying closed tabs.
 
-### chatx/lib/javascript/mxy/chatx/TabPickerSeeder.js (652 lines, 35,175 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestTabPickerSeeder.js))
+### chatx/lib/javascript/mxy/chatx/TabPickerSeeder.js (664 lines, 35,798 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestTabPickerSeeder.js))
 
 - Summary: Coordinates MAIN-world model+thinking picker sync and unconditional paused handoff seeding.
 - Class TabPickerSeeder - Coordinates MAIN-world model+thinking picker sync and unconditional paused handoff seeding.
@@ -2072,7 +2073,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - static async preWakeDiscoveryTab(tabId, opts = {}) - Pre-attaches CDP focus keep-awake (screencast off by default) and arms sleep bridge.
   - static normalizeModelPrefix(rawModel = "") - Normalizes leading Gemini version prefixes and hyphens into a canonical family label.
   - static normalizePickerResult(rawRes = {}) - Normalizes MAIN-world model and thinking picker output without coercing unverified UI.
-  - static resolvePickerRequest(msg = {}, seedState = null) - Resolves explicit or 4-Neon default model, tier, gear, and family-switch routing.
+  - static resolvePickerRequest(msg = {}, seedState = null) - Resolves explicit or Turn-1 Carbon Recon / 4-Neon default picker routing.
   - static buildPickerPayload(msg = {}, seedState = null) - Builds a normalized MAIN-world picker execution payload from a request message.
   - static resetPickerMutex() - Resets the cross-tab FIFO picker mutex, default IPC guard, and verified tab cache.
   - static async syncTabPicker(tabId, msg = {}, scriptingApi = globalThis.chrome?.scripting, opts = {}) - Synchronizes target model and thinking level in tabId via MAIN-world picker runtime.
@@ -2145,7 +2146,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - settleTurn(ctx = {}) - Finalizes completed_at_ms, scrapes live picker model/gear, and caches by chat/turn.
   - getTurnTelemetry(chatId = "", turnIndex = 1) - Retrieves cached settled turn telemetry for (chatId, turnIndex) or null when absent.
 
-### chatx/lib/javascript/mxy/chatx/WarmupHandshakeHelper.js (369 lines, 16,148 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestWarmupHandshakeHelper.js))
+### chatx/lib/javascript/mxy/chatx/WarmupHandshakeHelper.js (380 lines, 16,470 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestWarmupHandshakeHelper.js))
 
 - Summary: Opt-in Turn-1 '/neon low' READY warm-up handshake helper for Autonomous
 - Class WarmupHandshakeHelper - Coordinates opt-in Turn-1 warm-up checkbox UI, launch plans, and WARMING_TAB promotion.

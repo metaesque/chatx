@@ -1,5 +1,5 @@
 # WORKSPACE INVENTORY: projects
-Scope: chatx | Listed Files: 340 (6.85M) | Collapsed Cache Dirs: 1 (32 files)
+Scope: chatx | Listed Files: 340 (6.87M) | Collapsed Cache Dirs: 1 (32 files)
 
 ## chatx (9 files, 16.3K)
 - .gitignore | 482B 36L
@@ -24,15 +24,15 @@ Scope: chatx | Listed Files: 340 (6.85M) | Collapsed Cache Dirs: 1 (32 files)
 - prompts_catalog.json | 129.8K 448L | json:dict(schema_version,catalog_sha12,prompts,+2)
 - [cache/archive] handoffs/ | 32 files, 463.5K (collapsed)
 
-## chatx/docs (9 files, 439.6K)
+## chatx/docs (9 files, 440.6K)
 - AGENTS.md | 4.3K 67L
-- CHANGELOG.md | 92.9K 1542L
+- CHANGELOG.md | 93.7K 1557L
 - CLI.md | 3.6K 79L
 - DECISIONS.md | 6.7K 112L
 - DESIGN.md | 3.4K 54L
 - IMPLEMENTATION.md | 2.2K 34L
 - INSTALL_FRIENDS.md | 3.2K 87L
-- INTERFACE.md | 321.9K 2749L
+- INTERFACE.md | 322.1K 2750L
 - ROADMAP.md | 1.4K 26L
 
 ## chatx/ext (5 files, 119.5K)
@@ -42,7 +42,7 @@ Scope: chatx | Listed Files: 340 (6.85M) | Collapsed Cache Dirs: 1 (32 files)
 - portal_grant.html | 1.4K 18L
 - portal_grant.js | 3.2K 79L | fn:initPortalGrantPage
 
-## chatx/lib/javascript/mxy/chatx (116 files, 2.69M)
+## chatx/lib/javascript/mxy/chatx (116 files, 2.70M)
 - ArchiveHudController.js | 17.9K 419L | ✓test; cls:ArchiveHudController(15m:getStyles,formatToggleLabel,formatHarvestLabel,mountRailControls,syncRailState,loadPersistentSetting,setArchiveEnabled,toggleArchiveEnabled,+7)
 - AttachCardController.js | 46.0K 749L | ✓test; cls:AttachCardController(19m:syncPathScope,hasAutoEvaluated,markEvaluated,setChainCount,resetChainCount,formatCompanionSummary,parseBlockAttachInfo,formatPrimaryButtonLabel,+11)
 - AttachmentMimeNormalizer.js | 5.7K 160L | ✓test; cls:AttachmentMimeNormalizer(7m:binaryMimeForPath,isBinaryPath,isTextPath,isBinarySpec,normalizeMimeType,normalizeSpec,normalizeFileSpecs)
@@ -90,7 +90,7 @@ Scope: chatx | Listed Files: 340 (6.85M) | Collapsed Cache Dirs: 1 (32 files)
 - LiveUiSelfTestRunner.js | 14.5K 305L | ✓test; cls:LiveUiSelfTestRunner(6m:runFromHud,runAll,checkModelLevelRoundTrip,checkShowThinkingReveal,checkDraftAndChipStageRestore,checkTurnSidebarIdentity)
 - ManifestPermissionValidator.js | 4.1K 102L | ✓test; cls:ManifestPermissionValidator(4m:findDisallowedOptionalPermissions,findDisallowedHostPermissions,findInvalidOptionalHostPermissions,validateManifest)
 - MarkdownTurnSanitizer.js | 8.2K 205L | ✓test; cls:MarkdownTurnSanitizer(6m:isAttachmentChipElement,stripAttachmentChipNodes,formatInlineBold,stripAttachmentChipLines,restoreDunderIdentifiers,sanitizeResponseMarkdown)
-- ModelTierExecutionHelper.js | 37.3K 739L | ✓test; cls:ModelTierExecutionHelper(16m:slugifyModel,extractModelFamily,normalizeTier,normalizeGear,parseHomeRowHeader,formatGearTag,applyGearTagToPrompt,formatSlashHeader,+8)
+- ModelTierExecutionHelper.js | 40.3K 746L | ✓test; cls:ModelTierExecutionHelper(16m:slugifyModel,extractModelFamily,normalizeTier,normalizeGear,parseHomeRowHeader,formatGearTag,applyGearTagToPrompt,formatSlashHeader,+8)
 - PortalFormAssistOverlay.js | 20.7K 369L | ✓test; cls:PortalFormAssistOverlay(7m:countWords,evaluateBudget,getStyles,copyValue,mountOverlay,unmountOverlay,getInjectedOverlayFn)
 - PortalFormBridgeRouter.js | 23.1K 525L | ✓test; cls:PortalFormBridgeRouter(14m:isExternalPortalUrl,toOriginPattern,ensureOriginPermission,install,linkPortalToGemini,getLink,pruneTabLink,listOpenPortalTabs,+6)
 - PortalFormFiller.js | 19.4K 390L | ✓test; cls:PortalFormFiller(8m:isBlockedTarget,isCopyOnlyWidget,findControl,applyNativeValue,fillField,fillFields,undoFill,getInjectedFillerFn)
@@ -106,7 +106,7 @@ Scope: chatx | Listed Files: 340 (6.85M) | Collapsed Cache Dirs: 1 (32 files)
 - QuotaMonitorService.js | 29.8K 735L | ✓test; cls:QuotaMonitorService(16m:formatRolloverAlarmName,parseRolloverAlarmName,bindChromeApi,initialize,recordTabSlot,getSnapshot,getStatusPayload,loadCachedSnapshots,+8)
 - ReadCardController.js | 32.3K 707L | ✓test; cls:ReadCardController(16m:buildStagedPackKey,setActiveSprintScope,getStagedTurnSpecs,markStagedTurnSpecsCommitted,syncPathScope,hasAutoEvaluated,markEvaluated,parseBlockReadInfo,+8)
 - RefusalStrikeLedger.js | 14.1K 307L | ✓test; cls:RefusalStrikeLedger(16m:getRetryDelayMs,getStrike1Routing,computeJitteredBackoffMs,isRefusalText,isWipedH1Stub,isStage0Discovery,isCorpusContext,isRefusalTurn,+8)
-- RelayAttachMapper.js | 4.1K 100L | ✓test; cls:RelayAttachMapper(3m:isNewChatTarget,resolveWindowSpawn,buildAttachRequest)
+- RelayAttachMapper.js | 4.0K 100L | ✓test; cls:RelayAttachMapper(3m:isNewChatTarget,resolveWindowSpawn,buildAttachRequest)
 - ResponseActionBarController.js | 6.6K 168L | ✓test; cls:ResponseActionBarController(5m:shouldDecorateTurn,resolveBarHost,copyTurnAction,decorateTurn,decorateTurns)
 - RetryDraftFormatter.js | 7.1K 168L | ✓test; cls:RetryDraftFormatter(7m:isCannedErrorText,stripCannedErrorLines,hasUnclosedModeBTag,isShortWipedStub,formatFailureReason,formatPhaseTarget,buildRetryDraft)
 - RetryFileSpecRelay.js | 9.2K 245L | ✓test; cls:RetryFileSpecRelay(5m:normalizeFileSpecs,collectCandidateSpecs,buildAbortedRetryForwardOpts,resolveForController,forwardToStep)
@@ -119,9 +119,9 @@ Scope: chatx | Listed Files: 340 (6.85M) | Collapsed Cache Dirs: 1 (32 files)
 - SprintBatchTableView.js | 12.5K 266L | ✓test; cls:SprintBatchTableView(6m:getStyles,recordBatchRouting,formatModelLabel,resolveBatchRowVisualState,resolveBatchRowRouting,buildPlanBatchesTable)
 - SprintCompletionAutomator.js | 24.5K 473L | ✓test; cls:SprintCompletionAutomator(14m:formatCanonicalTitle,extractChatId,isCompletionStatus,isCleanCompletedWorker,loadSettings,setAutoCloseCleanWorkers,renameChatInSidebar,syncTitleForSprint,+6)
 - SprintContextGate.js | 32.6K 718L | ✓test; cls:SprintContextGate(16m:computeByteCeilingHint,hasExplicitDataOnlyContextBypass,isDataOnlyContext,buildSeedPackFiles,collectPriorBatchFiles,buildHandoffPackFiles,resolveMonotonicTurnCount,isOverContextGate,+8)
-- SprintController.js | 208.5K 3431L | ✓test; cls:SprintController(52m:createDefaultState,isBusyStatus,isPausedStatus,isHaltedStatus,isActiveOrPausedStatus,resolveStage4Scope,buildStagedPromptToken,recordStagedComposerPrompt,+44)
+- SprintController.js | 212.1K 3447L | ✓test; cls:SprintController(52m:createDefaultState,isBusyStatus,isPausedStatus,isHaltedStatus,isActiveOrPausedStatus,resolveStage4Scope,buildStagedPromptToken,recordStagedComposerPrompt,+44)
 - SprintCorpusWaveHydrator.js | 19.8K 439L | ✓test; cls:SprintCorpusWaveHydrator(10m:extractStandaloneSprintJson,detectPreSeededManifest,toBinaryFileSpec,partitionBatchInputEntries,prunePriorBatchInputSpecs,filterPendingBatchInputs,hydrateSpecsForTransport,hydrateBatchInputSpecs,+2)
-- SprintDiscoveryCoalescer.js | 27.3K 653L | ✓test; cls:SprintDiscoveryCoalescer(12m:clampTurnNumber,resolveTurnNumber,stripLeadingGearHeader,resolveNextFilePadId,ownsYoloTab,countConsecutiveReadTurns,appendReadConvergenceNudge,collectTurnDiscovery,+4)
+- SprintDiscoveryCoalescer.js | 30.6K 718L | ✓test; cls:SprintDiscoveryCoalescer(13m:clampTurnNumber,resolveTurnNumber,stripLeadingGearHeader,resolveBlueprintFollowupRouting,resolveNextFilePadId,ownsYoloTab,countConsecutiveReadTurns,appendReadConvergenceNudge,+5)
 - SprintDuplicateLaunchGuard.js | 20.6K 413L | ✓test; cls:SprintDuplicateLaunchGuard(12m:classifySprintStatus,parseTabId,extractAttachSprintId,collectStatusRecords,evaluateLaunchSync,evaluateLaunch,focusRunningTab,clearAttachGuardState,+4)
 - SprintEntropyBatchAdvisor.js | 14.3K 271L | ✓test; cls:SprintEntropyBatchAdvisor(11m:supportsHeadroomHeader,formatHeadroomTag,resolveValidatorFileCap,estimateEntryOutputBytes,calibrateBatch,partitionKLeafBatches,validateSingleShotSplit,injectStreamDropAdvisory,+3)
 - SprintExecutionGatekeeper.js | 47.9K 661L | ✓test; cls:SprintExecutionGatekeeper(16m:resolveBridgeProvenance,resetBatchGateProgress,evaluateIncompleteBatchFiles,verifyProjectTestReceipts,stampDiscoveryBlocks,recordBatchAppliedBlocks,updateBatchTestBlockBadges,handleFailedTestGate,+8)
@@ -152,12 +152,12 @@ Scope: chatx | Listed Files: 340 (6.85M) | Collapsed Cache Dirs: 1 (32 files)
 - StagePayloadNormalizer.js | 7.9K 197L | ✓test; cls:StagePayloadNormalizer(6m:isNewTabTarget,isAutomatedSprintTurn,extractBurstClaimOpts,normalize,buildInlineStageFlags,buildStagePayload)
 - StreamLockAutoPolicy.js | 13.0K 347L | ✓test; cls:StreamLockAutoPolicy(9m:bindCollaborators,isActiveYoloEntry,countYoloSprintsBySlot,evaluateTriggers,setManualEnabled,setManualOverride,evaluate,sync,+1)
 - TabPaceIpcGuard.js | 15.6K 288L | ✓test; cls:TabPaceIpcGuard(12m:createBreaker,getShared,resetShared,bindContext,shouldSkipTick,resetTab,clearTab,getTabState,+4)
-- TabPickerSeeder.js | 34.4K 652L | ✓test; cls:TabPickerSeeder(12m:getMainWorldPickerRunner,getMainWorldWakeBridgeRunner,preWakeDiscoveryTab,normalizeModelPrefix,normalizePickerResult,resolvePickerRequest,buildPickerPayload,resetPickerMutex,+4)
+- TabPickerSeeder.js | 35.0K 664L | ✓test; cls:TabPickerSeeder(12m:getMainWorldPickerRunner,getMainWorldWakeBridgeRunner,preWakeDiscoveryTab,normalizeModelPrefix,normalizePickerResult,resolvePickerRequest,buildPickerPayload,resetPickerMutex,+4)
 - TabTelemetryReporter.js | 9.4K 224L | ✓test; cls:TabTelemetryReporter(8m:sampleJsHeap,cleanText,collectSnapshot,buildStatusQueryExtras,emitHeartbeat,formatWindowLine,formatDotTooltip,applyDotTooltip)
 - TurnAndThoughtInspector.js | 42.1K 765L | ✓test; cls:TurnAndThoughtInspector(14m:filterTopLevelElements,parseCompactSizeBytes,extractCleanText,expandUserPromptIfCollapsed,hasBottomActionBar,detectExplicitTurnError,extractUserAttachmentMeta,extractUserAttachmentNames,+6)
 - TurnArchiveBadgeController.js | 9.7K 223L | ✓test; cls:TurnArchiveBadgeController(11m:getStyles,extractChatId,syncScope,hydrateFromPayload,markSaving,markArchived,setDriftState,getTurnStatus,+3)
 - TurnTelemetryTracker.js | 18.2K 417L | ✓test; cls:TurnTelemetryTracker(10m:forContext,extractChatId,normalizeModelSlug,normalizeGear,scrapeLivePicker,markStaged,markSent,markFirstChunk,+2)
-- WarmupHandshakeHelper.js | 15.8K 369L | ✓test; cls:WarmupHandshakeHelper(9m:resolveWarmupFlag,mountWarmupCheckbox,extractKvPadTrailer,stripKvPadTrailer,buildWarmupTurn1Prompt,buildWarmupLaunchPlan,isChatIdMounted,initWarmingTabState,+1)
+- WarmupHandshakeHelper.js | 16.1K 380L | ✓test; cls:WarmupHandshakeHelper(9m:resolveWarmupFlag,mountWarmupCheckbox,extractKvPadTrailer,stripKvPadTrailer,buildWarmupTurn1Prompt,buildWarmupLaunchPlan,isChatIdMounted,initWarmingTabState,+1)
 - WindowBoundsController.js | 15.6K 381L | ✓test; cls:WindowBoundsController(13m:normalizeSpawnMode,sanitizeBounds,formatBoundsSummary,buildWindowUpdateOptions,applyWindowBoundsUpdate,loadPreferences,savePreferences,setSpawnMode,+5)
 
 ## chatx/lib/javascript/mxy/chatx/dom (2 files, 18.2K)
@@ -280,7 +280,7 @@ Scope: chatx | Listed Files: 340 (6.85M) | Collapsed Cache Dirs: 1 (32 files)
 - TestLiveUiSelfTestRunner.js | 8.2K 188L
 - TestManifestPermissionValidator.js | 4.7K 150L
 - TestMarkdownTurnSanitizer.js | 3.5K 86L
-- TestModelTierExecutionHelper.js | 32.8K 740L
+- TestModelTierExecutionHelper.js | 33.7K 743L
 - TestPortalFormAssistOverlay.js | 8.4K 220L
 - TestPortalFormBridgeRouter.js | 12.4K 323L
 - TestPortalFormFiller.js | 9.5K 238L | cls:FakeEvent,FakeInput,+2
@@ -296,7 +296,7 @@ Scope: chatx | Listed Files: 340 (6.85M) | Collapsed Cache Dirs: 1 (32 files)
 - TestQuotaMonitorService.js | 24.8K 731L
 - TestReadCardController.js | 28.2K 743L | cls:MemSessionStore
 - TestRefusalStrikeLedger.js | 10.0K 227L
-- TestRelayAttachMapper.js | 6.6K 182L
+- TestRelayAttachMapper.js | 6.8K 186L
 - TestResponseActionBarController.js | 3.6K 99L
 - TestRetryDraftFormatter.js | 7.1K 171L
 - TestRetryFileSpecRelay.js | 5.6K 137L
@@ -310,7 +310,7 @@ Scope: chatx | Listed Files: 340 (6.85M) | Collapsed Cache Dirs: 1 (32 files)
 - TestSprintCompletionAutomator.js | 12.9K 370L | cls:FakeObserver
 - TestSprintContextGate.js | 36.7K 747L
 - TestSprintController.js | 84.5K 1778L | cls:Sprint2cR2ErrorStreamDraftSuite
-- TestSprintControllerDiscoveryAndQuota.js | 25.4K 724L
+- TestSprintControllerDiscoveryAndQuota.js | 26.6K 716L
 - TestSprintControllerLedgerAndYolo.js | 19.4K 609L
 - TestSprintControllerLoopAndBlocks.js | 15.6K 476L
 - TestSprintControllerQuarantineAndGate.js | 18.3K 591L
@@ -318,7 +318,7 @@ Scope: chatx | Listed Files: 340 (6.85M) | Collapsed Cache Dirs: 1 (32 files)
 - TestSprintControllerStabilization.js | 29.4K 743L
 - TestSprintControllerThinkingAndSend.js | 31.6K 672L
 - TestSprintCorpusWaveHydrator.js | 10.2K 267L
-- TestSprintDiscoveryCoalescer.js | 20.0K 533L
+- TestSprintDiscoveryCoalescer.js | 22.2K 583L
 - TestSprintDuplicateLaunchGuard.js | 8.1K 217L
 - TestSprintEntropyBatchAdvisor.js | 6.5K 172L
 - TestSprintExecutionGatekeeper.js | 66.9K 1259L | cls:Sprint2cR3ConfigAndRootStage4MappingSuite,Sprint2cR4GatekeeperAndBadgeStateSuite,+2
@@ -349,12 +349,12 @@ Scope: chatx | Listed Files: 340 (6.85M) | Collapsed Cache Dirs: 1 (32 files)
 - TestStagePayloadNormalizer.js | 9.2K 243L
 - TestStreamLockAutoPolicy.js | 7.6K 236L
 - TestTabPaceIpcGuard.js | 6.5K 193L
-- TestTabPickerSeeder.js | 30.8K 742L
+- TestTabPickerSeeder.js | 31.1K 747L
 - TestTabTelemetryReporter.js | 4.8K 141L
 - TestTurnAndThoughtInspector.js | 42.1K 1014L | cls:Batch2cTurnWeakMapCacheSuite
 - TestTurnArchiveBadgeController.js | 4.8K 143L
 - TestTurnTelemetryTracker.js | 10.7K 285L
-- TestWarmupHandshakeHelper.js | 11.4K 275L
+- TestWarmupHandshakeHelper.js | 11.8K 279L
 - TestWindowBoundsController.js | 10.0K 314L
 
 ## chatx/tests/javascript/mxy/chatx/dom (2 files, 6.3K)

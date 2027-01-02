@@ -10,6 +10,9 @@ import { findJsDocViolationsInSource } from "../../../../bin/check_chatx.js";
 test("test_resolveWarmupFlag_defaults", () => {
   assert.equal(WarmupHandshakeHelper.resolveWarmupFlag({}), false);
   assert.equal(WarmupHandshakeHelper.resolveWarmupFlag({ target: "new" }), false);
+  assert.equal(WarmupHandshakeHelper.resolveWarmupFlag({ target: "new", warmup_turn1: "true" }), false);
+  assert.equal(WarmupHandshakeHelper.resolveWarmupFlag({ target: "new", warmupTurn1: 1 }), false);
+  assert.equal(WarmupHandshakeHelper.resolveWarmupFlag({ target: "new" }, { warmupTurn1: "yes" }), false);
   assert.equal(WarmupHandshakeHelper.resolveWarmupFlag({ directive: { target: "new" }, draftWarmUp: false }), false);
   assert.equal(WarmupHandshakeHelper.resolveWarmupFlag({ target: "current", warmup_turn1: true }), false);
   assert.equal(WarmupHandshakeHelper.resolveWarmupFlag({ warmup_turn1: true }, {}, false), false);
@@ -150,10 +153,10 @@ test("test_initWarmingTabState_seed", () => {
   };
   const res = WarmupHandshakeHelper.initWarmingTabState(ctrl, {
     warmupPending: {
-      prompt: "[MED]\nRecon prompt",
+      prompt: "/carbon med\nRecon prompt",
       fileSpecs: [{ name: "mvip.txt", content: "x" }],
       gear: "MED",
-      model: "4 Neon",
+      model: "4 Carbon",
       shouldSend: true,
       startSprintDiscovery: true,
       seedDiscoveryState: { seedManifest: { sprint_id: "SP-W", max_discovery_turns: 2 }, autonomyMode: "yolo" },
@@ -161,6 +164,7 @@ test("test_initWarmingTabState_seed", () => {
   });
   assert.equal(res.ok, true);
   assert.equal(ctrl.state.status, "WARMING_TAB");
+  assert.equal(ctrl.state.baselineModel, "4 Neon");
   assert.equal(ctrl.state.discoveryTurnCount, 0);
   assert.equal(ctrl.state.maxDiscoveryTurns, 2);
   assert.equal(res.initialStep.kind, "WAIT_STREAM");

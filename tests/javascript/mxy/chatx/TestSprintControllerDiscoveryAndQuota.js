@@ -379,16 +379,18 @@ test("test_startSeedDiscovery_readProbeAndComplete", async () => {
 
   assert.equal(ctrl.state.status, SprintController.STATUS.COMPLETED);
   assert.equal(ctrl.state.seedManifest, null);
+  assert.equal(ctrl.state.baselineModel, "4 Neon");
+  assert.equal(ctrl.state.activeModel, "4 Neon");
+  assert.deepEqual([harness.sentMessages[0].model, harness.sentMessages[0].gear, harness.sentMessages[0].allowFamilySwitch], ["4 Carbon", "MED", true]);
+  assert.match(harness.sentMessages[0].prompt, /^\/carbon med\n/);
+  assert.deepEqual([harness.sentMessages[1].model, harness.sentMessages[1].gear, harness.sentMessages[1].tier, harness.sentMessages[1].allowFamilySwitch], ["4 Neon", "HIGH", "standard", true]);
+  assert.match(harness.sentMessages[1].prompt, /^\/neon high\n/);
+  assert.deepEqual([harness.sentMessages[2].model, harness.sentMessages[2].gear, harness.sentMessages[2].tier], ["4 Neon", "MED", "mechanical"]);
+  assert.match(harness.sentMessages[2].prompt, /^\/neon med\n/);
   assert.ok(ctrl.state.sprintStartedAtEpoch > 0);
   assert.ok(ctrl.state.batchStartedAtEpoch > 0);
   assert.equal(
-    ledgerOps.some(
-      (op) =>
-        op.op === "register" &&
-        op.sprintId === "seed-lifecycle-sprint" &&
-        op.manifestTurnNumber === 2 &&
-        op.status === "RUNNING"
-    ),
+    ledgerOps.some((op) => op.op === "register" && op.sprintId === "seed-lifecycle-sprint" && op.manifestTurnNumber === 2 && op.status === "RUNNING"),
     true
   );
   assert.equal(
@@ -396,22 +398,13 @@ test("test_startSeedDiscovery_readProbeAndComplete", async () => {
     true
   );
   assert.equal(readRequests.length, 1);
-  assert.deepEqual(readRequests[0].files, [
-    "chatx/lib/javascript/mxy/chatx/GemxConfig.js",
-    "Makefile",
-  ]);
+  assert.deepEqual(readRequests[0].files, ["chatx/lib/javascript/mxy/chatx/GemxConfig.js", "Makefile"]);
   assert.equal(probeRequests.length, 1);
   assert.match(probeRequests[0].rawText, /cmd: git status -sb/);
-
   assert.match(harness.sentMessages[1].prompt, /ROUND `1` OF `2` · `1` REMAINING/);
   assert.match(harness.sentMessages[1].prompt, /Workspace File Results/);
   assert.match(harness.sentMessages[1].prompt, /## main\.\.\.origin\/main/);
-
-  assert.deepEqual(ctrl.state.plan.context_files, [
-    "WORKSPACE_INVENTORY.md",
-    "chatx/lib/javascript/mxy/chatx/GemxConfig.js",
-  ]);
-
+  assert.deepEqual(ctrl.state.plan.context_files, ["WORKSPACE_INVENTORY.md", "chatx/lib/javascript/mxy/chatx/GemxConfig.js"]);
   assert.equal(completeSprintCalls.length, 1);
   assert.equal(completeSprintCalls[0].sprintId, "seed-lifecycle-sprint");
   assert.equal(completeSprintCalls[0].manualActions.length, 3);
@@ -578,15 +571,22 @@ test("test_resolveOutboundTierRouting_neon2Strike", async () => {
     title: "Routine Impl Seed",
     kind: "impl",
     target_projects: ["chatx"],
-    objective: "Recon and Blueprint on 4 Neon HIGH",
+    objective: "Recon on Carbon MED, Blueprint on Neon HIGH",
   };
   const reconRoute = ctrl._resolveOutboundTierRouting({
-    prompt: "[HIGH]\nRun Turn-1 Recon",
+    prompt: "[MED]\nRun Turn-1 Recon",
     outboundKind: "seed_plan",
   });
-  assert.equal(reconRoute.tier, "standard");
-  assert.equal(reconRoute.model, "4 Neon");
-  assert.equal(reconRoute.gear, "HIGH");
+  assert.deepEqual([reconRoute.tier, reconRoute.model, reconRoute.gear, reconRoute.allowFamilySwitch], ["mechanical", "4 Carbon", "MED", true]);
+  assert.match(reconRoute.prompt, /^\/carbon med\n/);
+
+  ctrl.state.activeModel = "4 Carbon";
+  const bpRoute = ctrl._resolveOutboundTierRouting({
+    prompt: "[MED]\nDiscovery results",
+    outboundKind: "discovery_followup",
+  });
+  assert.deepEqual([bpRoute.tier, bpRoute.model, bpRoute.gear, bpRoute.allowFamilySwitch, ctrl.state.baselineModel], ["standard", "4 Neon", "HIGH", true, "4 Neon"]);
+  assert.match(bpRoute.prompt, /^\/neon high\n/);
 
   ctrl.state.activeModel = "4 Neon";
   ctrl.state.seedManifest = null;
@@ -608,9 +608,8 @@ test("test_resolveOutboundTierRouting_neon2Strike", async () => {
     prompt: "[MED]\nBuild A",
     outboundKind: "batch_step",
   });
-  assert.equal(medBatch.tier, "mechanical");
-  assert.equal(medBatch.model, "4 Neon");
-  assert.equal(medBatch.gear, "MED");
+  assert.deepEqual([medBatch.tier, medBatch.model, medBatch.gear], ["mechanical", "4 Neon", "MED"]);
+  assert.match(medBatch.prompt, /^\/neon med\n/);
 
   ctrl.state.plan.currentBatchIndex = 1;
   const highBatch = ctrl._resolveOutboundTierRouting({
@@ -618,9 +617,7 @@ test("test_resolveOutboundTierRouting_neon2Strike", async () => {
     prompt: "[HIGH]\nBuild SM",
     outboundKind: "batch_step",
   });
-  assert.equal(highBatch.tier, "standard");
-  assert.equal(highBatch.model, "4 Neon");
-  assert.equal(highBatch.gear, "HIGH");
+  assert.deepEqual([highBatch.tier, highBatch.model, highBatch.gear], ["standard", "4 Neon", "HIGH"]);
 
   ctrl.state.plan.currentBatchIndex = 0;
   ctrl.state.inQuarantineRepair = true;
@@ -630,9 +627,7 @@ test("test_resolveOutboundTierRouting_neon2Strike", async () => {
     prompt: "[MED]\nFix 422 strike 1",
     outboundKind: "quarantine_repair",
   });
-  assert.equal(strike1.tier, "mechanical");
-  assert.equal(strike1.model, "4 Neon");
-  assert.equal(strike1.gear, "MED");
+  assert.deepEqual([strike1.tier, strike1.model, strike1.gear], ["mechanical", "4 Neon", "MED"]);
 
   ctrl.state.inQuarantineRepair = false;
   ctrl.state.inTestRepair = true;
@@ -642,9 +637,7 @@ test("test_resolveOutboundTierRouting_neon2Strike", async () => {
     prompt: "[MED]\nFix test after 422 strike",
     outboundKind: "test_repair",
   });
-  assert.equal(strike2Combined.tier, "frontier");
-  assert.equal(strike2Combined.model, "4 Carbon");
-  assert.equal(strike2Combined.gear, "HIGH");
+  assert.deepEqual([strike2Combined.tier, strike2Combined.model, strike2Combined.gear], ["frontier", "4 Carbon", "HIGH"]);
   assert.match(strike2Combined.prompt, /^\[HIGH\]\n/);
 
   ctrl.state.inTestRepair = false;
@@ -656,9 +649,7 @@ test("test_resolveOutboundTierRouting_neon2Strike", async () => {
     prompt: "[MED]\nBuild under Neon lock",
     outboundKind: "batch_step",
   });
-  assert.equal(quotaLocked.tier, "frontier");
-  assert.equal(quotaLocked.model, "4 Carbon");
-  assert.equal(quotaLocked.gear, "HIGH");
+  assert.deepEqual([quotaLocked.tier, quotaLocked.model, quotaLocked.gear], ["frontier", "4 Carbon", "HIGH"]);
 });
 
 test("test_seedDiscoveryFromLaunch_sprintLock", async () => {
@@ -689,7 +680,8 @@ test("test_seedDiscoveryFromLaunch_sprintLock", async () => {
   const ctrl = new SprintController({ bridge, injector: new PromptAttachmentInjector({ bridge, sessionStore: null }), runtimeMessenger: harness.runtimeMessenger, sessionStore: null, getTurns: () => harness.turns, getLedger: harness.getLedger, sleepFn: async () => {} });
   await ctrl.startSeedDiscovery({ sprint_id: "HOSTMON-INIT", title: "Host Monitor Init", target_projects: ["qs"], objective: "Inspect Makefile and build HostMon.", autonomy_mode: "yolo", max_discovery_turns: 2 });
   assert.equal(ctrl.state.status, SprintController.STATUS.COMPLETED);
-  assert.match(harness.sentMessages[1].prompt, /^\[HIGH\]\n# HOSTMON-INIT\nAuthoritative sprint_id: HOSTMON-INIT /);
+  assert.match(harness.sentMessages[1].prompt, /^\/neon high\n# HOSTMON-INIT\nAuthoritative sprint_id: HOSTMON-INIT /);
+  assert.match(harness.sentMessages[2].prompt, /^\/neon med\n/);
   assert.deepEqual([ctrl.state.plan.sprint_id, ctrl.state.plan.sprintId, completeCalls[0]?.sprintId], ["HOSTMON-INIT", "HOSTMON-INIT", "HOSTMON-INIT"]);
   const regOp = ledgerOps.find((op) => op.op === "register");
   assert.deepEqual([regOp?.sprintId, regOp?.manifest?.sprint_id], ["HOSTMON-INIT", "HOSTMON-INIT"]);

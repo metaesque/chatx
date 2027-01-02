@@ -112,54 +112,46 @@ test("test_resolveBatchRouting_fourTierLadder", () => {
 
 test("test_resolveBatchRouting_explicitOverrides", () => {
   const bareHigh = ModelTierExecutionHelper.resolveBatchRouting({ gear: "HIGH" });
-  assert.equal(bareHigh.tier, "standard");
-  assert.equal(bareHigh.model, "4 Neon");
-  assert.equal(bareHigh.gear, "HIGH");
+  assert.deepEqual([bareHigh.tier, bareHigh.model, bareHigh.gear], ["standard", "4 Neon", "HIGH"]);
 
   const bareMed = ModelTierExecutionHelper.resolveBatchRouting({ gear: "MED" });
-  assert.equal(bareMed.tier, "mechanical");
-  assert.equal(bareMed.model, "4 Neon");
-  assert.equal(bareMed.gear, "MED");
+  assert.deepEqual([bareMed.tier, bareMed.model, bareMed.gear], ["mechanical", "4 Neon", "MED"]);
 
   const bareXhigh = ModelTierExecutionHelper.resolveBatchRouting({ gear: "XHIGH" });
-  assert.equal(bareXhigh.tier, "frontier");
-  assert.equal(bareXhigh.model, "4 Carbon");
-  assert.equal(bareXhigh.gear, "XHIGH");
+  assert.deepEqual([bareXhigh.tier, bareXhigh.model, bareXhigh.gear], ["frontier", "4 Carbon", "XHIGH"]);
 
   const routineSeed = ModelTierExecutionHelper.resolveBatchRouting({ kind: "impl" });
   assert.deepEqual([routineSeed.tier, routineSeed.model, routineSeed.gear], ["mechanical", "4 Neon", "MED"]);
 
   const routineRecon = ModelTierExecutionHelper.resolveBatchRouting({ kind: "impl", role: "recon" });
-  assert.deepEqual([routineRecon.tier, routineRecon.model, routineRecon.gear], ["mechanical", "4 Neon", "MED"]);
-
-  const routineBlueprint = ModelTierExecutionHelper.resolveBatchRouting({ kind: "impl", role: "blueprint" });
-  assert.deepEqual([routineBlueprint.tier, routineBlueprint.model, routineBlueprint.gear], ["standard", "4 Neon", "HIGH"]);
-
-  const routineBatch = ModelTierExecutionHelper.resolveBatchRouting(
-    { kind: "impl" },
-    { isBatchStep: true }
+  assert.deepEqual(
+    [routineRecon.tier, routineRecon.model, routineRecon.gear, routineRecon.slashHeader, routineRecon.allowFamilySwitch, routineRecon.baselineModel],
+    ["mechanical", "4 Carbon", "MED", "/carbon med", true, "4 Neon"]
   );
-  assert.equal(routineBatch.tier, "mechanical");
-  assert.equal(routineBatch.model, "4 Neon");
-  assert.equal(routineBatch.gear, "MED");
+
+  const routineBlueprint = ModelTierExecutionHelper.resolveBatchRouting(
+    { kind: "impl", role: "blueprint", prompt: "[MED]\nDiscovery results" },
+    { activeModel: "4 Carbon" }
+  );
+  assert.deepEqual(
+    [routineBlueprint.tier, routineBlueprint.model, routineBlueprint.gear, routineBlueprint.slashHeader, routineBlueprint.allowFamilySwitch, routineBlueprint.baselineModel],
+    ["standard", "4 Neon", "HIGH", "/neon high", true, "4 Neon"]
+  );
+
+  const routineBatch = ModelTierExecutionHelper.resolveBatchRouting({ kind: "impl" }, { isBatchStep: true });
+  assert.deepEqual([routineBatch.tier, routineBatch.model, routineBatch.gear], ["mechanical", "4 Neon", "MED"]);
 
   const strike1 = ModelTierExecutionHelper.resolveBatchRouting(
     { gear: "MED", prompt: "Fix strike 1" },
     { activeModel: "4 Neon", testRepairAttempts: 1 }
   );
-  assert.equal(strike1.tier, "mechanical");
-  assert.equal(strike1.model, "4 Neon");
-  assert.equal(strike1.escalated, false);
+  assert.deepEqual([strike1.tier, strike1.model, strike1.escalated], ["mechanical", "4 Neon", false]);
 
   const strike2 = ModelTierExecutionHelper.resolveBatchRouting(
     { gear: "MED", prompt: "Fix strike 2" },
     { activeModel: "4 Neon", syntaxRepairAttempts: 2 }
   );
-  assert.equal(strike2.tier, "frontier");
-  assert.equal(strike2.model, "4 Carbon");
-  assert.equal(strike2.gear, "HIGH");
-  assert.equal(strike2.escalated, true);
-  assert.equal(strike2.kvAffinityApplied, false);
+  assert.deepEqual([strike2.tier, strike2.model, strike2.gear, strike2.escalated, strike2.kvAffinityApplied], ["frontier", "4 Carbon", "HIGH", true, false]);
 });
 
 test("test_resolveBatchRouting_kvFamilyAffinity", () => {
@@ -611,6 +603,14 @@ test("test_resolveBaselineModel_routine", () => {
     ModelTierExecutionHelper.resolveBaselineModel({ baselineModel: "4 Neon" }, { activeModel: "4 Carbon" }),
     "4 Neon"
   );
+  assert.equal(
+    ModelTierExecutionHelper.resolveBaselineModel({ role: "recon", model: "4 Carbon" }, { activeModel: "4 Carbon" }),
+    "4 Neon"
+  );
+  assert.equal(
+    ModelTierExecutionHelper.resolveBaselineModel({ role: "blueprint" }, { activeModel: "4 Carbon" }),
+    "4 Neon"
+  );
   assert.equal(ModelTierExecutionHelper.resolveBaselineModel({ tier: "frontier" }), "4 Carbon");
   assert.equal(ModelTierExecutionHelper.resolveBaselineModel({ model: "4 Hydrogen" }), "4 Hydrogen");
   assert.equal(
@@ -715,26 +715,29 @@ test("test_resolveRoutineTier_defaults", () => {
 
 test("test_resolveBatchRouting_fresh", () => {
   const recon = ModelTierExecutionHelper.resolveBatchRouting(
-    { kind: "impl", role: "recon", prompt: "Localize target files" },
-    { activeModel: "4 Carbon", freshChat: true }
+    { kind: "impl", role: "recon", prompt: "[MED]\nLocalize target files" },
+    { activeModel: "4 Neon" }
   );
-  assert.deepEqual([recon.tier, recon.model, recon.gear, recon.allowFamilySwitch], ["mechanical", "4 Neon", "MED", true]);
+  assert.deepEqual([recon.tier, recon.model, recon.gear, recon.allowFamilySwitch, recon.baselineModel], ["mechanical", "4 Carbon", "MED", true, "4 Neon"]);
+  assert.equal(recon.prompt, "/carbon med\nLocalize target files");
 
   const blueprint = ModelTierExecutionHelper.resolveBatchRouting(
-    { kind: "impl", role: "blueprint", prompt: "Draft blueprint" },
-    { activeModel: "4 Carbon", freshChat: true }
+    { outboundKind: "discovery_followup", gear: "MED", prompt: "[MED]\nDraft blueprint" },
+    { activeModel: "4 Carbon" }
   );
-  assert.equal(blueprint.tier, "standard");
-  assert.equal(blueprint.model, "4 Neon");
-  assert.equal(blueprint.gear, "HIGH");
-  assert.equal(blueprint.allowFamilySwitch, true);
+  assert.deepEqual([blueprint.tier, blueprint.model, blueprint.gear, blueprint.allowFamilySwitch, blueprint.baselineModel], ["standard", "4 Neon", "HIGH", true, "4 Neon"]);
+  assert.equal(blueprint.prompt, "/neon high\nDraft blueprint");
 
-  const batch = ModelTierExecutionHelper.resolveBatchRouting(
-    { kind: "impl", isBatch: true, prompt: "[MED]\nRun routine batch" },
-    { activeModel: "4 Carbon", freshChat: true }
+  const t3FromCarbon = ModelTierExecutionHelper.resolveBatchRouting(
+    { role: "batch", prompt: "[MED]\nRun routine batch" },
+    { activeModel: "4 Carbon", baselineModel: "4 Neon" }
   );
-  assert.equal(batch.tier, "mechanical");
-  assert.equal(batch.model, "4 Neon");
-  assert.equal(batch.gear, "MED");
-  assert.equal(batch.allowFamilySwitch, true);
+  assert.deepEqual([t3FromCarbon.tier, t3FromCarbon.model, t3FromCarbon.gear, t3FromCarbon.allowFamilySwitch], ["mechanical", "4 Neon", "MED", true]);
+  assert.equal(t3FromCarbon.prompt, "/neon med\nRun routine batch");
+
+  const t3SteadyNeon = ModelTierExecutionHelper.resolveBatchRouting(
+    { role: "batch", prompt: "[MED]\nRun batch 2" },
+    { activeModel: "4 Neon", baselineModel: "4 Neon" }
+  );
+  assert.deepEqual([t3SteadyNeon.model, t3SteadyNeon.gear, t3SteadyNeon.slashHeader], ["4 Neon", "MED", "/neon med"]);
 });

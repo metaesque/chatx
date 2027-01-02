@@ -233,12 +233,17 @@ test("test_resolvePickerRequest_defaults", () => {
     { type: GemxConfig.MSG.LAUNCH_SEED_SPRINT, prompt: "[HIGH]\nDiscover targets" },
     { seedManifest: { sprint_id: "HM43", kind: "impl" } }
   );
-  assert.deepEqual([implSeed.tier, implSeed.model, implSeed.gear, implSeed.allowFamilySwitch, implSeed.needsSync], ["mechanical", "4 Neon", "MED", true, true]);
+  assert.deepEqual([implSeed.tier, implSeed.model, implSeed.gear, implSeed.allowFamilySwitch, implSeed.warmupTurn1, implSeed.needsSync], ["mechanical", "4 Carbon", "MED", true, false, true]);
 
   const attachDisc = TabPickerSeeder.resolvePickerRequest({
     target: "new", start_sprint_discovery: true, prompt: "Recon Turn 1",
   });
-  assert.deepEqual([attachDisc.tier, attachDisc.model, attachDisc.gear, attachDisc.allowFamilySwitch], ["mechanical", "4 Neon", "MED", true]);
+  assert.deepEqual([attachDisc.tier, attachDisc.model, attachDisc.gear, attachDisc.allowFamilySwitch, attachDisc.warmupTurn1], ["mechanical", "4 Carbon", "MED", true, false]);
+
+  const attachWarm = TabPickerSeeder.resolvePickerRequest({
+    target: "new", start_sprint_discovery: true, warmup_turn1: true, prompt: "/carbon med\nRecon Turn 1",
+  });
+  assert.deepEqual([attachWarm.model, attachWarm.gear, attachWarm.warmupTurn1], ["4 Carbon", "MED", true]);
 
   const overriddenSeed = TabPickerSeeder.resolvePickerRequest({
     target: "new", start_sprint_discovery: true, gear: "HIGH", prompt: "[HIGH]\nExplicit high seed",

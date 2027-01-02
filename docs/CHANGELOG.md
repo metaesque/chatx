@@ -1540,3 +1540,18 @@
   Routed syncTabPicker and preWakeDiscoveryTab executeScript calls through
   TabPaceIpcGuard 1-in-flight 4s timeout breaker with hung-tab debugger
   detachment and kept preWakeDiscoveryTab screencast-off by default.
+
+## Sprint MC-ROUTING-SEED - 2027-01-02
+
+- **Opt-In Warm-Up Default Off (WarmupHandshakeHelper, RelayAttachMapper,
+  TabPickerSeeder):** Enforced strict boolean opt-in so warmupTurn1 defaults to
+  false across composer-queue relays, Stage-0 discovery launches, and ATTACH
+  handoffs unless explicitly set to true.
+- **Carbon-T1 Recon -> Neon-T2+ Blueprint & Batch Routing
+  (ModelTierExecutionHelper, TabPickerSeeder, SprintDiscoveryCoalescer,
+  SprintController):** Routed default impl and corpus Turn-1 Recon seeds on 4
+  Carbon MED (/carbon med), switched Turn-2 Blueprint discovery follow-ups
+  automatically to /neon high (4 Neon HIGH, tier standard, allowFamilySwitch
+  true, baselineModel 4 Neon), and dispatched Turns 3..N mechanical batches on
+  /neon med (4 Neon MED) while preserving Neon quota fallback and 2-strike
+  Carbon HIGH repair escalation.

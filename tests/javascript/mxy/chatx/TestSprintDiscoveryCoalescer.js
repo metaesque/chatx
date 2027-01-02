@@ -531,3 +531,53 @@ test("test_executeCoalescedProbe_filePadId", async () => {
   assert.equal(emailRes.fileSpecs[0].file_pad.file_id, "F5");
   assert.ok(emailRes.fileSpecs[0].content.includes(`[WMC-FILE-PAD id=F5 file=${emailRes.fileSpecs[0].name}:`));
 });
+
+test("test_resolveBlueprintFollowupRouting_neonSwitch", () => {
+  assert.equal(
+    SprintDiscoveryCoalescer.stripLeadingGearHeader("/carbon med\n### [PROBE] Results"),
+    "### [PROBE] Results"
+  );
+
+  const fromCarbonRecon = SprintDiscoveryCoalescer.resolveBlueprintFollowupRouting(
+    { sprint_id: "MC-1", kind: "impl", tier: "mechanical", model: "4 Carbon", gear: "MED" },
+    { activeModel: "4 Carbon", prompt: "[MED]\n### SPRINT TURN-0 DISCOVERY RESULTS" }
+  );
+  assert.deepEqual(
+    [
+      fromCarbonRecon.tier,
+      fromCarbonRecon.model,
+      fromCarbonRecon.gear,
+      fromCarbonRecon.slashHeader,
+      fromCarbonRecon.allowFamilySwitch,
+      fromCarbonRecon.baselineModel,
+      fromCarbonRecon.activeModel,
+    ],
+    ["standard", "4 Neon", "HIGH", "/neon high", true, "4 Neon", "4 Neon"]
+  );
+  assert.equal(fromCarbonRecon.prompt, "/neon high\n### SPRINT TURN-0 DISCOVERY RESULTS");
+
+  const reentrantNeonSlash = SprintDiscoveryCoalescer.resolveBlueprintFollowupRouting(
+    { sprint_id: "MC-1", kind: "impl", tier: "mechanical", model: "4 Carbon", gear: "MED" },
+    { activeModel: "4 Neon", prompt: fromCarbonRecon.prompt }
+  );
+  assert.deepEqual(
+    [reentrantNeonSlash.tier, reentrantNeonSlash.model, reentrantNeonSlash.gear, reentrantNeonSlash.allowFamilySwitch],
+    ["standard", "4 Neon", "HIGH", true]
+  );
+
+  const quotaFallback = SprintDiscoveryCoalescer.resolveBlueprintFollowupRouting(
+    { sprint_id: "MC-Q", kind: "impl", tier: "mechanical", model: "4 Carbon", gear: "MED" },
+    { activeModel: "4 Carbon", neonQuotaExhausted: true, prompt: "[MED]\nResults" }
+  );
+  assert.deepEqual(
+    [quotaFallback.tier, quotaFallback.model, quotaFallback.gear, quotaFallback.baselineModel],
+    ["frontier", "4 Carbon", "HIGH", "4 Neon"]
+  );
+  assert.equal(quotaFallback.prompt, "/carbon high\nResults");
+
+  const explicitFrontier = SprintDiscoveryCoalescer.resolveBlueprintFollowupRouting(
+    { sprint_id: "MC-F", kind: "impl", tier: "frontier", model: "4 Carbon", gear: "HIGH" },
+    { activeModel: "4 Carbon", prompt: "[HIGH]\nProof results" }
+  );
+  assert.deepEqual([explicitFrontier.tier, explicitFrontier.model, explicitFrontier.gear], ["frontier", "4 Carbon", "HIGH"]);
+});

@@ -76,7 +76,7 @@ test("AttachCardController v1.11.0 forwards startSprintDiscovery and validated s
   assert.equal(defSt.draftWarmUp, false);
   const medRes = await ctrl.executeAttach(defBlk, { shouldSend: true, bridgeOnline: true });
   assert.equal(medRes.ok, true);
-  assert.deepEqual([relayed[1].tier, relayed[1].model, relayed[1].gear], ["mechanical", "4 Neon", "MED"]);
+  assert.deepEqual([relayed[1].tier, relayed[1].model, relayed[1].gear], ["mechanical", "4 Carbon", "MED"]);
   assert.deepEqual([relayed[1].seedDiscoveryState.tier, relayed[1].seedDiscoveryState.gear, relayed[1].seedDiscoveryState.seedManifest.max_discovery_turns], ["mechanical", "MED", 1]);
 
   assert.equal(relayed[1].warmupTurn1, false);
@@ -1019,7 +1019,7 @@ test("test_buildDiscoverySeedState_sprintLock", async () => {
   const medSeed = AttachCardController.buildDiscoverySeedState(
     { target: "new", gear: "MED", start_sprint_discovery: true, sprint_id: "RECON-MED", files: ["AGENTS.md"], prompt: "[MED]\nFast recon." }, "[MED]\nFast recon.", "MED"
   );
-  assert.deepEqual([medSeed.tier, medSeed.model, medSeed.gear], ["mechanical", "4 Neon", "MED"]);
+  assert.deepEqual([medSeed.tier, medSeed.model, medSeed.gear], ["mechanical", "4 Carbon", "MED"]);
   assert.match(medSeed.seedPrompt, /^\[MED\]\n# RECON-MED\nAuthoritative sprint_id: RECON-MED /);
   const unlocked = AttachCardController.buildDiscoverySeedState(
     { target: "new", start_sprint_discovery: true, files: ["AGENTS.md"], prompt: "[HIGH]\nUnnamed discovery seed." }, "[HIGH]\nUnnamed discovery seed.", "HIGH"
