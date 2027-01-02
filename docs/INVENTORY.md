@@ -18,10 +18,10 @@ Scope: chatx | Listed Files: 340 (6.85M) | Collapsed Cache Dirs: 1 (32 files)
 - check_chatx.js | 28.6K 912L | fn:collectJsFiles,validateManifest,checkServiceWorkerImports,+4
 - dom_audit.js | 3.3K 89L | fn:parseArgs,runDomAudit,formatReport,+1
 
-## chatx/data (3 files, 136.1K)
+## chatx/data (3 files, 136.5K)
 - dom_canary_goldens.json | 5.9K 79L | json:dict(schema_version,updated_at,surfaces)
 - gemx_defaults.json | 799B 28L | json:dict(schemaVersion,version,bridgeBaseUrl,+14)
-- prompts_catalog.json | 129.4K 448L | json:dict(schema_version,catalog_sha12,prompts,+2)
+- prompts_catalog.json | 129.8K 448L | json:dict(schema_version,catalog_sha12,prompts,+2)
 - [cache/archive] handoffs/ | 32 files, 463.5K (collapsed)
 
 ## chatx/docs (9 files, 439.6K)
@@ -164,7 +164,7 @@ Scope: chatx | Listed Files: 340 (6.85M) | Collapsed Cache Dirs: 1 (32 files)
 - DomCanary.js | 7.0K 209L | ✓test; cls:DomCanary(5m:getContracts,auditSurface,auditDocument,auditHtml,auditGoldenBundle)
 - DomSkeletonNormalizer.js | 11.3K 299L | ✓test; cls:DomSkeletonNormalizer(8m:isStrippedAttribute,normalizeAttributeValue,normalizeClassList,normalizeStyleValue,parseHtmlToDom,serializeElement,normalizeHtml,captureAncestorHtml)
 
-## chatx/lib/javascript/mxy/core/chromex (32 files, 782.5K)
+## chatx/lib/javascript/mxy/core/chromex (32 files, 782.7K)
 - AlternatePickerAdapter.js | 71.7K 747L | ✓vendored-test; cls:AlternatePickerAdapter
 - CdpTabKeepAwake.js | 57.0K 749L | ✓vendored-test; cls:CdpTabKeepAwake; fn:installCdpTabKeepAwakeRouter
 - DomFileChipHelper.js | 26.0K 312L | ✓vendored-test; cls:DomFileChipHelper
@@ -190,7 +190,7 @@ Scope: chatx | Listed Files: 340 (6.85M) | Collapsed Cache Dirs: 1 (32 files)
 - PickerClosedPillResolver.js | 35.6K 608L | ✓vendored-test; cls:PickerClosedPillResolver
 - PickerSubmenuHelper.js | 17.4K 312L | ✓vendored-test; cls:PickerSubmenuHelper
 - PromptAttachmentGuard.js | 30.2K 743L | ✓vendored-test; cls:PromptAttachmentGuard
-- SafeTabSpawner.js | 20.0K 470L | ✓vendored-test; cls:SafeTabSpawner
+- SafeTabSpawner.js | 20.1K 481L | ✓vendored-test; cls:SafeTabSpawner
 - TabIpcBreaker.js | 9.9K 221L | ✓vendored-test; cls:TabIpcBreaker
 - TabSidePanelRouter.js | 13.1K 401L | ✓vendored-test; cls:TabSidePanelRouter
 - ThinkingIdleGuard.js | 8.8K 233L | ✓vendored-test; cls:ThinkingIdleGuard
