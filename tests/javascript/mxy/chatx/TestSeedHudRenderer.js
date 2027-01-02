@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { ChatAliasHelper } from "../../../../lib/javascript/mxy/chatx/ChatAliasHelper.js";
 import { GemxConfig } from "../../../../lib/javascript/mxy/chatx/GemxConfig.js";
 import { HodoBridgeClient } from "../../../../lib/javascript/mxy/chatx/HodoBridgeClient.js";
 import { SeedHudRenderer } from "../../../../lib/javascript/mxy/chatx/SeedHudRenderer.js";
@@ -692,16 +693,18 @@ test("test_launchAuditSprints_oneClickQuickAction", async () => {
 
 test("test_launchSelectedPreset_kvAutoArm", async () => {
   const doc = createMiniDom();
-  const relayed = [];
-  const kvCalls = [];
-  const staged = [];
+  const relayed = [], kvCalls = [], staged = [], storeObj = {};
+  const mockStorage = {
+    async get(k) { return { [k]: storeObj[k] }; },
+    async set(o) { Object.assign(storeObj, o); },
+  };
   const mockBridge = {
     async getPresets() { return { ok: true, data: makePresetCatalog() }; },
     async seedPreset(opts) {
       return {
         ok: true,
         data: {
-          preset: { id: opts.presetId || "hcip:dev", project: "hcip", tier: "dev", label: "hcip - Dev" },
+          preset: { id: opts.presetId || "hcip:dev", project: "hcip", tier: "dev", label: "hcip - Dev", alias: "mc" },
           gear: "HIGH",
           prompt: "[HIGH]\nSeed preset.",
           resolved_files: ["AGENTS.md"],
@@ -713,15 +716,15 @@ test("test_launchSelectedPreset_kvAutoArm", async () => {
 
   const newTabRenderer = new SeedHudRenderer({
     doc,
-    storage: null,
+    storage: mockStorage,
     bridge: mockBridge,
-    runtimeMessenger: async (msg) => { relayed.push(msg); return { ok: true, sent: false }; },
+    runtimeMessenger: async (msg) => { relayed.push(msg); return { ok: true, sent: false, tabId: 505 }; },
   });
   await newTabRenderer.refreshPresets(true);
   const resNew = await newTabRenderer.launchSelectedPreset({ target: "new" });
-  assert.equal(resNew.ok, true);
-  assert.equal(relayed[0].autoArmKvGuard, true);
-  assert.equal(relayed[0].presetId, "hcip:dev");
+  assert.deepEqual([resNew.ok, relayed[0].autoArmKvGuard, relayed[0].presetId, relayed[0].alias], [true, true, "hcip:dev", "mc"]);
+  const pendingAlias = await ChatAliasHelper.consumePendingAliasBind(mockStorage, { tabId: 505, peekOnly: true });
+  assert.deepEqual([pendingAlias?.alias, pendingAlias?.tabId, pendingAlias?.presetId], ["mc", 505, "hcip:dev"]);
 
   const curRenderer = new SeedHudRenderer({
     doc,
@@ -732,7 +735,5 @@ test("test_launchSelectedPreset_kvAutoArm", async () => {
   });
   await curRenderer.refreshPresets(true);
   const resCur = await curRenderer.launchSelectedPreset({ target: "current", shouldSend: false });
-  assert.equal(resCur.ok, true);
-  assert.deepEqual(kvCalls, [{ val: true, persist: false }]);
-  assert.equal(staged.length, 1);
+  assert.deepEqual([resCur.ok, kvCalls, staged.length], [true, [{ val: true, persist: false }], 1]);
 });

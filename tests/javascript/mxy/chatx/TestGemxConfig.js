@@ -28,10 +28,7 @@ const F3 = "\x60".repeat(3);
 const F5 = "\x60".repeat(5);
 const F6 = "\x60".repeat(6);
 const PIPE = String.fromCharCode(124);
-const GEMX_ROOT = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "../../../.."
-);
+const GEMX_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../..");
 
 function compareSemver(a, b) {
   const pa = String(a).split(".").map((n) => parseInt(n, 10) || 0);
@@ -710,13 +707,18 @@ test("test_parseAttachDirectiveJson_xhighAndTier", () => {
   assert.equal(winAttach.directive.model, "Gemma E4B");
   assert.equal(winAttach.directive.gear, "MED");
 
+  const aliasAttach = GemxConfig.parseAttachDirectiveJson(JSON.stringify({
+    target: "alias:Mods", files: ["AGENTS.md"], prompt: "Route to mods.",
+  }));
+  assert.deepEqual([aliasAttach.ok, aliasAttach.directive.target], [true, "alias:mods"]);
+  assert.equal(GemxConfig.parseAttachDirectiveJson(JSON.stringify({ target: "alias:new", prompt: "Bad" })).ok, false);
+
   const tierInferred = GemxConfig.parseAttachDirectiveJson(JSON.stringify({
     target: "new", tier: "frontier", files: ["AGENTS.md"], prompt: "Infer frontier HIGH gear",
   }));
   assert.equal(tierInferred.ok, true);
   assert.equal(tierInferred.directive.tier, "frontier");
   assert.equal(tierInferred.directive.gear, "HIGH");
-
   assert.equal(GemxConfig.parseAttachDirectiveJson(JSON.stringify({ target: "new", tier: "ultra_max", files: ["AGENTS.md"], prompt: "Bad" })).ok, false);
   assert.equal(GemxConfig.parseAttachDirectiveJson(JSON.stringify({ target: "new", model: "   ", files: ["AGENTS.md"], prompt: "Empty" })).ok, false);
 });

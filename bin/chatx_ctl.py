@@ -19,18 +19,44 @@ for _sys_dir in (COMMON_LIB_PYTHON_DIR, LIB_PYTHON_DIR):
     if _sys_dir.is_dir() and str(_sys_dir) not in sys.path:
         sys.path.insert(0, str(_sys_dir))
 
-from mxy.chatx import server  # ServiceLifecycle, WorkspacePaths  # noqa: E402
+from mxy.chatx import server  # AliasCliController, ServiceLifecycle, WorkspacePaths  # noqa: E402
+
+
+def _addSharedArgs(
+    parser: argparse.ArgumentParser, suppress_defaults: bool = False
+) -> None:
+    """Attach shared CLI options with explicit defaults or argparse.SUPPRESS."""
+    sup = argparse.SUPPRESS
+    parser.add_argument(
+        "--projects-root",
+        default=sup if suppress_defaults else None,
+        help="Override PROJECTS_ROOT path.",
+    )
+    parser.add_argument(
+        "--host",
+        default=sup if suppress_defaults else server.ServiceLifecycle.DEFAULT_HOST,
+        help="Server host.",
+    )
+    parser.add_argument(
+        "--port",
+        type=int,
+        default=sup if suppress_defaults else server.ServiceLifecycle.DEFAULT_PORT,
+        help="Server port.",
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        default=sup if suppress_defaults else False,
+        help="Emit structured JSON output.",
+    )
 
 
 def build_parser() -> argparse.ArgumentParser:
-    """Build argument parser for chatx_ctl.py lifecycle subcommands."""
+    """Build argument parser for chatx_ctl.py lifecycle and alias subcommands."""
     shared = argparse.ArgumentParser(add_help=False)
-    shared.add_argument("--projects-root", default=None, help="Override PROJECTS_ROOT path.")
-    shared.add_argument("--host", default=server.ServiceLifecycle.DEFAULT_HOST, help="Server host.")
-    shared.add_argument(
-        "--port", type=int, default=server.ServiceLifecycle.DEFAULT_PORT, help="Server port."
-    )
-    shared.add_argument("--json", action="store_true", help="Emit structured JSON output.")
+    _addSharedArgs(shared, suppress_defaults=False)
+    sub_shared = argparse.ArgumentParser(add_help=False)
+    _addSharedArgs(sub_shared, suppress_defaults=True)
 
     ap = argparse.ArgumentParser(
         prog="chatx_ctl.py",
@@ -38,15 +64,16 @@ def build_parser() -> argparse.ArgumentParser:
         parents=[shared],
     )
     sub = ap.add_subparsers(dest="command", required=True)
-    sub.add_parser("setup", parents=[shared], help="Initialize directories and check prerequisites.")
-    sub.add_parser("start", parents=[shared], help="Start ChelaX Server in the background.")
-    sub.add_parser("stop", parents=[shared], help="Stop the running ChelaX Server process.")
-    sub.add_parser("status", parents=[shared], help="Show PID, HTTP /ping, and service status.")
-    sub.add_parser("doctor", parents=[shared], help="Run cross-OS installation diagnostics.")
+    sub.add_parser("setup", parents=[sub_shared], help="Initialize directories and check prerequisites.")
+    sub.add_parser("start", parents=[sub_shared], help="Start ChelaX Server in the background.")
+    sub.add_parser("stop", parents=[sub_shared], help="Stop the running ChelaX Server process.")
+    sub.add_parser("status", parents=[sub_shared], help="Show PID, HTTP /ping, and service status.")
+    sub.add_parser("doctor", parents=[sub_shared], help="Run cross-OS installation diagnostics.")
+    server.AliasCliController.registerSubparser(sub, sub_shared)
 
     inst = sub.add_parser(
         "install-service",
-        parents=[shared],
+        parents=[sub_shared],
         help="Install user-scope auto-start service for macOS, Linux, or Windows.",
     )
     inst.add_argument(
@@ -56,7 +83,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     uninst = sub.add_parser(
         "uninstall-service",
-        parents=[shared],
+        parents=[sub_shared],
         help="Remove the user-scope auto-start service artifact.",
     )
     uninst.add_argument(
@@ -68,7 +95,9 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def _formatHuman(command: str, payload: Dict[str, Any]) -> str:
-    """Render concise human-readable output for one lifecycle command."""
+    """Render concise human-readable output for one lifecycle or alias command."""
+    if command == "alias":
+        return server.AliasCliController.formatHuman(payload)
     if command == "doctor":
         lines = [f"ChelaX Doctor ({payload.get('os_family')}) - ok={payload.get('ok')}"]
         for chk in payload.get("checks") or []:
@@ -94,7 +123,7 @@ def main(
     stdout: Optional[Any] = None,
     stderr: Optional[Any] = None,
 ) -> int:
-    """Dispatch chatx_ctl.py lifecycle subcommands."""
+    """Dispatch chatx_ctl.py lifecycle and alias subcommands."""
     _ = stderr
     out = stdout if stdout is not None else sys.stdout
     ns = build_parser().parse_args(list(argv) if argv is not None else None)
@@ -104,25 +133,28 @@ def main(
         else DEFAULT_PROJECTS_ROOT.resolve()
     )
     paths = server.WorkspacePaths(projects_root=root)
-    svc = server.ServiceLifecycle(paths, host=ns.host, port=ns.port)
-
     cmd = str(ns.command)
-    if cmd == "setup":
-        payload = svc.setup()
-    elif cmd == "start":
-        payload = svc.start()
-    elif cmd == "stop":
-        payload = svc.stop()
-    elif cmd == "status":
-        payload = svc.status()
-    elif cmd == "doctor":
-        payload = svc.doctor()
-    elif cmd == "install-service":
-        payload = svc.installService(activate=not bool(ns.no_activate))
-    elif cmd == "uninstall-service":
-        payload = svc.uninstallService(deactivate=not bool(ns.no_deactivate))
+
+    if cmd == "alias":
+        payload = server.AliasCliController(paths).dispatch(ns)
     else:
-        payload = {"ok": False, "error": f"Unknown command: {cmd}"}
+        svc = server.ServiceLifecycle(paths, host=ns.host, port=ns.port)
+        if cmd == "setup":
+            payload = svc.setup()
+        elif cmd == "start":
+            payload = svc.start()
+        elif cmd == "stop":
+            payload = svc.stop()
+        elif cmd == "status":
+            payload = svc.status()
+        elif cmd == "doctor":
+            payload = svc.doctor()
+        elif cmd == "install-service":
+            payload = svc.installService(activate=not bool(ns.no_activate))
+        elif cmd == "uninstall-service":
+            payload = svc.uninstallService(deactivate=not bool(ns.no_deactivate))
+        else:
+            payload = {"ok": False, "error": f"Unknown command: {cmd}"}
 
     if ns.json:
         out.write(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")

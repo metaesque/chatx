@@ -10,6 +10,26 @@ so AI collaborators can pinpoint exact class files before requesting source.
 
 ## 2. Python Library Classes (lib/python/mxy/)
 
+### chatx/lib/python/mxy/chatx/server/AliasCliController.py (361 lines, 13,011 bytes | Test: OK (chatx/tests/python/mxy/chatx/server/TestAliasCliController.py))
+
+- Summary: Zero-tasks-import CLI controller for symbolic Gemini chat aliases.
+- WMC Imports: mxy.core (workspace)
+- Class AliasCliController - Manages tasks/data/.composer_queue/chat_aliases.json for chatx_ctl.
+  - __init__(self, paths: WorkspacePaths) -> None - Bind WorkspacePaths for zero-CWD chat_aliases.json resolution.
+  - utcNowIso() -> str - Return current UTC timestamp formatted as YYYY-MM-DDTHH:MM:SSZ.
+  - aliasesPath(self) -> Path - Return canonical JSON path at tasks/data/.composer_queue/chat_aliases.json.
+  - normalizeSlug(cls, raw_alias: Any) -> str - Validate and normalize an alias slug, rejecting reserved targets.
+  - parseTargetSpec(raw_target: Any, tab_id: Optional[Any] = None) -> Tuple[Optional[str], Optional[str], Optional[Any]] - Parse a chat_id, /app/ scope, URL, or @chat: token into fields.
+  - loadAliases(self) -> Dict[str, Dict[str, Any]] - Load and sanitize persisted symbolic chat aliases from disk.
+  - saveAliases(self, aliases: Mapping[str, Dict[str, Any]]) -> None - Atomically persist aliases map to chat_aliases.json.
+  - listAliases(self) -> Dict[str, Any] - Return structured payload listing all persisted symbolic aliases.
+  - setAlias(self, alias: str, target: str = '', tab_id: Optional[Any] = None) -> Dict[str, Any] - Bind or update a symbolic alias and persist atomically.
+  - removeAlias(self, alias: str) -> Dict[str, Any] - Remove a symbolic alias from chat_aliases.json.
+  - dispatch(self, ns: argparse.Namespace) -> Dict[str, Any] - Dispatch parsed chatx_ctl.py alias list|set|rm namespace.
+  - formatTable(cls, aliases: Mapping[str, Mapping[str, Any]]) -> str - Render deterministic fixed-width ASCII table for persisted aliases.
+  - formatHuman(cls, payload: Mapping[str, Any]) -> str - Render human-readable output for alias list, set, or rm.
+  - registerSubparser(cls, subparsers: Any, shared_parent: argparse.ArgumentParser) -> argparse.ArgumentParser - Register the 'alias list|set|rm' subcommand tree on chatx_ctl.py.
+
 ### chatx/lib/python/mxy/chatx/server/BridgeHandler.py (729 lines, 32,871 bytes | Test: OK (chatx/tests/python/mxy/chatx/server/TestBridgeHandler.py))
 
 - Summary: Cross-platform localhost HTTP bridge daemon (:8766) with zero todo dependency.
@@ -222,7 +242,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - async runHarvestChat(opts = {}) - Starts an unconditional deep Harvest pass, or cancels immediately when already active.
   - async observeLiveTurns() - Runs a non-overlapping passive live/aborted turn check when Archive: ON is enabled.
 
-### chatx/lib/javascript/mxy/chatx/AttachCardController.js (736 lines, 44,925 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestAttachCardController.js))
+### chatx/lib/javascript/mxy/chatx/AttachCardController.js (749 lines, 47,105 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestAttachCardController.js))
 
 - Summary: State model, [FILE:...]-before-[ATTACH] coordinator, and new/current-tab
 - Class AttachCardController - Coordinates Mode B [ATTACH] cards, companion file ingests, and new/current-tab staging.
@@ -234,11 +254,11 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - resetChainCount() - Resets the consecutive auto-attach chain counter back to zero on manual user turns.
   - static formatCompanionSummary(infoOrState = null) - Format a compact companion mutation count hint for an [ATTACH] card.
   - static parseBlockAttachInfo(block) - Parse and validate Mode B [ATTACH] JSON payload(s) and companion counts.
-  - static formatPrimaryButtonLabel(target = "new", shouldSend = false) - Formats the primary action button label for new-tab vs current-tab stage or send.
+  - static formatPrimaryButtonLabel(target = "new", shouldSend = false) - Formats the primary action button label for new, current, or alias targets.
   - static buildDiscoverySeedState(directive = {}, effectivePrompt = "", effectiveGear = "") - Build a validated Stage-0 seedDiscoveryState for [ATTACH] handoffs.
   - static evaluateContextSelfContainment(directive = {}, promptText = undefined) - Lint new-chat [ATTACH] prompts for back-references, AGENTS.md, and MVIP discovery seeds.
   - ensureCardState(block) - Return or initialize mutable UI card state keyed by blockId::attachIndex.
-  - setDraftTarget(blockOrKey, target) - Update user-edited target tab mode ('new' or 'current') on card state.
+  - setDraftTarget(blockOrKey, target) - Update user-edited target tab mode ('new', 'current', or 'alias:<slug>') on card state.
   - setDraftGear(blockOrKey, gear) - Update user-edited thinking gear ('HIGH', 'MED', 'LOW', or 'NONE').
   - setDraftPrompt(blockOrKey, promptText) - Update user-edited outgoing prompt draft text on card state.
   - setDraftAutoSend(blockOrKey, autoSend) - Update inline Auto-send checkbox boolean on card state.
@@ -280,7 +300,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - static normalizeSpec(spec = null) - Return a normalized copy of one fileSpec with text/plain or binary MIME.
   - static normalizeFileSpecs(fileSpecs = []) - Normalize an array of outgoing fileSpecs while preserving filenames.
 
-### chatx/lib/javascript/mxy/chatx/BackgroundComposerRelay.js (634 lines, 25,230 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestBackgroundComposerRelay.js))
+### chatx/lib/javascript/mxy/chatx/BackgroundComposerRelay.js (674 lines, 26,819 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestBackgroundComposerRelay.js))
 
 - Summary: MV3 Service-Worker southbound composer queue poller, tab tracker, and focus router.
 - Class BackgroundComposerRelay - Polls hodo-serve every 1,500ms to stage or send queued composer items and post receipts.
@@ -401,6 +421,19 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - static clearNoThinkingMenu(responseEl, opts = {}) - Clears any in-memory has_no_thinking_menu marker for responseEl and optional turnKey.
   - static async openMoreMenuAndFindThinking(responseEl, doc = globalThis.document, opts = {}) - Opens More menu respecting aria-expanded, matches thinking item, and caches misses.
   - static async waitForThinkingSidePanel(doc = globalThis.document, opts = {}) - Polls until the right-hand Thinking steps side-panel mounts and populates content.
+
+### chatx/lib/javascript/mxy/chatx/ChatAliasHelper.js (329 lines, 12,202 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestChatAliasHelper.js))
+
+- Summary: Symbolic chat alias validation, Quick-Seed auto-bind storage, and tab resolution.
+- Class ChatAliasHelper - Validates alias:<slug> targets, manages pending Seed binds, and resolves alias tabs.
+  - static isAliasTarget(rawTarget = "") - Returns true when rawTarget uses the symbolic 'alias:<slug>' prefix.
+  - static parseAliasTarget(rawTarget = "") - Extracts and validates the normalized lowercase slug from 'alias:<slug>', or null.
+  - static validateAttachTarget(rawTarget = "new", validTargets = ["new", "current", "window"]) - Validates an [ATTACH] target ('new', 'current', 'window', or 'alias:<slug>').
+  - static formatPrimaryButtonLabel(target = "new", shouldSend = false) - Formats the primary [ATTACH] button label for new, current, or alias:<slug> targets.
+  - static async armPendingAliasBind(storage = globalThis.chrome?.storage?.local || null, { tabId = null, alias = "", presetId = "", ttlMs = ChatAliasHelper.DEFAULT_PENDING_TTL_MS, nowMs = Date.now(), } = {}) - Persists a short-TTL pending alias auto-bind entry for a newly spawned tabId.
+  - static async consumePendingAliasBind(storage = globalThis.chrome?.storage?.local || null, { tabId = null, nowMs = Date.now(), peekOnly = false } = {}) - Reads and optionally removes a pending alias auto-bind entry for tabId.
+  - static async maybeBindMountedTab({ tabId = null, url = "", chatScope = "", storage = globalThis.chrome?.storage?.local || null, bridgeClient = null, nowMs = Date.now(), } = {}) - Auto-binds a pending Seed alias via bridgeClient once tabId mounts /app/<chat_id>.
+  - static resolveAliasTab(item = {}, openTabs = []) - Resolves an alias-targeted queue item against open Gemini tabs or returns a clear error.
 
 ### chatx/lib/javascript/mxy/chatx/CompactionDomRescuer.js (178 lines, 7,537 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestCompactionDomRescuer.js))
 
@@ -630,7 +663,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - clear(chatId = null) - Clear cached harvest state for one chatId or all cached chats.
   - async prepareIncrementalWalk(chatId, opts = {}) - Seed cached prefix 1..N-1 and seek minimally to the tail boundary.
 
-### chatx/lib/javascript/mxy/chatx/GemxConfig.js (721 lines, 45,504 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestGemxConfig.js) | Frozen Monolith: 0 net growth (ratchet <= 840L))
+### chatx/lib/javascript/mxy/chatx/GemxConfig.js (722 lines, 45,451 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestGemxConfig.js) | Frozen Monolith: 0 net growth (ratchet <= 840L))
 
 - Class GemxConfig - Central configuration, protocol constants, and pure capture/telemetry parsers for gemx.
   - static get VERSION() - Returns the runtime Chrome manifest version when available, else FALLBACK_VERSION.
@@ -1278,7 +1311,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - static resolveState(turn, verdict, outsidePreText, tracker = null, restOpts = {}) - Resolves refusal-strike routing metadata for resolveTurnRecoverySpec.
   - static formatRetryDraft(cleanPrompt = "", emitTargetSentence = "", opts = {}) - Formats a same-model refusal recovery prompt for discovery, corpus, or code turns.
 
-### chatx/lib/javascript/mxy/chatx/RelayAttachMapper.js (96 lines, 3,969 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestRelayAttachMapper.js))
+### chatx/lib/javascript/mxy/chatx/RelayAttachMapper.js (100 lines, 4,199 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestRelayAttachMapper.js))
 
 - Summary: Maps claimed /composer-queue items into EXECUTE_ATTACH_WORKFLOW requests.
 - Class RelayAttachMapper - Resolves window geometry, model, and tier routing for new-chat relay items.
@@ -1319,7 +1352,7 @@ so AI collaborators can pinpoint exact class files before requesting source.
   - static resolveForController(ctrl, lastOut = null, targetTurn = null, extraSpec = null) - Resolves uncommitted retry fileSpecs for a SprintController aborted turn.
   - static forwardToStep(stepSpec = {}, sourceOrSpecs = null) - Returns a shallow copy of stepSpec with deduplicated fileSpecs forwarded from sourceOrSpecs.
 
-### chatx/lib/javascript/mxy/chatx/SeedHudRenderer.js (635 lines, 26,975 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestSeedHudRenderer.js))
+### chatx/lib/javascript/mxy/chatx/SeedHudRenderer.js (663 lines, 28,189 bytes | Test: OK (chatx/tests/javascript/mxy/chatx/TestSeedHudRenderer.js))
 
 - Summary: 3-Tier Quick-Seed HUD & Drawer Renderer for gemx (v1.11.0).
 - Class SeedHudRenderer - Renders the 3-tier Quick-Seed launcher drawer and dispatches /seed-preset workflows.

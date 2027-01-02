@@ -6,6 +6,7 @@ from types import ModuleType
 from typing import Any
 
 __all__ = [
+    "AliasCliController",
     "WorkspacePaths",
     "PortableStager",
     "ProcessRunner",

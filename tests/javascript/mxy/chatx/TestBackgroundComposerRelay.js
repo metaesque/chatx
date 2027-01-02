@@ -1,27 +1,29 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { BackgroundComposerRelay } from "../../../../lib/javascript/mxy/chatx/BackgroundComposerRelay.js";
+import { ChatAliasHelper } from "../../../../lib/javascript/mxy/chatx/ChatAliasHelper.js";
 import { GemxConfig } from "../../../../lib/javascript/mxy/chatx/GemxConfig.js";
 import { installBackgroundListeners } from "../../../../ext/background.js";
 
 function makeChromeEnv(initialTabs = []) {
   const listeners = { activated: [], updated: [], removed: [], winFocus: [], runtimeMsg: [] };
-  const tabUpdates = [];
-  const winUpdates = [];
+  const tabUpdates = [], winUpdates = [], store = {};
   const tabs = initialTabs.map((t) => ({ ...t }));
   let tabQueryCount = 0;
-
   const chromeApi = {
+    storage: {
+      local: {
+        async get(k) { return { [k]: store[k] }; },
+        async set(o) { Object.assign(store, o); },
+      },
+    },
     tabs: {
       onActivated: { addListener: (fn) => listeners.activated.push(fn) },
       onUpdated: { addListener: (fn) => listeners.updated.push(fn) },
       onRemoved: { addListener: (fn) => listeners.removed.push(fn) },
       async query(q = {}) {
         tabQueryCount += 1;
-        if (q.windowId !== undefined) {
-          return tabs.filter((t) => t.windowId === q.windowId && (!q.active || t.active));
-        }
-        return tabs;
+        return q.windowId !== undefined ? tabs.filter((t) => t.windowId === q.windowId && (!q.active || t.active)) : tabs;
       },
       async get(tabId) {
         const hit = tabs.find((t) => t.id === tabId);
@@ -31,26 +33,17 @@ function makeChromeEnv(initialTabs = []) {
       async update(tabId, patch) {
         tabUpdates.push({ tabId, patch });
         const hit = tabs.find((t) => t.id === tabId);
-        if (hit && patch.active) {
-          for (const other of tabs) {
-            if (other.windowId === hit.windowId) other.active = other.id === tabId;
-          }
-        }
+        if (hit && patch.active) tabs.forEach((o) => { if (o.windowId === hit.windowId) o.active = o.id === tabId; });
         return hit || { id: tabId, windowId: 1 };
       },
     },
     windows: {
       onFocusChanged: { addListener: (fn) => listeners.winFocus.push(fn) },
-      async update(winId, patch) {
-        winUpdates.push({ winId, patch });
-        return { id: winId, ...patch };
-      },
+      async update(winId, patch) { winUpdates.push({ winId, patch }); return { id: winId, ...patch }; },
     },
-    runtime: {id: "gemx-test", onMessage: { addListener: (fn) => listeners.runtimeMsg.push(fn) }},
+    runtime: { id: "gemx-test", onMessage: { addListener: (fn) => listeners.runtimeMsg.push(fn) } },
   };
-  return {
-      chromeApi, listeners, tabUpdates, winUpdates, tabs, getTabQueryCount: () => tabQueryCount
-  };
+  return { chromeApi, listeners, tabUpdates, winUpdates, tabs, store, getTabQueryCount: () => tabQueryCount };
 }
 
 test("test_deliverClaimedItem_sendsOverDraft", async () => {
@@ -309,37 +302,22 @@ test("test_pollOnce_peekFailureSkipsClaim", async () => {
 });
 
 test("test_pollOnce_stagesCurrentWithoutFocus", async () => {
-  const env = makeChromeEnv([
-    { id: 44, windowId: 3, active: true, url: "https://gemini.google.com/app/chat_44" },
-  ]);
-  const queueCalls = [];
-  const stagedCalls = [];
-  const seededCalls = [];
-
+  const env = makeChromeEnv([{ id: 44, windowId: 3, active: true, url: "https://gemini.google.com/app/chat_44" }]);
+  const queueCalls = [], stagedCalls = [], seededCalls = [];
   const relay = new BackgroundComposerRelay({
     chromeApi: env.chromeApi,
     bridgeClient: {
       async composerQueue(opts) {
         queueCalls.push(opts);
-        if (opts.action === "peek") {
-          return {
-            ok: true,
-            data: { ok: true, summary: { pending_count: 1, claimed_count: 0 } },
-          };
-        }
+        if (opts.action === "peek") return { ok: true, data: { ok: true, summary: { pending_count: 1, claimed_count: 0 } } };
         if (opts.action === "claim") {
           return {
             ok: true,
             data: {
               item: {
-                item_id: "cmp-0001",
-                mode: "stage",
-                should_send: false,
-                target: "current",
-                gear: "HIGH",
-                prompt: "[HIGH]\nStage from Emacs",
-                file_specs: [{ name: "AGENTS.md", content: "# Agents" }],
-                focus_browser: false,
+                item_id: "cmp-0001", mode: "stage", should_send: false, target: "current",
+                gear: "HIGH", prompt: "[HIGH]\nStage from Emacs",
+                file_specs: [{ name: "AGENTS.md", content: "# Agents" }], focus_browser: false,
               },
             },
           };
@@ -348,26 +326,13 @@ test("test_pollOnce_stagesCurrentWithoutFocus", async () => {
       },
     },
     seedUploadRecordsFn: async (tid, specs) => seededCalls.push({ tid, count: specs.length }),
-    stageAndSendFn: async (msg) => {
-      stagedCalls.push(msg);
-      return { ok: true, staged: true, sent: false };
-    },
+    stageAndSendFn: async (msg) => { stagedCalls.push(msg); return { ok: true, staged: true, sent: false }; },
   });
-
   const res = await relay.pollOnce();
-  assert.equal(res.ok, true);
-  assert.equal(res.claimed, true);
-  assert.equal(stagedCalls.length, 1);
-  assert.equal(stagedCalls[0].tabId, 44);
-  assert.equal(stagedCalls[0].shouldSend, false);
-  assert.equal(seededCalls.length, 1);
-  assert.equal(env.tabUpdates.length, 0, "focus_browser=false must keep OS focus in Emacs");
-  assert.equal(env.winUpdates.length, 0);
+  assert.deepEqual([res.ok, res.claimed, stagedCalls.length, stagedCalls[0].tabId, stagedCalls[0].shouldSend, seededCalls.length], [true, true, 1, 44, false, 1]);
+  assert.deepEqual([env.tabUpdates.length, env.winUpdates.length], [0, 0]);
   assert.deepEqual(queueCalls.map((c) => c.action), ["peek", "claim", "receipt"]);
-  assert.equal(queueCalls[2].ok, true);
-  assert.equal(queueCalls[2].staged, true);
-  assert.equal(queueCalls[2].sent, false);
-  assert.equal(queueCalls[2].focused, false);
+  assert.deepEqual([queueCalls[2].ok, queueCalls[2].staged, queueCalls[2].sent, queueCalls[2].focused], [true, true, false, false]);
 });
 
 test("test_pollOnce_sendsAndHonorsFocusBrowser", async () => {
@@ -744,4 +709,39 @@ test("test_bindChromeApi_telemetryHeartbeat", async () => {
   assert.deepEqual([tabs[0].title, tabs[0].sprint_id, tabs[0].js_heap.usedJSHeapSize], ["todo: Sprint CHELAX-TABS", "CHELAX-TABS", 104857600]);
   env.listeners.removed[0](61);
   assert.equal(relay._tabTelemetry.has(61), false);
+});
+
+test("test_deliverClaimedItem_alias", async () => {
+  const env = makeChromeEnv([{ id: 88, windowId: 4, active: false, url: "https://gemini.google.com/u/1/app/mods_1" }]);
+  const staged = [], aliasCalls = [];
+  const relay = new BackgroundComposerRelay({
+    chromeApi: env.chromeApi,
+    bridgeClient: {
+      async composerQueue(opts) {
+        if (opts.action === "alias") aliasCalls.push(opts);
+        return { ok: true, data: { ok: true } };
+      },
+    },
+    stageAndSendFn: async (msg) => { staged.push(msg); return { ok: true, staged: true, sent: Boolean(msg.shouldSend) }; },
+  }).bindChromeApi(env.chromeApi);
+
+  const openTabs = await relay.collectOpenGeminiTabs();
+  const okRes = await relay.deliverClaimedItem(
+    { item_id: "cmp-al-1", mode: "send", should_send: true, target: "current", target_alias: "mods", chat_scope: "/app/mods_1", gear: "MED", prompt: "[MED]\nPing mods", file_specs: [] },
+    openTabs
+  );
+  assert.deepEqual([okRes.ok, okRes.tabId, okRes.focused, staged.length, staged[0].tabId], [true, 88, true, 1, 88]);
+
+  const missRes = await relay.deliverClaimedItem(
+    { item_id: "cmp-al-closed", mode: "send", should_send: true, target: "current", target_alias: "mc", chat_scope: "/app/closed_mc", tab_id: 999, gear: "MED", prompt: "Hi", file_specs: [] },
+    openTabs
+  );
+  assert.deepEqual([missRes.ok, missRes.tabId, staged.length], [false, null, 1]);
+  assert.match(missRes.error, /No open Gemini tab matched alias 'mc'/);
+
+  await ChatAliasHelper.armPendingAliasBind(env.chromeApi.storage.local, { tabId: 88, alias: "mc", presetId: "mission_control" });
+  env.listeners.updated[0](88, { url: "https://gemini.google.com/u/1/app/mc_settled" }, { id: 88, url: "https://gemini.google.com/u/1/app/mc_settled" });
+  await new Promise((r) => setTimeout(r, 10));
+  assert.equal(aliasCalls.length, 1);
+  assert.deepEqual([aliasCalls[0].alias, aliasCalls[0].chat_id, aliasCalls[0].chat_scope], ["mc", "mc_settled", "/u/1/app/mc_settled"]);
 });

@@ -359,62 +359,35 @@ test("AttachCardController enforces autoAttachMode, compacted-context halt, and 
 
 test("test_parseBlockAttachInfo_multiAndAutoSend", async () => {
   const multiRaw = [
-    "[ATTACH]",
-    JSON.stringify({
-      target: "new", gear: "MED", auto_send: true, start_sprint_discovery: true,
-      sprint_id: "SP-SIB-1", files: ["AGENTS.md"], prompt: "[MED] First sibling sprint",
-    }),
-    "[/ATTACH]",
-    "[ATTACH]",
-    JSON.stringify({
-      target: "new", gear: "HIGH", auto_send: true, start_sprint_discovery: true,
-      sprint_id: "SP-SIB-2", files: ["AGENTS.md", "Makefile"], prompt: "[HIGH] Second sibling sprint",
-    }),
-    "[/ATTACH]",
+    "[ATTACH]", JSON.stringify({ target: "new", gear: "MED", auto_send: true, start_sprint_discovery: true, sprint_id: "SP-SIB-1", files: ["AGENTS.md"], prompt: "[MED] First sibling sprint" }), "[/ATTACH]",
+    "[ATTACH]", JSON.stringify({ target: "new", gear: "HIGH", auto_send: true, start_sprint_discovery: true, sprint_id: "SP-SIB-2", files: ["AGENTS.md", "Makefile"], prompt: "[HIGH] Second sibling sprint" }), "[/ATTACH]",
   ].join("\n");
-  const meta = GemxConfig.inspectCapturePayload(multiRaw);
-  const fenceBlk = { blockId: "m-fence", turnNumber: 2, rawText: multiRaw, ...meta };
+  const fenceBlk = { blockId: "m-fence", turnNumber: 2, rawText: multiRaw, ...GemxConfig.inspectCapturePayload(multiRaw) };
   const subBlocks = AttachSubCardHelper.expandAttachSubBlocks(fenceBlk);
-  assert.equal(subBlocks.length, 2);
   assert.deepEqual(subBlocks.map((b) => b.subCardKey), ["m-fence::0", "m-fence::1"]);
-
   const relayedSprints = [];
   let tabSeq = 900;
   const ctrl = new AttachCardController({
-    sessionStore: new MemSession(),
-    newTabAntiBurstMs: 0,
-    bridge: {
-      async packFiles(opts) {
-        return { ok: true, status: 200, data: { file_specs: [{ name: opts.packName, safeName: opts.packName, content: "# ok\n" }] } };
-      },
-    },
-    runtimeMessenger: async (msg) => {
-      relayedSprints.push(msg.seedDiscoveryState?.seedManifest?.sprint_id || "");
-      return { ok: true, tabId: ++tabSeq, staged: true, sent: true, sprintDiscoverySeeded: true };
-    },
+    sessionStore: new MemSession(), newTabAntiBurstMs: 0,
+    bridge: { async packFiles(opts) { return { ok: true, status: 200, data: { file_specs: [{ name: opts.packName, safeName: opts.packName, content: "# ok\n" }] } }; } },
+    runtimeMessenger: async (msg) => { relayedSprints.push(msg.seedDiscoveryState?.seedManifest?.sprint_id || ""); return { ok: true, tabId: ++tabSeq, staged: true, sent: true, sprintDiscoverySeeded: true }; },
   });
-
-  const st0 = ctrl.ensureCardState(subBlocks[0]);
-  const st1 = ctrl.ensureCardState(subBlocks[1]);
-  assert.equal(ctrl.cardStates.has("m-fence::0"), true);
-  assert.equal(ctrl.cardStates.has("m-fence::1"), true);
-  assert.equal(st0.directive.sprint_id, "SP-SIB-1");
-  assert.equal(st1.directive.sprint_id, "SP-SIB-2");
-
+  const st0 = ctrl.ensureCardState(subBlocks[0]), st1 = ctrl.ensureCardState(subBlocks[1]);
+  assert.deepEqual([ctrl.cardStates.has("m-fence::0"), ctrl.cardStates.has("m-fence::1"), st0.directive.sprint_id, st1.directive.sprint_id], [true, true, "SP-SIB-1", "SP-SIB-2"]);
   const turn = { turnNumber: 2, isStreaming: false, failureVerdict: { isFailed: false } };
   assert.equal(ctrl.shouldAutoEvaluateBlock(turn, subBlocks[0], true, true, false, "send"), true);
   await ctrl.evaluateAutoAttach(subBlocks[0], { bridgeOnline: true, autoAttachMode: "send" });
-  assert.equal(ctrl.hasAutoEvaluated("m-fence", 0), true);
-  assert.equal(ctrl.hasAutoEvaluated("m-fence", 1), false);
+  assert.deepEqual([ctrl.hasAutoEvaluated("m-fence", 0), ctrl.hasAutoEvaluated("m-fence", 1)], [true, false]);
   assert.equal(ctrl.shouldAutoEvaluateBlock(turn, subBlocks[1], true, true, false, "send"), true);
   await ctrl.evaluateAutoAttach(subBlocks[1], { bridgeOnline: true, autoAttachMode: "send" });
   assert.deepEqual(relayedSprints, ["SP-SIB-1", "SP-SIB-2"]);
-
   ctrl.setDraftAutoSend("m-fence::0", false);
-  assert.equal(st0.draftAutoSend, false);
+  ctrl.setDraftTarget("m-fence::0", "alias:Mods");
+  assert.deepEqual([st0.draftAutoSend, st0.draftTarget], [false, "alias:mods"]);
+  assert.equal(AttachCardController.formatPrimaryButtonLabel("alias:mods", true), "🚀 Send to alias:mods");
+  assert.equal(AttachCardController.formatPrimaryButtonLabel("alias:mods", false), "📎 Stage in alias:mods");
   ctrl.markCompanionIngested("m-fence");
-  assert.equal(st0.companionIngested, true);
-  assert.equal(st1.companionIngested, true);
+  assert.deepEqual([st0.companionIngested, st1.companionIngested], [true, true]);
 });
 
 test("test_executeAttach_appliedBlockIdsIdempotent", async () => {
@@ -491,100 +464,51 @@ test("test_executeAttach_appliedBlockIdsIdempotent", async () => {
 
 test("test_ensureCardState_packCap20AndSeedMeta", async () => {
   assert.equal(AttachCardController.MAX_DEFAULT_PACK_NAME_CHARS, 20);
-  const packedNames = [];
-  const relayedMsgs = [];
+  const packedNames = [], relayedMsgs = [], queueCalls = [], notices = [];
   const ctrl = new AttachCardController({
     sessionStore: new MemSession(),
     bridge: {
       async packFiles(opts) {
         packedNames.push(opts.packName);
-        return {
-          ok: true,
-          status: 200,
-          data: { file_specs: [{ name: opts.packName, safeName: opts.packName, content: "# ok\n" }] },
-        };
+        return { ok: true, status: 200, data: { file_specs: [{ name: opts.packName, safeName: opts.packName, content: "# ok\n" }] } };
+      },
+      async composerQueue(opts) {
+        queueCalls.push(opts);
+        if (opts.target === "alias:missing") {
+          return { ok: false, status: 422, data: { ok: false, error: "Unknown chat alias 'alias:missing'. Bind with chatx_ctl.py alias set missing <chat_id>." } };
+        }
+        return { ok: true, status: 200, data: { ok: true, item: { item_id: "cmp-al-1", target_alias: "mods" } } };
       },
     },
-    runtimeMessenger: async (msg) => {
-      relayedMsgs.push(msg);
-      return { ok: true, sent: false, sprintDiscoverySeeded: true };
-    },
+    runtimeMessenger: async (msg) => { relayedMsgs.push(msg); return { ok: true, sent: false, sprintDiscoverySeeded: true }; },
   });
-
   const invalidState = ctrl.ensureCardState({ blockId: "blk-invalid", rawText: "[ATTACH]\n{}\n[/ATTACH]" });
-  assert.ok(invalidState.directive.pack_name.length <= 20);
   assert.equal(invalidState.directive.pack_name, "attach_pack.txt");
-
-  const rawDefault = [
-    "[ATTACH]",
-    JSON.stringify({
-      target: "new",
-      gear: "MED",
-      files: ["AGENTS.md"],
-      prompt: "[MED]\nDefault short pack check",
-    }),
-    "[/ATTACH]",
-  ].join("\n");
-  const block = {
-    blockId: "blk-def-pack",
-    turnNumber: 1,
-    rawText: rawDefault,
-    ...GemxConfig.inspectCapturePayload(rawDefault),
-  };
-  const state = ctrl.ensureCardState(block);
-  assert.equal(state.directive.pack_name, "attach_pack.txt");
-  assert.ok(state.directive.pack_name.length <= 20);
-
+  const rawDefault = "[ATTACH]\n" + JSON.stringify({ target: "new", gear: "MED", files: ["AGENTS.md"], prompt: "[MED]\nDefault short pack check" }) + "\n[/ATTACH]";
+  const block = { blockId: "blk-def-pack", turnNumber: 1, rawText: rawDefault, ...GemxConfig.inspectCapturePayload(rawDefault) };
+  assert.equal(ctrl.ensureCardState(block).directive.pack_name, "attach_pack.txt");
   const res = await ctrl.executeAttach(block, { bridgeOnline: true, shouldSend: false });
-  assert.equal(res.ok, true);
-  assert.deepEqual(packedNames, ["attach_pack.txt"]);
-  assert.equal(relayedMsgs[0].packName, "attach_pack.txt");
-
-  // Overlong explicit pack_name is deterministically capped at <= 20 chars
-  const rawOverlong = [
-    "[ATTACH]",
-    JSON.stringify({
-      target: "new",
-      pack_name: "sprint_extremely_long_custom_pack_filename_v12.txt",
-      gear: "HIGH",
-      files: ["AGENTS.md"],
-      prompt: "[HIGH]\nOverlong pack check",
-    }),
-    "[/ATTACH]",
-  ].join("\n");
-  const overlongBlk = {
-    blockId: "blk-overlong-pack",
-    turnNumber: 2,
-    rawText: rawOverlong,
-    ...GemxConfig.inspectCapturePayload(rawOverlong),
-  };
-  const overlongState = ctrl.ensureCardState(overlongBlk);
-  assert.ok(overlongState.directive.pack_name.length <= 20);
-  assert.match(overlongState.directive.pack_name, /\.txt$/);
-
-  // Discovery seed propagates human name and data_only while deriving <= 20-char sprint_id pack
-  const built = AttachCardController.buildDiscoverySeedState(
-    {
-      target: "new",
-      start_sprint_discovery: true,
-      sprint_id: "P2.8",
-      name: "Corpus Wave Discovery Seed",
-      data_only: true,
-      target_projects: ["qs"],
-      files: ["AGENTS.md", "qs/data/analysis/c1/transcript.md"],
-      prompt: "[HIGH]\nInspect corpus transcripts.",
-    },
-    "[HIGH]\nInspect corpus transcripts.",
-    "HIGH"
-  );
-  assert.equal(built.seedManifest.sprint_id, "P2.8");
-  assert.equal(built.seedManifest.name, "Corpus Wave Discovery Seed");
-  assert.equal(built.seedManifest.title, "Corpus Wave Discovery Seed");
-  assert.equal(built.seedManifest.data_only, true);
-  assert.equal(
-    AttachCardController._resolvePackName("", "", { sprint_id: "P2.8" }),
-    "sprint_P2.8.txt"
-  );
+  assert.deepEqual([res.ok, packedNames[0], relayedMsgs[0].packName], [true, "attach_pack.txt", "attach_pack.txt"]);
+  const rawOverlong = "[ATTACH]\n" + JSON.stringify({ target: "new", pack_name: "sprint_extremely_long_custom_pack_filename_v12.txt", gear: "HIGH", files: ["AGENTS.md"], prompt: "[HIGH]\nOverlong pack check" }) + "\n[/ATTACH]";
+  const overlongState = ctrl.ensureCardState({ blockId: "blk-overlong-pack", turnNumber: 2, rawText: rawOverlong, ...GemxConfig.inspectCapturePayload(rawOverlong) });
+  assert.ok(overlongState.directive.pack_name.length <= 20 && overlongState.directive.pack_name.endsWith(".txt"));
+  const built = AttachCardController.buildDiscoverySeedState({
+    target: "new", start_sprint_discovery: true, sprint_id: "P2.8", name: "Corpus Wave Discovery Seed", data_only: true,
+    target_projects: ["qs"], files: ["AGENTS.md", "qs/data/analysis/c1/transcript.md"], prompt: "[HIGH]\nInspect corpus transcripts.",
+  }, "[HIGH]\nInspect corpus transcripts.", "HIGH");
+  assert.deepEqual([built.seedManifest.sprint_id, built.seedManifest.name, built.seedManifest.title, built.seedManifest.data_only], ["P2.8", "Corpus Wave Discovery Seed", "Corpus Wave Discovery Seed", true]);
+  assert.equal(AttachCardController._resolvePackName("", "", { sprint_id: "P2.8" }), "sprint_P2.8.txt");
+  const rawAlias = "[ATTACH]\n" + JSON.stringify({ target: "alias:Mods", gear: "MED", files: ["AGENTS.md"], prompt: "[MED]\nRoute to mods" }) + "\n[/ATTACH]";
+  const aliasBlk = { blockId: "blk-alias-ok", turnNumber: 3, rawText: rawAlias, ...GemxConfig.inspectCapturePayload(rawAlias) };
+  const aliasRes = await ctrl.executeAttach(aliasBlk, { bridgeOnline: true, shouldSend: true }, (m, e) => notices.push({ m, e }));
+  assert.deepEqual([aliasRes.ok, aliasRes.target, aliasRes.alias, aliasRes.queued, aliasRes.sent, relayedMsgs.length], [true, "alias:mods", "mods", true, true, 1]);
+  assert.deepEqual([queueCalls[0].action, queueCalls[0].target, queueCalls[0].mode, queueCalls[0].file_specs.length], ["enqueue", "alias:mods", "send", 1]);
+  const rawUnbound = "[ATTACH]\n" + JSON.stringify({ target: "alias:missing", prompt: "Unbound target" }) + "\n[/ATTACH]";
+  const unboundBlk = { blockId: "blk-alias-422", turnNumber: 4, rawText: rawUnbound, ...GemxConfig.inspectCapturePayload(rawUnbound) };
+  const unboundRes = await ctrl.executeAttach(unboundBlk, { bridgeOnline: true, shouldSend: true }, (m, e) => notices.push({ m, e }));
+  assert.deepEqual([unboundRes.ok, unboundRes.status, unboundRes.unboundAlias, ctrl.ensureCardState(unboundBlk).status], [false, 422, true, "UNBOUND_ALIAS"]);
+  assert.match(unboundRes.error, /Unbound alias:missing.*alias set missing/);
+  assert.equal(notices.at(-1).e, true);
 });
 
 test("test_executeAttach_rateLimitHumanOverride", async () => {

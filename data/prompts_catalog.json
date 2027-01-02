@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "catalog_sha12": "63a28d05addc",
+  "catalog_sha12": "6b345b43741f",
   "prompts": {
     "audiox_chunk_transcription": {
       "rel_path": "config/prompts/audiox_chunk_transcription.md",
@@ -82,15 +82,15 @@
     },
     "corpus_wave_layer_a": {
       "rel_path": "config/prompts/corpus_wave_layer_a.md",
-      "sha256_12": "d0897362828d",
-      "raw_sha256_12": "d0897362828d",
-      "content": "Execute {{MASTER_PROMPT_LABEL}} {{SOURCE_NOTE}} for {{TARGET_LABEL}} (0 inline\nbackticks, 0 em-dashes, USD/CAD codes, 0 DO-NOT-INGEST items).\n1. Emit [FILE:{{TARGET_DIR}}/analysis.md] (layer_a_epoch: 1, prompt_sha12;\n{{SECTION_NOTE}}7 timeless project-blind sections, 0 _vN or [D###] refs, and\ntrailing 9-Kind 24-slug [RECORDS_JSONL] incl. PROJECTS_ROOT ISSUEs, MEM, STORY).\n2. Only when summary.md is in expected_files (no project baseline), emit\n[FILE:{{TARGET_DIR}}/summary.md] (<= 3,500 chars, <= 5-min brief, 0 JSONL).\n3. Optional [FILE:{{TARGET_DIR}}/context.proposed.md] (<= 5 bullets).\n"
+      "sha256_12": "1d3f4ebbd2ed",
+      "raw_sha256_12": "1d3f4ebbd2ed",
+      "content": "Execute {{MASTER_PROMPT_LABEL}} {{SOURCE_NOTE}} for {{TARGET_LABEL}} per\nattached corpus_recording_synthesis_v28.md and 9-Kind 24-slug schema snippets\n(0 backticks, 0 em-dashes, USD/CAD codes, 0 DO-NOT-INGEST).\nEmit [FILE:{{TARGET_DIR}}/analysis.md] ({{SECTION_NOTE}}7 timeless sections,\nlayer_a_epoch: 1, prompt_sha12, trailing [RECORDS_JSONL]).\n"
     },
     "corpus_wave_layer_b": {
       "rel_path": "config/prompts/corpus_wave_layer_b.md",
-      "sha256_12": "3d4bd2d4dd43",
-      "raw_sha256_12": "3d4bd2d4dd43",
-      "content": "Reconcile {{TARGET_LABEL}} in {{WAVE_PACK_REL}} via {{MASTER_PROMPT_LABEL}}\nagainst v{{VERSION}} (0 inline backticks, 0 em-dashes, USD/CAD, 0 DO-NOT-INGEST).\n1. Emit [FILE:{{TARGET_DIR}}/summary.md] FIRST (project_version: {{VERSION}},\nlayer_b_epoch: 1, prompt_sha12; 1,500-3,500 chars <= 5-min executive brief with\nstrictly 0 [RECORDS_JSONL], [QA_INDEX], [CHAT_GEMS_INDEX], or JSONL blocks).\n2. Emit [FILE:{{TARGET_DIR}}/details.md] SECOND (project_version: {{VERSION}},\nlayer_b_epoch: 1, prompt_sha12; 8 v{{VERSION}} stress-test sections + reconciled\n9-Kind [RECORDS_JSONL]{{EXTRA_INDEX_NOTE}}).\n"
+      "sha256_12": "316fd8d21ab5",
+      "raw_sha256_12": "316fd8d21ab5",
+      "content": "Reconcile {{TARGET_LABEL}} in {{WAVE_PACK_REL}} via {{MASTER_PROMPT_LABEL}}\nfor v{{VERSION}} per attached corpus_recording_synthesis_v28.md and schema\nsnippets (0 backticks, 0 em-dashes, USD/CAD, 0 DO-NOT-INGEST).\n1. [FILE:{{TARGET_DIR}}/summary.md] (v{{VERSION}}, layer_b_epoch: 1, 0 JSONL).\n2. [FILE:{{TARGET_DIR}}/details.md] (8 sections, [RECORDS_JSONL]{{EXTRA_INDEX_NOTE}}).\n"
     },
     "gemini_saved_info_anti_gag_override": {
       "rel_path": "config/prompts/gemini_saved_info_anti_gag_override.md",
